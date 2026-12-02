@@ -1,28 +1,51 @@
-# SonicModem — Air-Gap Acoustic Data Transfer
+# SonicModem OS v3.0 — Air-Gap Acoustic Transfer & DSP Suite
 
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-00f5d4?style=flat-square)](#)
-[![Web Audio API](https://img.shields.io/badge/Web%20Audio%20API-FSK%20%2B%20FFT-38bdf8?style=flat-square)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=flat-square)](#)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-0d9488?style=flat-square)](#)
+[![Web Audio API](https://img.shields.io/badge/DSP-FSK%20%7C%20Mini--OFDM%20%7C%20FFT-f04e1f?style=flat-square)](#)
+[![Error Control](https://img.shields.io/badge/FEC-Hamming(7%2C4)%20%2B%20CRC--8-4f46e5?style=flat-square)](#)
+[![Crypto](https://img.shields.io/badge/Vault-AES--256--GCM-111827?style=flat-square)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](#)
 
-> **Transfer text and small files between two devices using raw sound waves — no Wi-Fi, no Bluetooth, no cables, and no backend.**
+> **Browser-native acoustic transceiver & Digital Signal Processing (DSP) studio — transmit smart cards, encrypted secrets, anti-proxy attendance beacons, WebRTC handshakes, and live audience triggers over raw sound waves with zero backend and zero external libraries.**
 
-**[Live Demo](https://suman-raj-19.github.io/sonic-modem/)** *(Open on two devices or enable Internal Loopback Mode for instant single-device testing)*
+**[Launch Live Demo](https://suman-raj-19.github.io/sonic-modem/)** *(Works across any two devices with speakers & microphones, or toggle **Loopback** ON for instant single-device testing)*
 
 ---
 
-## Overview
+## Why SonicModem v3.0?
 
-**SonicModem** is a browser-native acoustic modem built entirely with Vanilla HTML, CSS, JavaScript, and the **Web Audio API**. It modulates binary payloads into **Frequency-Shift Keying (FSK)** sine waves via the transmitter's speaker and demodulates them in real time on the receiver's microphone using **Fast Fourier Transform (FFT)** peak detection and **CRC-8** integrity verification.
+Sound waves are not meant to replace chat apps — their real advantage is **zero-pairing, one-to-many physical room broadcast** where Wi-Fi, Bluetooth, and QR codes fall short:
 
-### Key Capabilities
-- **Dual Frequency Bands:**
-  - **Audible Mode (`1.2 kHz – 3.0 kHz`):** High reliability across standard laptop/phone speakers and noisy rooms.
-  - **Ultrasonic Stealth Mode (`17.2 kHz – 19.6 kHz`):** Near-inaudible transmission operating near the upper limit of human hearing.
-- **Selectable Baud Rates:** Safe (`10 bps`), Balanced (`13.3 bps`), and Fast (`20 bps`).
-- **Text & File Payloads:** Encodes UTF-8 strings (`0x01`) and binary/text files (`0x02`) with downloadable receiver inbox cards.
-- **CRC-8 Integrity Verification:** Detects single-bit and burst transmission errors over the air.
-- **Auto-Zooming FFT Spectrum Visualizer:** Real-time frequency spectrum canvas with dynamic threshold control and carrier markers (`0–4 kHz` for Audible, `16–21 kHz` for Ultrasonic).
-- **Internal Loopback Test Mode:** Routes the oscillator directly into the FFT analyser node inside the audio graph for zero-noise, permission-free verification.
+| Scenario | Messaging Apps | QR Codes | SonicModem OS v3.0 |
+| :--- | :--- | :--- | :--- |
+| **Broadcast link to a 60-person hall** | Needs phone numbers / group | Back-row cameras cannot scan | 3-second audio chime reaches everyone simultaneously |
+| **Stop proxy attendance** | Links get forwarded instantly | Photos get shared online | Rotating ultrasonic tokens require physical presence |
+| **Share Wi-Fi / API keys safely** | Persists in cloud chat history | Visible over shoulders | Local AES-256-GCM + auto-shred from RAM |
+| **Cross-platform quick pairing** | Requires login & internet | Manual scan & confirm | Pure browser-to-browser acoustic handshake |
+
+---
+
+## Core Application Modes
+
+1. **SonicDrop (Smart Action Cards):** Beam structured payloads instead of raw plain text — **Wi-Fi Cards** (1-click password copy), **Clickable URLs**, **Digital Contact Cards**, **Sonic UPI Quick-Beam** (`upi://pay` deep links + copy VPA), **Text**, and **Small Files**.
+2. **Anti-Proxy Attendance Beacon:** Broadcasts a time-locked cryptographic token rotating every **15 seconds** (FNV-1a hash over `session | epoch | secret`). Receiver devices verify physical presence within the active time window and export verified check-ins as **CSV**.
+3. **Zero-Trace Encrypted Secret Vault:** Encrypts `.env` keys or passwords locally via the Web Crypto API (**PBKDF2-SHA256** + **AES-256-GCM**) before sound modulation. Receiver must enter the unlock PIN; decrypted secrets automatically zero out (`fill(0)`) from RAM after a `10s / 15s / 30s` countdown.
+4. **Sonic Easter Egg (`.WAV` Audio Steganography):** Synthesizes a downloadable **48 kHz 16-bit PCM `.wav`** track carrying hidden links, coupon codes, or CTF flags for embedding inside YouTube videos, Reels, or Podcasts.
+5. **Pro Lab (WebRTC Bridge, Live Sync & Proximity Lock):**
+   - **Sonic-to-WebRTC P2P Pairing:** Beams a compact acoustic Room Token to auto-establish an `RTCPeerConnection` + `RTCDataChannel` for unlimited multi-MB file transfers.
+   - **Multi-Room Audience Triggers:** Synchronize an entire room with live **Strobe Lightshows**, **Interactive Polls**, and **Stage Cues**.
+   - **Proximity Auto-Lock Companion:** Monitors periodic acoustic presence pulses and engages a privacy blur lock screen if the paired phone leaves range (>5 seconds of silence).
+
+---
+
+## DSP, Networking & UX Engineering
+
+- **4x Speed Mini-OFDM (Parallel Multi-Tone Modulation):** Switches from single-carrier FSK (`1 bit/symbol`) to **4 dual-rail parallel carrier pairs** (`4 bits/symbol`), multiplying throughput up to ~77 bps while preserving spectral separation.
+- **Self-Healing Hamming(7,4) FEC + CRC-8 (`0x07`):** Automatically detects and repairs single-bit errors per nibble on the fly without waiting for retransmission. Includes a live **Simulate Bit Noise** switch to inject bit flips and prove live error recovery.
+- **Two-Way Acoustic ACK & Auto-Retry (Mini-TCP):** Receiver transmits a dedicated `4.0 kHz` (Audible) / `20.45 kHz` (Ultrasonic) ACK tone upon `CRC-8 OK`; transmitter listens for confirmation and auto-retries up to 3 times if dropped.
+- **Multi-Hop Acoustic Mesh Relay:** Packets carry a unique `PKT_ID` and `TTL`. Intermediate devices with **Mesh Relay** enabled automatically deduplicate and re-broadcast frames (`TTL - 1`) to extend room range.
+- **Psychoacoustic Chime Masking:** Layers a soft sub-500 Hz A-major harmonic chord (`220 / 277.18 / 329.63 / 440 Hz`) below the data band so broadcasts sound pleasant without interfering with FFT carrier bins.
+- **Interactive 3D FFT Waterfall & Hardware UI:** Vanilla HTML5 Canvas 3D perspective terrain (drag-to-orbit camera, 60 FPS render loop), 2D spectrum bar toggle, Ceramic Light / Obsidian Dark hardware console themes, **2-Second Auto Room-Noise Calibrator**, **Voice-to-Sonic Trigger** (Web Speech API), and **PWA Manifest**.
 
 ---
 
@@ -30,115 +53,77 @@
 
 ```mermaid
 flowchart LR
-    subgraph TX["Transmitter (AudioContext Hardware Clock)"]
-        A[Text / File Input] --> B[Packet Encoder + CRC-8]
-        B --> C[FSK Modulator<br/>OscillatorNode]
-    end
-
-    subgraph CH["Acoustic Channel"]
-        C -->|Sound Waves / Loopback| D[Air Gap / Internal Bus]
-    end
-
-    subgraph RX["Receiver (Real-Time DSP)"]
-        D --> E[Mic Stream<br/>Raw Audio / No AGC]
-        E --> F[AnalyserNode<br/>2048-pt FFT]
-        F --> G[Edge-Triggered Clock Sync<br/>& Mid-Bit Sampler]
-        G --> H[CRC-8 Verifier &<br/>Payload Decoder]
-        F --> I[Canvas Spectrum<br/>Visualizer]
-    end
+    A[Smart Payload / AES-256 Vault] --> B[Binary Frame + CRC-8]
+    B --> C[Hamming 7,4 FEC Encoder]
+    C --> D{Modulator}
+    D -->|1x| E[FSK Sine Oscillator]
+    D -->|4x| F[Mini-OFDM 4x Dual-Rail Oscillators]
+    E & F --> G[Speaker / .WAV PCM / Loopback Bus]
+    G -. Acoustic Air-Gap .-> H[Microphone -> 1024-pt FFT Analyser]
+    H --> I[3D Waterfall Canvas + Peak Detector]
+    I --> J[Hamming 7,4 Auto-Repair + CRC-8 Check]
+    J --> K[Smart Action Card / WebRTC / ACK Tone / Mesh Relay]
 ```
 
 ---
 
-## Signal Protocol & Frame Structure
+## Protocol & Frequency Specification
 
-Every transmission is wrapped in a structured binary frame to handle synchronization, payload typing, length boundaries, and error detection:
+### Packet Frame Format (7 Bytes Overhead + Payload)
 
-```text
-+------------+--------------+---------------+---------------------+---------------+------------+
-| SYNC Tone  | Packet Type  | Payload Length|      Payload        |     CRC-8     |  END Tone  |
-|  (3 bits)  |   (8 bits)   |   (8/16 bits) |   (N * 8 bits)      |   (8 bits)    |  (3 bits)  |
-+------------+--------------+---------------+---------------------+---------------+------------+
-   1.2 kHz     0x01 = Text     Byte count      UTF-8 / File Data     Poly: 0x07      3.0 kHz
-  (17.2 kHz)   0x02 = File                                                          (19.6 kHz)
-```
+| Field | Size | Purpose |
+| :--- | :--- | :--- |
+| **`TYPE`** | 1 Byte | Payload router (`0x01` Text, `0x02` File, `0x03` Wi-Fi, `0x04` URL, `0x05` Contact, `0x06` Trigger, `0x07` WebRTC, `0x08` UPI, `0x09` Attendance, `0x0A` Vault, `0x0B` Proximity) |
+| **`PKT_ID`** | 1 Byte | Unique packet identifier for Mesh Relay loop prevention |
+| **`TTL`** | 1 Byte | Remaining multi-hop relay count |
+| **`FLAGS`** | 1 Byte | Bitmask (`bit 0`: ACK requested, `bit 1`: Hamming FEC active) |
+| **`LEN`** | 2 Bytes | Big-endian payload byte length |
+| **`PAYLOAD`** | `N` Bytes | UTF-8 structured data, binary file, or AES-256-GCM ciphertext (`[TTL_1B | SALT_4B | IV_12B | CIPHER]`) |
+| **`CRC-8`** | 1 Byte | Polynomial `0x07` integrity checksum over header + payload |
 
-### Frequency Allocation Table
+> When **Hamming(7,4) FEC** is enabled, each byte splits into two 4-bit nibbles encoded as `7` bits each (`14 bits/byte`), correcting any single-bit flip inside every 7-bit codeword.
 
-| Symbol | Audible Profile | Ultrasonic Profile | Function |
-| :--- | :---: | :---: | :--- |
-| **SYNC** | `1200 Hz` | `17200 Hz` | Wakes receiver & establishes preamble lock |
-| **Bit `0`** | `1800 Hz` | `18000 Hz` | Logic LOW carrier |
-| **Bit `1`** | `2400 Hz` | `18800 Hz` | Logic HIGH carrier |
-| **END (EOT)** | `3000 Hz` | `19600 Hz` | Signals end of frame |
+### Frequency Bands
 
----
-
-## DSP & Engineering Details
-
-### 1. FFT Bin Resolution & Peak Tracking
-With an audio sample rate of $f_s = 48000\text{ Hz}$ and an FFT size of $N = 2048$, each frequency bin spans:
-
-$$\Delta f = \frac{f_s}{N} = \frac{48000}{2048} \approx 23.44\text{ Hz/bin}$$
-
-For any target carrier frequency $f_{\text{target}}$, the receiver inspects a 3-bin window centered at:
-
-$$k = \text{round}\left(\frac{f_{\text{target}}}{\Delta f}\right)$$
-
-Checking $[k-1, k, k+1]$ absorbs minor Doppler shifts, microphone frequency drift, and spectral leakage. Because the Nyquist limit at $48\text{ kHz}$ is $24\text{ kHz}$, the Ultrasonic profile (`17.2–19.6 kHz`) sits safely inside the capture bandwidth of modern hardware.
-
-### 2. Hardware-Clock Scheduling (Zero JS Event-Loop Jitter)
-JavaScript timers (`setTimeout` / `setInterval`) suffer from 10–30 ms jitter, which causes symbol drift during transmission. SonicModem schedules all frequency transitions directly on the Web Audio API's high-precision audio thread clock (`audioCtx.currentTime`) with ramped gain envelopes to suppress speaker clicking harmonics.
-
-### 3. Edge-Triggered Mid-Bit Sampling
-Once the receiver locks onto the `SYNC` preamble and detects the falling edge into the first data carrier (`Bit 0` or `Bit 1`), it records timestamp $t_0$ and samples each subsequent bit $i$ at the center of its symbol window to avoid inter-symbol interference (ISI):
-
-$$t_i = t_0 + (i + 0.5) \cdot T_{\text{bit}}$$
-
-### 4. Disabling Browser Voice Filters
-Browsers apply speech-optimization filters to microphone streams by default, which actively attenuate sustained sine waves above `1.5 kHz`. SonicModem explicitly requests raw PCM capture:
-
-```javascript
-navigator.mediaDevices.getUserMedia({
-  audio: {
-    echoCancellation: false,
-    noiseSuppression: false,
-    autoGainControl: false
-  }
-});
-```
-
-### 5. CRC-8 Integrity Check
-All frames are validated using an 8-bit Cyclic Redundancy Check with generator polynomial $x^8 + x^2 + x + 1$ (`0x07`). Corrupted frames are flagged immediately in the receiver inbox as `CRC-8 FAILED`.
+| Carrier Role | Audible Profile (`0.7 – 4.3 kHz`) | Ultrasonic Profile (`16.4 – 20.9 kHz`) |
+| :--- | :--- | :--- |
+| **SYNC Preamble** | `1000 Hz` | `16800 Hz` |
+| **FSK Bit `0` / Bit `1`** | `1600 Hz` / `2500 Hz` | `17850 Hz` / `18900 Hz` |
+| **Mini-OFDM (4 Parallel Pairs)** | `1300/1600`, `1900/2200`, `2500/2800`, `3100/3400 Hz` | `17150/17500`, `17850/18200`, `18550/18900`, `19250/19600 Hz` |
+| **END Delimiter** | `3700 Hz` | `20050 Hz` |
+| **2-Way ACK Carrier** | `4000 Hz` | `20450 Hz` |
 
 ---
 
-## Local Setup & Testing
+## Quick Start & Demo Walkthrough
 
-Because browsers restrict `getUserMedia` to secure contexts (`https://` or `localhost`), serve the project over a local HTTP server:
+### 1. Instant Single-Device Test (No Microphone Required)
+1. Open the **[Live Demo](https://suman-raj-19.github.io/sonic-modem/)** (or run `index.html` on any local server).
+2. Enable **Loopback** and select **Mini-OFDM (4x)** + **Hamming FEC**.
+3. Check **Simulate Bit Noise** and click **Broadcast Sound** — watch the 3D terrain lock on, auto-repair the injected bit flips, and render a verified card in the **Smart Action Inbox**.
+4. Enable **2-Way ACK** and broadcast again to watch the receiver return an acoustic ACK tone and illuminate the `ACK` hardware LED.
 
+### 2. Real Two-Device Air-Gap Transfer (Phone ↔ Laptop)
+1. Open the live URL on both devices with **Loopback OFF** and identical **Band**, **Mod**, and **Baud** settings.
+2. On the receiver device, click **Calibrate Room (2s)** to auto-tune the FFT threshold, then click **Start Mic Listening**.
+3. Place the transmitter speaker `15–30 cm` from the receiver microphone at `70–80%` volume and hit **Broadcast Sound**.
+
+### 3. Local Setup
 ```bash
-git clone [https://github.com/suman-raj-19/sonic-modem.git](https://github.com/suman-raj-19/sonic-modem.git)
+git clone [https://github.com/Suman-Raj-19/sonic-modem.git](https://github.com/Suman-Raj-19/sonic-modem.git)
 cd sonic-modem
-python3 -m http.server 8080
+# Serve via VS Code Live Server or any static HTTP server (HTTPS/localhost required for Mic & Web Crypto)
+npx serve .
 ```
-
-Open `http://localhost:8080` in your browser.
-
-### Testing Modes
-1. **Instant Loopback Test:** Toggle **Internal Loopback Mode** ON and broadcast a preset message or sample `payload.json` — no microphone needed.
-2. **Air-Gap Two-Device Test:** Open the GitHub Pages link on a laptop (Receiver: **Start Listening**) and a phone (Transmitter: **Broadcast Sound**). Keep speaker volume around 60–75% and devices within 30–60 cm.
 
 ---
 
-## Limitations & Future Improvements
-
-- **Forward Error Correction (FEC):** Add Hamming(7,4) or Reed-Solomon coding to auto-repair bit flips instead of only detecting them via CRC-8.
-- **Multi-Tone FSK (MFSK / OFDM):** Transmit 4 or 8 bits per symbol across parallel sub-carriers to push throughput beyond `100 bps`.
-- **Automatic Gain Calibration:** Dynamically adjust the FFT detection threshold based on ambient room noise floor.
+## Tech Stack
+- **Frontend:** Vanilla HTML5, CSS3 (3D Tactile Hardware UI), Vanilla ES6+ JavaScript (Zero dependencies, single-file deployment)
+- **Audio & DSP:** Web Audio API (`AudioContext`, `OscillatorNode`, `AnalyserNode`, 1024-pt FFT, custom PCM `.WAV` synthesizer)
+- **Security & Networking:** Web Crypto API (`AES-256-GCM`, `PBKDF2`), WebRTC (`RTCPeerConnection`, `RTCDataChannel`), Web Speech API
 
 ---
 
 ## License
-
-MIT License — built as a core Computer Science & Digital Signal Processing engineering project.
+Distributed under the **MIT License**. Built by [Suman Raj](https://github.com/Suman-Raj-19).
