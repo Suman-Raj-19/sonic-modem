@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SonicModem — 3D Spatial Acoustic Transceiver</title>
+  <meta name="theme-color" content="#f04e1f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>SonicModem OS v3.0 — Acoustic Transfer & DSP Suite</title>
   <style>
     :root {
-      /* Ceramic Studio Hardware Palette (Light) */
       --bg-base: #dde3ec;
       --bg-dot: rgba(15, 23, 42, 0.08);
       --chassis-top: #ffffff;
@@ -21,21 +22,22 @@
       --text-secondary: #475569;
       --text-muted: #64748b;
 
-      /* Industrial Hardware Accents */
       --tx: #f04e1f;
       --tx-top: #ff6b3d;
       --tx-lip: #b8330d;
-      --tx-soft: rgba(240, 78, 31, 0.11);
+      --tx-soft: rgba(240, 78, 31, 0.12);
       --tx-glow: rgba(240, 78, 31, 0.28);
 
       --rx: #0d9488;
       --rx-top: #14b8a6;
       --rx-lip: #0f6b63;
       --rx-soft: rgba(13, 148, 136, 0.12);
-      --rx-glow: rgba(13, 148, 136, 0.26);
+      --rx-glow: rgba(13, 148, 136, 0.25);
 
       --indigo: #4f46e5;
+      --indigo-soft: rgba(79, 70, 229, 0.12);
       --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.14);
       --danger: #e11d48;
       --danger-lip: #9f1239;
 
@@ -54,13 +56,12 @@
         inset 0 1px 2px rgba(15, 23, 42, 0.08),
         0 1px 0 rgba(255, 255, 255, 0.85);
 
-      --radius: 16px;
+      --radius: 15px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      /* Obsidian Matte Hardware Palette (Dark) */
       --bg-base: #0c0e12;
       --bg-dot: rgba(255, 255, 255, 0.055);
       --chassis-top: #20252e;
@@ -78,17 +79,19 @@
       --tx: #f9572a;
       --tx-top: #ff7147;
       --tx-lip: #9e2a0a;
-      --tx-soft: rgba(249, 87, 42, 0.16);
+      --tx-soft: rgba(249, 87, 42, 0.17);
       --tx-glow: rgba(249, 87, 42, 0.35);
 
       --rx: #10b981;
       --rx-top: #34d399;
       --rx-lip: #046c4e;
-      --rx-soft: rgba(16, 185, 129, 0.16);
+      --rx-soft: rgba(16, 185, 129, 0.17);
       --rx-glow: rgba(16, 185, 129, 0.32);
 
       --indigo: #818cf8;
+      --indigo-soft: rgba(129, 140, 248, 0.16);
       --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
       --danger: #f43f5e;
       --danger-lip: #881337;
 
@@ -114,44 +117,38 @@
       font-family: var(--font-sans);
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 20% 0%, rgba(240, 78, 31, 0.08), transparent 45%),
-        radial-gradient(circle at 85% 10%, rgba(13, 148, 136, 0.09), transparent 45%),
+        radial-gradient(circle at 18% 0%, rgba(240, 78, 31, 0.08), transparent 45%),
+        radial-gradient(circle at 86% 8%, rgba(13, 148, 136, 0.09), transparent 45%),
         radial-gradient(var(--bg-dot) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 22px 22px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 13.5px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Floating Studio Console Header */
-    .navbar {
-      padding: 1rem 1.25rem 0;
-    }
+    /* Header */
+    .navbar { padding: 0.9rem 1.1rem 0; }
 
     .navbar-inner {
-      max-width: 1160px;
+      max-width: 1220px;
       margin: 0 auto;
       background: linear-gradient(180deg, var(--chassis-top), var(--chassis-bottom));
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 0.65rem 1.15rem;
+      padding: 0.6rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
       box-shadow: var(--card-shadow);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
 
     .brand-cube {
       width: 34px;
@@ -161,40 +158,21 @@
       color: #fff;
       display: grid;
       place-items: center;
-      box-shadow:
-        0 4px 0 var(--tx-lip),
-        0 8px 16px var(--tx-glow),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 0 var(--tx-lip), 0 8px 16px var(--tx-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
       transform: translateY(-1px);
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+    .brand-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
     /* Hardware LED Rack */
     .led-rack {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.7rem;
+      flex-wrap: wrap;
       background: var(--chassis-well);
-      padding: 0.38rem 0.85rem;
+      padding: 0.36rem 0.8rem;
       border-radius: 999px;
       box-shadow: var(--inset-shadow);
     }
@@ -202,101 +180,62 @@
     .led-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
     }
 
     .led {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #475569;
       box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
       transition: all 0.2s;
     }
 
-    .led.on-pwr {
-      background: radial-gradient(circle at 35% 35%, #86efac, #16a34a);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
+    .led.on-pwr { background: radial-gradient(circle at 35% 35%, #86efac, #16a34a); box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); }
+    .led.on-tx { background: radial-gradient(circle at 35% 35%, #fdba74, #f04e1f); box-shadow: 0 0 9px rgba(240, 78, 31, 0.85); }
+    .led.on-rx { background: radial-gradient(circle at 35% 35%, #5eead4, #0d9488); box-shadow: 0 0 9px rgba(20, 184, 166, 0.85); }
+    .led.on-sync { background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b); box-shadow: 0 0 9px rgba(245, 158, 11, 0.9); }
+    .led.on-ack { background: radial-gradient(circle at 35% 35%, #c4b5fd, #6366f1); box-shadow: 0 0 9px rgba(99, 102, 241, 0.9); }
 
-    .led.on-tx {
-      background: radial-gradient(circle at 35% 35%, #fdba74, #f04e1f);
-      box-shadow: 0 0 10px rgba(240, 78, 31, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
+    .nav-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
 
-    .led.on-rx {
-      background: radial-gradient(circle at 35% 35%, #5eead4, #0d9488);
-      box-shadow: 0 0 10px rgba(20, 184, 166, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .led.on-sync {
-      background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b);
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    /* Main 3D Stage */
+    /* Stage */
     .stage {
-      max-width: 1160px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 1rem 1.25rem 1.75rem;
+      padding: 0.95rem 1.1rem 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1rem;
       flex: 1;
-      perspective: 1400px;
     }
 
-    /* 3D Hardware Deck Panel */
     .deck {
       background: linear-gradient(180deg, var(--chassis-top) 0%, var(--chassis-bottom) 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--card-shadow);
-      position: relative;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
 
-    /* Control Strip Deck */
-    .control-strip {
-      padding: 0.8rem 1.1rem;
+    /* Mode Dock */
+    .mode-dock {
+      padding: 0.65rem 0.9rem;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
-    .ctrl-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    /* Recessed 3D Segmented Track */
     .seg-well {
       display: inline-flex;
+      flex-wrap: wrap;
       background: var(--chassis-well);
       padding: 4px;
       border-radius: 10px;
@@ -308,335 +247,238 @@
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.14s ease;
     }
 
     .seg-key.active {
       background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
       color: var(--text);
-      box-shadow:
-        0 2px 0 var(--key-lip),
-        0 4px 8px rgba(0, 0, 0, 0.12),
-        inset 0 1px 0 var(--rim-light);
+      box-shadow: 0 2px 0 var(--key-lip), 0 4px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 var(--rim-light);
       transform: translateY(-1px);
     }
 
-    select.hw-select {
-      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+    .seg-key.mode-active {
+      background: linear-gradient(180deg, var(--tx-top), var(--tx));
+      color: #ffffff;
+      box-shadow: 0 2px 0 var(--tx-lip), 0 4px 10px var(--tx-glow);
+      transform: translateY(-1px);
+    }
+
+    /* DSP Control Strip */
+    .dsp-strip {
+      padding: 0.7rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ctrl-group { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    select.hw-select, input.hw-field {
+      background: var(--chassis-well);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 12px;
+      padding: 7px 10px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-family: var(--font-sans);
       outline: none;
-      cursor: pointer;
-      box-shadow: 0 2px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
+      box-shadow: var(--inset-shadow);
+      width: 100%;
     }
 
-    /* Tactile 3D Toggle Switch */
-    .hw-switch-box {
+    select.hw-select {
+      width: auto;
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+      box-shadow: 0 2px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    input.hw-field:focus, textarea.hw-input:focus { border-color: var(--tx); }
+
+    .toggle-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.42rem;
       background: var(--chassis-well);
-      padding: 5px 11px;
-      border-radius: 10px;
+      padding: 4px 9px;
+      border-radius: 8px;
       box-shadow: var(--inset-shadow);
       cursor: pointer;
       user-select: none;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
-    .switch {
-      position: relative;
-      width: 42px;
-      height: 22px;
-      display: inline-block;
-    }
+    .toggle-pill input { accent-color: var(--indigo); cursor: pointer; }
+    .toggle-pill.active-pill { color: var(--indigo); }
 
-    .switch input { opacity: 0; width: 0; height: 0; }
-
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: rgba(100, 116, 139, 0.35);
-      border-radius: 999px;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
-      transition: 0.2s;
-    }
-
-    .slider::before {
-      content: "";
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      left: 3px;
-      top: 3px;
-      background: linear-gradient(180deg, #ffffff, #cbd5e1);
-      border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-      transition: 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .switch input:checked + .slider {
-      background: linear-gradient(90deg, var(--indigo), #6366f1);
-    }
-
-    .switch input:checked + .slider::before {
-      transform: translateX(20px);
-    }
-
-    /* 2-Column Hardware Console Layout */
+    /* Workspace Grid */
     .console-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-      gap: 1.15rem;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+      gap: 1.05rem;
       align-items: start;
     }
 
-    .col-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
+    .col-stack { display: flex; flex-direction: column; gap: 1.05rem; }
 
-    @media (max-width: 900px) {
-      .console-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 940px) { .console-grid { grid-template-columns: 1fr; } }
 
     .deck-head {
-      padding: 0.95rem 1.2rem;
+      padding: 0.85rem 1.1rem;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
-    .deck-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
+    .deck-title-wrap { display: flex; align-items: center; gap: 0.55rem; }
 
     .module-tag {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 6px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .module-tag.tx { background: var(--tx-soft); color: var(--tx); }
     .module-tag.rx { background: var(--rx-soft); color: var(--rx); }
+    .module-tag.pro { background: var(--indigo-soft); color: var(--indigo); }
 
-    .deck-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
+    .deck-title { font-size: 14px; font-weight: 700; }
 
     .deck-body {
-      padding: 1.15rem 1.2rem;
+      padding: 1rem 1.1rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
-    /* Recessed Input Well */
     textarea.hw-input {
       width: 100%;
-      min-height: 116px;
+      min-height: 92px;
       background: var(--chassis-well);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 10px;
       color: var(--text);
-      padding: 0.85rem 0.95rem;
+      padding: 0.75rem 0.85rem;
       font-family: var(--font-sans);
-      font-size: 14px;
+      font-size: 13.5px;
       resize: vertical;
       outline: none;
       box-shadow: var(--inset-shadow);
-      transition: border-color 0.15s;
     }
 
-    textarea.hw-input:focus {
-      border-color: var(--tx);
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
     }
 
-    .meta-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
 
-    .preset-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .field-stack { display: flex; flex-direction: column; gap: 0.25rem; }
+    .field-stack label { font-size: 11px; font-weight: 700; color: var(--text-muted); font-family: var(--font-mono); text-transform: uppercase; }
 
-    /* 3D Mechanical Keycap Buttons */
+    /* 3D Buttons */
     .btn-3d {
-      position: relative;
       border: none;
-      border-radius: 10px;
+      border-radius: 9px;
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 13px;
-      height: 40px;
-      padding: 0 18px;
+      font-size: 12.5px;
+      height: 38px;
+      padding: 0 15px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
       user-select: none;
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
     }
 
-    .btn-3d:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: translateY(2px);
-    }
+    .btn-3d:disabled { opacity: 0.5; cursor: not-allowed; transform: translateY(2px); }
 
     .btn-3d-tx {
       background: linear-gradient(180deg, var(--tx-top), var(--tx));
-      color: #ffffff;
-      box-shadow:
-        0 4px 0 var(--tx-lip),
-        0 10px 20px -4px var(--tx-glow),
-        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--tx-lip), 0 8px 16px -4px var(--tx-glow), inset 0 1px 1px rgba(255, 255, 255, 0.4);
     }
-
-    .btn-3d-tx:hover:not(:disabled) { filter: brightness(1.05); }
-    .btn-3d-tx:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--tx-lip), 0 3px 8px var(--tx-glow);
-    }
+    .btn-3d-tx:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--tx-lip); }
 
     .btn-3d-rx {
       background: linear-gradient(180deg, var(--rx-top), var(--rx));
-      color: #ffffff;
-      box-shadow:
-        0 4px 0 var(--rx-lip),
-        0 10px 20px -4px var(--rx-glow),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--rx-lip), 0 8px 16px -4px var(--rx-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
+    .btn-3d-rx:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--rx-lip); }
 
-    .btn-3d-rx:hover:not(:disabled) { filter: brightness(1.05); }
-    .btn-3d-rx:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--rx-lip), 0 3px 8px var(--rx-glow);
+    .btn-3d-indigo {
+      background: linear-gradient(180deg, #6366f1, #4f46e5);
+      color: #fff;
+      box-shadow: 0 4px 0 #3730a3, 0 8px 16px -4px rgba(79, 70, 229, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
     }
+    .btn-3d-indigo:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #3730a3; }
 
     .btn-3d-danger {
       background: linear-gradient(180deg, #fb7185, var(--danger));
-      color: #ffffff;
-      box-shadow:
-        0 4px 0 var(--danger-lip),
-        0 8px 16px rgba(225, 29, 72, 0.28),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--danger-lip), 0 6px 14px rgba(225, 29, 72, 0.28);
     }
-
-    .btn-3d-danger:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--danger-lip);
-    }
+    .btn-3d-danger:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--danger-lip); }
 
     .btn-3d-key {
       background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
       color: var(--text);
       border: 1px solid var(--border);
-      box-shadow:
-        0 3px 0 var(--key-lip),
-        0 4px 8px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 var(--rim-light);
+      box-shadow: 0 3px 0 var(--key-lip), 0 4px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--rim-light);
     }
+    .btn-3d-key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--key-lip); }
 
-    .btn-3d-key:active:not(:disabled) {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--key-lip);
-    }
+    .btn-sm { height: 29px; padding: 0 10px; font-size: 11.5px; border-radius: 7px; }
 
-    .btn-sm {
-      height: 30px;
-      padding: 0 11px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .chip-key {
-      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 2px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
-      transition: transform 0.08s, color 0.12s;
-    }
-
-    .chip-key:hover { color: var(--tx); }
-    .chip-key:active { transform: translateY(1.5px); box-shadow: 0 0.5px 0 var(--key-lip); }
+    .action-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .status-text { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .mono { font-family: var(--font-mono); }
 
     .est-readout {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--tx);
       background: var(--tx-soft);
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
     }
 
-    .file-well {
-      background: var(--chassis-well);
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 11px;
-      padding: 1rem;
-      box-shadow: var(--inset-shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .file-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--tx);
-      word-break: break-word;
-    }
-
-    .action-row {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .status-text {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    /* Recessed Progress Meter */
     .meter-track {
       width: 100%;
-      height: 8px;
+      height: 7px;
       background: var(--chassis-well);
       border-radius: 999px;
       overflow: hidden;
@@ -651,26 +493,35 @@
       transition: width 0.08s linear;
     }
 
-    /* Recessed 3D OLED Viewport */
-    .oled-bezel {
-      background: #070a10;
-      border-radius: 13px;
-      padding: 2px;
-      border: 1px solid #263042;
-      box-shadow:
-        inset 0 6px 18px rgba(0, 0, 0, 0.85),
-        0 2px 0 rgba(255, 255, 255, 0.14);
-      position: relative;
-      overflow: hidden;
+    /* Telemetry Box */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
     }
 
-    /* Subtle curved glass reflection */
-    .oled-bezel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, transparent 38%, transparent 100%);
-      pointer-events: none;
+    @media (max-width: 520px) { .telemetry-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .stat-cap {
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.5rem 0.6rem;
+      box-shadow: 0 3px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
+    }
+
+    .stat-k { font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; color: var(--text-muted); display: block; }
+    .stat-v { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--text); }
+
+    /* OLED 3D Spectrum */
+    .oled-bezel {
+      background: #070a10;
+      border-radius: 12px;
+      padding: 2px;
+      border: 1px solid #263042;
+      box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.85), 0 2px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
     }
 
     .oled-topbar {
@@ -678,190 +529,65 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 7px 11px;
-      background: rgba(15, 23, 42, 0.85);
+      padding: 6px 10px;
+      background: rgba(15, 23, 42, 0.88);
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: #94a3b8;
-      position: relative;
-      z-index: 2;
-    }
-
-    .oled-tabs {
-      display: inline-flex;
-      gap: 4px;
-      background: rgba(0, 0, 0, 0.45);
-      padding: 2px;
-      border-radius: 6px;
-    }
-
-    .oled-tab {
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
-      cursor: pointer;
+      color: #94a3b8;
     }
 
-    .oled-tab.active {
-      background: #14b8a6;
-      color: #042f2e;
-    }
+    .oled-tabs { display: inline-flex; gap: 3px; background: rgba(0, 0, 0, 0.45); padding: 2px; border-radius: 6px; }
+    .oled-tab { border: none; background: transparent; color: #94a3b8; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; cursor: pointer; }
+    .oled-tab.active { background: #14b8a6; color: #042f2e; }
 
-    .canvas-stage {
-      position: relative;
-      width: 100%;
-      height: 235px;
-      cursor: grab;
-    }
-
+    .canvas-stage { position: relative; width: 100%; height: 225px; cursor: grab; }
     .canvas-stage:active { cursor: grabbing; }
-
-    canvas#spectrumCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    canvas#spectrumCanvas { width: 100%; height: 100%; display: block; }
 
     .drag-hint {
       position: absolute;
-      right: 10px;
-      bottom: 8px;
+      right: 9px;
+      bottom: 7px;
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: rgba(148, 163, 184, 0.65);
+      font-size: 9px;
+      color: rgba(148, 163, 184, 0.6);
       pointer-events: none;
     }
 
     .threshold-ctrl {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .threshold-ctrl input[type="range"] {
-      width: 96px;
-      accent-color: var(--amber);
-      cursor: pointer;
-    }
-
-    /* Channel Map 3D Key Tiles */
-    .carrier-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.55rem;
-    }
-
-    @media (max-width: 520px) {
-      .carrier-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .carrier-cap {
-      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 0.55rem 0.65rem;
-      box-shadow: 0 3px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .carrier-name {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-    }
-
-    .c-sync { color: var(--amber); }
-    .c-zero { color: var(--tx); }
-    .c-one { color: var(--rx); }
-    .c-end { color: var(--indigo); }
-
-    .carrier-hz {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .airgap-steps {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
       gap: 0.45rem;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    .airgap-steps li {
-      display: flex;
-      align-items: baseline;
-      gap: 0.55rem;
-    }
-
-    .step-pill {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--tx);
-      background: var(--tx-soft);
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      display: inline-grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    /* Bitstream & Packets */
-    .sub-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.4rem;
-    }
-
-    .sub-title {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--text-muted);
     }
+
+    .threshold-ctrl input[type="range"] { width: 88px; accent-color: var(--amber); cursor: pointer; }
+
+    /* Bitstream & Smart Inbox */
+    .sub-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.35rem; }
+    .sub-title { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
 
     .bitstream-well {
       display: block;
       background: var(--chassis-well);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 0.65rem 0.8rem;
+      padding: 0.55rem 0.75rem;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--rx);
       word-break: break-all;
-      min-height: 38px;
-      max-height: 76px;
+      min-height: 34px;
+      max-height: 68px;
       overflow-y: auto;
       box-shadow: var(--inset-shadow);
     }
 
-    .inbox-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
+    .inbox-list { display: flex; flex-direction: column; gap: 0.65rem; max-height: 410px; overflow-y: auto; padding-right: 2px; }
 
     .inbox-empty {
       background: var(--chassis-well);
@@ -869,7 +595,7 @@
       border-radius: 10px;
       padding: 1rem;
       text-align: center;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
       box-shadow: var(--inset-shadow);
     }
@@ -879,62 +605,110 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--rx);
       border-radius: 10px;
-      padding: 0.75rem 0.9rem;
+      padding: 0.8rem 0.9rem;
       box-shadow: 0 3px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .pkt-card.failed { border-left-color: var(--danger); }
+    .pkt-card.vault { border-left-color: var(--indigo); }
+    .pkt-card.attend { border-left-color: var(--amber); }
 
-    .pkt-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .pkt-badges { display: flex; gap: 0.4rem; align-items: center; }
+    .pkt-top { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; }
+    .pkt-badges { display: flex; gap: 0.35rem; align-items: center; flex-wrap: wrap; }
 
     .pill {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 5px;
     }
 
     .pill.ok { background: var(--rx-soft); color: var(--rx); }
     .pill.fail { background: rgba(225, 29, 72, 0.14); color: var(--danger); }
     .pill.kind { background: var(--tx-soft); color: var(--tx); }
+    .pill.fec { background: var(--indigo-soft); color: var(--indigo); }
+    .pill.warn { background: var(--amber-soft); color: var(--amber); }
 
-    .pkt-time {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
+    .pkt-body { font-size: 13px; color: var(--text); word-break: break-word; display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .smart-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+
+    .info-box {
+      background: var(--chassis-well);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+      font-size: 12px;
+      color: var(--text-secondary);
+      box-shadow: var(--inset-shadow);
     }
 
-    .pkt-body {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      word-break: break-word;
+    /* Fullscreen Overlays (Proximity Lock & Audience Strobe) */
+    .overlay-lock {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(9, 12, 18, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      color: #f8fafc;
+    }
+
+    .lock-card {
+      background: #151922;
+      border: 1px solid #2e3748;
+      border-radius: 18px;
+      padding: 2rem;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
       display: flex;
+      flex-direction: column;
+      gap: 1rem;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
     }
 
-    /* Footer */
+    .strobe-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .poll-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 960;
+      max-width: 340px;
+      width: calc(100% - 40px);
+      background: linear-gradient(180deg, var(--chassis-top), var(--chassis-bottom));
+      border: 2px solid var(--indigo);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
     .footer-bar {
-      max-width: 1160px;
+      max-width: 1220px;
       width: 100%;
       margin: 0 auto;
-      padding: 0 1.25rem 1.25rem;
+      padding: 0 1.1rem 1.2rem;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       display: flex;
       justify-content: space-between;
@@ -942,7 +716,6 @@
       gap: 0.5rem;
     }
 
-    .mono { font-family: var(--font-mono); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -957,163 +730,331 @@
             <path d="M2 12h2l3-7 4 14 3-9 2 4h6"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">SonicModem</span>
-          <span class="brand-sub">Acoustic FSK Transceiver · v2.0</span>
+        <div>
+          <span class="brand-title">SonicModem OS</span>
+          <span class="brand-sub">v3.0 · OFDM · Hamming FEC · AES-256 · WebRTC</span>
         </div>
       </div>
 
-      <div class="led-rack" aria-label="Hardware Indicators">
+      <div class="led-rack" aria-label="Hardware Status LEDs">
         <span class="led-item"><span class="led on-pwr"></span>PWR</span>
         <span class="led-item"><span id="ledTx" class="led"></span>TX</span>
         <span class="led-item"><span id="ledRx" class="led"></span>RX</span>
         <span class="led-item"><span id="ledSync" class="led"></span>LOCK</span>
+        <span class="led-item"><span id="ledAck" class="led"></span>ACK</span>
       </div>
 
       <div class="nav-actions">
-        <span id="globalState" class="mono" style="font-size:11.5px; color:var(--text-secondary);">STANDBY</span>
+        <button id="voiceCmdBtn" class="btn-3d btn-3d-key btn-sm" type="button" title="Say 'Beam WiFi', 'Send UPI', or 'Broadcast Hello'">Voice Trigger</button>
         <button id="themeToggle" class="btn-3d btn-3d-key btn-sm" type="button">Obsidian Dark</button>
       </div>
     </div>
   </header>
 
   <main class="stage">
-    <!-- Top 3D Control Strip -->
-    <section class="deck control-strip" aria-label="Modem Configuration">
+    <!-- Primary Product Suite Mode Dock -->
+    <section class="deck mode-dock" aria-label="Application Modes">
+      <div class="seg-well" id="appModeTabs">
+        <button type="button" class="seg-key mode-active" data-mode="drop">1. SonicDrop</button>
+        <button type="button" class="seg-key" data-mode="attendance">2. Anti-Proxy Attendance</button>
+        <button type="button" class="seg-key" data-mode="vault">3. Secret Vault</button>
+        <button type="button" class="seg-key" data-mode="easter">4. Easter Egg (.WAV)</button>
+        <button type="button" class="seg-key" data-mode="pro">5. Pro Lab (WebRTC / Live / Lock)</button>
+      </div>
+      <span id="globalState" class="mono" style="font-size:11px; font-weight:700; color:var(--text-secondary);">STANDBY</span>
+    </section>
+
+    <!-- Global DSP & Networking Engine Bar -->
+    <section class="deck dsp-strip" aria-label="DSP Engine Controls">
       <div class="ctrl-group">
         <span class="ctrl-label">Band</span>
         <div class="seg-well">
-          <button type="button" class="seg-key active" data-band="audible">Audible (1.2–3.0k)</button>
-          <button type="button" class="seg-key" data-band="ultrasonic">Ultrasonic (17.2–19.6k)</button>
+          <button type="button" class="seg-key active" data-band="audible">Audible</button>
+          <button type="button" class="seg-key" data-band="ultrasonic">Ultrasonic</button>
         </div>
-      </div>
 
-      <div class="ctrl-group">
-        <label class="ctrl-label" for="baudSelect">Baud</label>
-        <select id="baudSelect" class="hw-select">
-          <option value="0.10">10 bps · Safe</option>
-          <option value="0.075" selected>13.3 bps · Balanced</option>
-          <option value="0.05">20 bps · Fast</option>
+        <span class="ctrl-label" style="margin-left:4px;">Mod</span>
+        <div class="seg-well">
+          <button type="button" class="seg-key active" data-mod="fsk">FSK (1x)</button>
+          <button type="button" class="seg-key" data-mod="ofdm" title="4 Parallel Frequency Pairs = 4x Speed">Mini-OFDM (4x)</button>
+        </div>
+
+        <select id="baudSelect" class="hw-select" title="Symbol duration">
+          <option value="0.095">Safe</option>
+          <option value="0.072" selected>Balanced</option>
+          <option value="0.052">Fast</option>
         </select>
       </div>
 
-      <label class="hw-switch-box" title="Route TX directly into internal FFT analyser without microphone">
-        <span class="ctrl-label">Internal Loopback</span>
-        <span class="switch">
-          <input type="checkbox" id="loopbackToggle" />
-          <span class="slider"></span>
-        </span>
-      </label>
+      <div class="ctrl-group">
+        <label class="toggle-pill" title="Hamming(7,4) Forward Error Correction auto-repairs corrupted bits">
+          <input type="checkbox" id="fecToggle" checked /> Hamming FEC
+        </label>
+        <label class="toggle-pill" title="Receiver sends acoustic ACK beep; sender auto-retries if missed">
+          <input type="checkbox" id="ackToggle" /> 2-Way ACK
+        </label>
+        <label class="toggle-pill" title="Auto re-broadcast received packets with TTL > 1 to extend range">
+          <input type="checkbox" id="meshToggle" /> Mesh Relay
+        </label>
+        <label class="toggle-pill" title="Layer soft harmonic pentatonic chord under carrier frequencies">
+          <input type="checkbox" id="maskToggle" /> Chime Mask
+        </label>
+        <label class="toggle-pill" title="Internal audio bus test without microphone">
+          <input type="checkbox" id="loopbackToggle" /> Loopback
+        </label>
+      </div>
     </section>
 
-    <!-- 2-Column Hardware Console -->
+    <!-- Main 2-Column Hardware Console -->
     <div class="console-grid">
-      <!-- Left Stack: Transmitter + Carrier Deck -->
+      <!-- LEFT COLUMN: Mode Workspace + Telemetry -->
       <div class="col-stack">
-        <section class="deck">
+        <!-- MODE 1: SONICDROP -->
+        <section class="deck mode-panel" id="panel-drop">
           <div class="deck-head">
             <div class="deck-title-wrap">
-              <span class="module-tag tx">TX-01</span>
-              <h2 class="deck-title">Transmitter</h2>
+              <span class="module-tag tx">DROP</span>
+              <h2 class="deck-title">SonicDrop — Smart Action Cards</h2>
             </div>
-            <div class="seg-well">
-              <button type="button" id="tabText" class="seg-key active">Text</button>
-              <button type="button" id="tabFile" class="seg-key">File</button>
+            <div class="seg-well" id="dropSubTabs">
+              <button type="button" class="seg-key active" data-drop="text">Text</button>
+              <button type="button" class="seg-key" data-drop="wifi">Wi-Fi</button>
+              <button type="button" class="seg-key" data-drop="url">Link</button>
+              <button type="button" class="seg-key" data-drop="contact">Card</button>
+              <button type="button" class="seg-key" data-drop="upi">UPI</button>
+              <button type="button" class="seg-key" data-drop="file">File</button>
             </div>
           </div>
 
           <div class="deck-body">
-            <div id="textModeBox" style="display:flex; flex-direction:column; gap:0.7rem;">
-              <textarea id="messageInput" class="hw-input" maxlength="240" placeholder="Type payload to modulate into acoustic FSK waves...">Hello Air-Gap!</textarea>
-              <div class="meta-strip">
-                <div class="preset-row">
-                  <button type="button" class="chip-key" data-preset="Hello Air-Gap!">Hello Air-Gap!</button>
-                  <button type="button" class="chip-key" data-preset="SonicModem CRC-8 OK">CRC-8 Check</button>
-                  <button type="button" class="chip-key" data-preset="No Wi-Fi. Pure Sound.">Air-Gap Demo</button>
-                </div>
-                <span id="txEstimate" class="est-readout">14 B · ~11.3s</span>
+            <!-- Sub: Text -->
+            <div class="drop-sub" id="drop-text">
+              <textarea id="messageInput" class="hw-input" maxlength="220" placeholder="Type text to beam...">Hello from SonicModem v3!</textarea>
+            </div>
+
+            <!-- Sub: Wi-Fi -->
+            <div class="drop-sub hidden" id="drop-wifi">
+              <div class="form-grid">
+                <div class="field-stack"><label>Wi-Fi Name (SSID)</label><input id="wifiSsid" class="hw-field" value="Studio_5G" /></div>
+                <div class="field-stack"><label>Password</label><input id="wifiPass" class="hw-field" value="Sonic#2026" /></div>
               </div>
             </div>
 
-            <div id="fileModeBox" class="file-well hidden">
+            <!-- Sub: URL -->
+            <div class="drop-sub hidden" id="drop-url">
+              <div class="form-grid">
+                <div class="field-stack"><label>Link Title</label><input id="urlTitle" class="hw-field" value="GitHub Repo" /></div>
+                <div class="field-stack"><label>URL</label><input id="urlHref" class="hw-field" value="https://github.com/Suman-Raj-19/sonic-modem" /></div>
+              </div>
+            </div>
+
+            <!-- Sub: Contact Card -->
+            <div class="drop-sub hidden" id="drop-contact">
+              <div class="form-grid">
+                <div class="field-stack"><label>Full Name</label><input id="cardName" class="hw-field" value="Suman Raj" /></div>
+                <div class="field-stack"><label>Role / Tag</label><input id="cardRole" class="hw-field" value="CS Developer" /></div>
+                <div class="field-stack" style="grid-column: 1 / -1;"><label>GitHub / LinkedIn / Handle</label><input id="cardHandle" class="hw-field" value="github.com/Suman-Raj-19" /></div>
+              </div>
+            </div>
+
+            <!-- Sub: Sonic UPI Quick-Beam -->
+            <div class="drop-sub hidden" id="drop-upi">
+              <div class="form-grid">
+                <div class="field-stack"><label>UPI ID (VPA)</label><input id="upiId" class="hw-field" value="demo@upi" /></div>
+                <div class="field-stack"><label>Amount (INR, optional)</label><input id="upiAmt" class="hw-field" type="number" min="1" value="150" /></div>
+                <div class="field-stack" style="grid-column: 1 / -1;"><label>Payee Name</label><input id="upiName" class="hw-field" value="Suman Raj" /></div>
+              </div>
+            </div>
+
+            <!-- Sub: Small File -->
+            <div class="drop-sub hidden" id="drop-file">
               <div class="action-row" style="justify-content:space-between;">
                 <input type="file" id="fileInput" />
-                <button type="button" class="chip-key" id="loadSampleBtn">Load payload.json</button>
+                <button type="button" id="loadSampleBtn" class="btn-3d btn-3d-key btn-sm">Load payload.json</button>
               </div>
-              <div id="fileMeta" class="file-meta">No file loaded (recommended &le; 256 bytes)</div>
+              <div id="fileMeta" class="info-box mono" style="margin-top:0.5rem;">No file loaded (use Mini-OFDM 4x for faster file transfer)</div>
             </div>
 
+            <div class="action-row" style="justify-content:space-between;">
+              <div class="action-row">
+                <button type="button" id="sendDropBtn" class="btn-3d btn-3d-tx">Broadcast Sound</button>
+                <button type="button" id="stopTxBtn" class="btn-3d btn-3d-danger hidden">Abort</button>
+              </div>
+              <div class="action-row">
+                <label class="toggle-pill" title="Inject 3 random bit flips during TX to prove Hamming(7,4) auto-repair live">
+                  <input type="checkbox" id="noiseSimToggle" /> Simulate Bit Noise
+                </label>
+                <span id="txEstimate" class="est-readout">~6.4s</span>
+              </div>
+            </div>
+
+            <div class="meter-track"><div id="txProgress" class="meter-fill"></div></div>
+            <span id="txStatus" class="status-text">Ready to broadcast</span>
+          </div>
+        </section>
+
+        <!-- MODE 2: ANTI-PROXY ATTENDANCE BEACON -->
+        <section class="deck mode-panel hidden" id="panel-attendance">
+          <div class="deck-head">
+            <div class="deck-title-wrap">
+              <span class="module-tag tx">BEACON</span>
+              <h2 class="deck-title">Anti-Proxy Attendance Beacon</h2>
+            </div>
+            <span class="pill warn">15s ROTATING TOKEN</span>
+          </div>
+          <div class="deck-body">
+            <div class="info-box">
+              Broadcasts a cryptographic time-locked token over room audio (best in <strong>Ultrasonic</strong>). Forwarding via WhatsApp fails because tokens expire every 15s and require physical room reception.
+            </div>
+            <div class="form-grid">
+              <div class="field-stack"><label>Session / Class ID</label><input id="attSession" class="hw-field" value="CS301-LAB" /></div>
+              <div class="field-stack"><label>Host Secret Key</label><input id="attSecret" class="hw-field" value="ROOM-KEY-99" /></div>
+              <div class="field-stack" style="grid-column: 1 / -1;"><label>Your Student Name / Roll (for Check-in)</label><input id="attStudent" class="hw-field" value="Suman Raj (B.Tech CS)" /></div>
+            </div>
             <div class="action-row">
-              <button type="button" id="sendBtn" class="btn-3d btn-3d-tx">Broadcast Audio</button>
-              <button type="button" id="stopTxBtn" class="btn-3d btn-3d-danger hidden">Abort</button>
-              <span id="txStatus" class="status-text">Ready to modulate</span>
+              <button type="button" id="beaconToggleBtn" class="btn-3d btn-3d-tx">Start Rotating Beacon</button>
+              <button type="button" id="sendSingleBeaconBtn" class="btn-3d btn-3d-key">Pulse Once</button>
+              <button type="button" id="exportAttCsvBtn" class="btn-3d btn-3d-key btn-sm">Export Log CSV</button>
             </div>
+            <div id="beaconStatus" class="info-box mono">Beacon idle · Verified Check-ins: 0</div>
+          </div>
+        </section>
 
-            <div class="meter-track">
-              <div id="txProgress" class="meter-fill"></div>
+        <!-- MODE 3: ZERO-TRACE ENCRYPTED SECRET VAULT -->
+        <section class="deck mode-panel hidden" id="panel-vault">
+          <div class="deck-head">
+            <div class="deck-title-wrap">
+              <span class="module-tag pro">AES-256</span>
+              <h2 class="deck-title">Zero-Trace Encrypted Secret Vault</h2>
+            </div>
+            <span class="pill fec">PBKDF2 + GCM</span>
+          </div>
+          <div class="deck-body">
+            <div class="info-box">
+              Encrypts passwords or <code>.env</code> secrets locally using <strong>AES-256-GCM</strong> before sound modulation. Receiver must enter your PIN to decrypt; secret auto-shreds from RAM after countdown.
+            </div>
+            <textarea id="vaultSecret" class="hw-input" style="min-height:76px;" placeholder="API_KEY=sk_live_98234...">DB_PASS=Sup3rS3cret#99</textarea>
+            <div class="form-grid">
+              <div class="field-stack"><label>4–8 Digit Unlock PIN</label><input id="vaultPin" class="hw-field mono" type="password" value="2026" /></div>
+              <div class="field-stack">
+                <label>Auto-Destruct Timer</label>
+                <select id="vaultTtl" class="hw-select" style="width:100%;">
+                  <option value="10">10 Seconds</option>
+                  <option value="15" selected>15 Seconds</option>
+                  <option value="30">30 Seconds</option>
+                </select>
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="sendVaultBtn" class="btn-3d btn-3d-indigo">Encrypt &amp; Beam Secret</button>
+              <span id="vaultStatus" class="status-text">Zero cloud · Zero history</span>
             </div>
           </div>
         </section>
 
-        <!-- Carrier Frequency Keycaps + Quick Air-Gap Guide -->
-        <section class="deck">
-          <div class="deck-head" style="padding: 0.75rem 1.2rem;">
-            <span class="deck-title" style="font-size:13.5px;">Carrier Map &amp; Air-Gap Link</span>
-            <span id="bandBadge" class="pill kind">AUDIBLE</span>
+        <!-- MODE 4: SONIC EASTER EGG (.WAV EXPORTER) -->
+        <section class="deck mode-panel hidden" id="panel-easter">
+          <div class="deck-head">
+            <div class="deck-title-wrap">
+              <span class="module-tag tx">.WAV</span>
+              <h2 class="deck-title">Sonic Easter Egg — Audio/Video Stego</h2>
+            </div>
+            <span class="pill ok">48 kHz PCM</span>
           </div>
-          <div class="deck-body" style="padding: 0.95rem 1.2rem; gap: 0.9rem;">
-            <div class="carrier-grid">
-              <div class="carrier-cap">
-                <span class="carrier-name c-sync">SYNC</span>
-                <span id="tileSync" class="carrier-hz">1.2 kHz</span>
-              </div>
-              <div class="carrier-cap">
-                <span class="carrier-name c-zero">BIT 0</span>
-                <span id="tileZero" class="carrier-hz">1.8 kHz</span>
-              </div>
-              <div class="carrier-cap">
-                <span class="carrier-name c-one">BIT 1</span>
-                <span id="tileOne" class="carrier-hz">2.4 kHz</span>
-              </div>
-              <div class="carrier-cap">
-                <span class="carrier-name c-end">END</span>
-                <span id="tileEnd" class="carrier-hz">3.0 kHz</span>
+          <div class="deck-body">
+            <div class="info-box">
+              Synthesizes a real downloadable <code>.wav</code> file carrying your hidden URL or coupon code. Drop it into a YouTube video, Reel, or Podcast — anyone listening with SonicModem unlocks the secret live!
+            </div>
+            <div class="form-grid">
+              <div class="field-stack"><label>Reward / Secret Title</label><input id="eggTitle" class="hw-field" value="Hidden CTF Flag" /></div>
+              <div class="field-stack"><label>Secret URL or Coupon Code</label><input id="eggPayload" class="hw-field" value="SONIC-HACK-50OFF" /></div>
+            </div>
+            <div class="action-row">
+              <button type="button" id="exportWavBtn" class="btn-3d btn-3d-tx">Generate &amp; Download .WAV</button>
+              <button type="button" id="previewEggBtn" class="btn-3d btn-3d-key">Broadcast Live</button>
+            </div>
+            <div id="eggStatus" class="info-box mono">Tip: Turn ON Ultrasonic + Chime Mask for stealth musical .WAV tracks.</div>
+          </div>
+        </section>
+
+        <!-- MODE 5: PRO LAB (WEBRTC, AUDIENCE TRIGGERS, PROXIMITY LOCK) -->
+        <section class="deck mode-panel hidden" id="panel-pro">
+          <div class="deck-head">
+            <div class="deck-title-wrap">
+              <span class="module-tag pro">PRO LAB</span>
+              <h2 class="deck-title">WebRTC Bridge, Live Sync &amp; Proximity Lock</h2>
+            </div>
+          </div>
+          <div class="deck-body">
+            <!-- 5A. Audience Live Sync -->
+            <div class="info-box">
+              <strong style="color:var(--text);">1. Multi-Room Audience Triggers</strong> — Synchronize all listening phones in a hall instantly:
+              <div class="action-row" style="margin-top:0.5rem;">
+                <button type="button" class="btn-3d btn-3d-tx btn-sm" data-trigger="STROBE|Sync Lightshow Active!">Flash Strobe</button>
+                <button type="button" class="btn-3d btn-3d-indigo btn-sm" data-trigger="POLL|Did SonicModem blow your mind?">Push Live Poll</button>
+                <button type="button" class="btn-3d btn-3d-rx btn-sm" data-trigger="CUE|Next Slide: Live DSP Demo">Stage Cue</button>
               </div>
             </div>
 
-            <ul class="airgap-steps">
-              <li><span class="step-pill">1</span><span>Set identical <strong>Band</strong> &amp; <strong>Baud</strong> on sender &amp; receiver (Loopback OFF for air-gap).</span></li>
-              <li><span class="step-pill">2</span><span>Press <strong>Start Mic</strong> on receiver; place phone speaker 15–30 cm away at 75% volume.</span></li>
-              <li><span class="step-pill">3</span><span>Press <strong>Broadcast Audio</strong> on sender — watch the 3D FFT terrain lock &amp; decode.</span></li>
-            </ul>
+            <!-- 5B. Sonic-to-WebRTC Multi-MB Pairing -->
+            <div class="info-box">
+              <strong style="color:var(--text);">2. Sonic-to-WebRTC P2P Bridge (Unlimited File Size)</strong> — Uses sound to beam a Room Token, then opens a real <code>RTCDataChannel</code> for fast multi-MB file transfer (test across 2 browser tabs or same-origin devices!):
+              <div class="action-row" style="margin-top:0.5rem;">
+                <button type="button" id="rtcHostBtn" class="btn-3d btn-3d-indigo btn-sm">Host &amp; Beam Room</button>
+                <input type="file" id="rtcFileInput" disabled style="font-size:11.5px; max-width:190px;" />
+              </div>
+              <div id="rtcStatus" class="mono" style="margin-top:0.45rem; font-size:11px; color:var(--indigo);">WebRTC idle · Open a 2nd tab with Mic/Loopback to auto-pair via sound</div>
+            </div>
+
+            <!-- 5C. Ultrasonic Proximity Auto-Lock -->
+            <div class="info-box">
+              <strong style="color:var(--text);">3. Proximity Auto-Lock Companion</strong> — Receiver monitors acoustic presence pulses; if your phone walks away (&gt;5s silence), screen blurs &amp; locks automatically.
+              <div class="action-row" style="margin-top:0.5rem;">
+                <button type="button" id="proxEmitBtn" class="btn-3d btn-3d-key btn-sm">Start Presence Pulse (Phone)</button>
+                <button type="button" id="proxGuardBtn" class="btn-3d btn-3d-danger btn-sm">Arm Auto-Lock Guard (Laptop)</button>
+              </div>
+              <div id="proxStatus" class="mono" style="margin-top:0.4rem; font-size:11px;">Guard disarmed</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Engine Telemetry Deck -->
+        <section class="deck">
+          <div class="deck-body" style="padding:0.85rem 1.05rem;">
+            <div class="telemetry-grid">
+              <div class="stat-cap"><span class="stat-k">THROUGHPUT</span><span id="statSpeed" class="stat-v">13.9 bps</span></div>
+              <div class="stat-cap"><span class="stat-k">ERROR CTRL</span><span id="statFec" class="stat-v">Hamming 7,4</span></div>
+              <div class="stat-cap"><span class="stat-k">BITS FIXED</span><span id="statRepaired" class="stat-v" style="color:var(--rx);">0</span></div>
+              <div class="stat-cap"><span class="stat-k">MESH HOPS</span><span id="statHops" class="stat-v" style="color:var(--indigo);">0</span></div>
+            </div>
           </div>
         </section>
       </div>
 
-      <!-- Right Stack: Receiver + Interactive 3D OLED Spectrum -->
+      <!-- RIGHT COLUMN: Receiver + 3D OLED Spectrum + Smart Action Inbox -->
       <section class="deck">
         <div class="deck-head">
           <div class="deck-title-wrap">
-            <span class="module-tag rx">RX-02</span>
+            <span class="module-tag rx">RX-DSP</span>
             <h2 class="deck-title">Receiver &amp; 3D Spectrum</h2>
           </div>
           <div class="threshold-ctrl">
             <label for="thresholdSlider">THRESH</label>
-            <input type="range" id="thresholdSlider" min="70" max="220" value="135" />
-            <span id="thresholdVal">135</span>
+            <input type="range" id="thresholdSlider" min="60" max="220" value="130" />
+            <span id="thresholdVal">130</span>
           </div>
         </div>
 
         <div class="deck-body">
           <div class="action-row">
             <button type="button" id="listenBtn" class="btn-3d btn-3d-rx">Start Mic Listening</button>
+            <button type="button" id="calibrateBtn" class="btn-3d btn-3d-key btn-sm" title="Measures 2s of ambient room noise to auto-set FFT threshold">Calibrate Room (2s)</button>
             <span id="rxStatus" class="status-text">Receiver standby</span>
           </div>
 
-          <!-- Recessed 3D OLED Display -->
           <div class="oled-bezel">
             <div class="oled-topbar">
-              <span>3D ACOUSTIC FIELD · <strong id="scopeRange" style="color:#5eead4;">0 – 4.0 kHz</strong></span>
+              <span>3D ACOUSTIC FIELD · <strong id="scopeRange" style="color:#5eead4;">0.7 – 4.3 kHz</strong></span>
               <div class="oled-tabs">
                 <button type="button" id="view3dBtn" class="oled-tab active">3D TERRAIN</button>
                 <button type="button" id="view2dBtn" class="oled-tab">2D BARS</button>
@@ -1128,18 +1069,18 @@
           <div>
             <div class="sub-bar">
               <span class="sub-title">Demodulated Bitstream</span>
-              <span id="bitCount" class="mono" style="font-size:11px; color:var(--text-muted);">0 bits</span>
+              <span id="bitCount" class="mono" style="font-size:10.5px; color:var(--text-muted);">0 bits</span>
             </div>
             <code id="bitStream" class="bitstream-well">Waiting for SYNC preamble...</code>
           </div>
 
           <div>
             <div class="sub-bar">
-              <span class="sub-title">Decoded Packets</span>
+              <span class="sub-title">Smart Action Inbox</span>
               <button type="button" id="clearInboxBtn" class="btn-3d btn-3d-key btn-sm">Clear</button>
             </div>
             <div id="inbox" class="inbox-list">
-              <div class="inbox-empty">No packets yet. Toggle Internal Loopback ON and press Broadcast Audio to test the 3D terrain!</div>
+              <div class="inbox-empty">No packets yet. Toggle <strong>Loopback</strong> ON, switch to <strong>Mini-OFDM (4x)</strong>, and try SonicDrop, Vault, or Attendance!</div>
             </div>
           </div>
         </div>
@@ -1148,33 +1089,121 @@
   </main>
 
   <footer class="footer-bar">
-    <span id="footerCarriers">CARRIERS: SYNC 1.2k · 0 1.8k · 1 2.4k · END 3.0k Hz</span>
-    <span>FSK / 1024-PT FFT / CRC-8 (0x07) · ZERO NETWORK</span>
+    <span id="footerCarriers">AUDIBLE FSK/OFDM (1.0–4.0 kHz) · ACK 4.0 kHz</span>
+    <span>HAMMING(7,4) FEC · AES-256-GCM · WEBRTC · ZERO BACKEND</span>
   </footer>
 
+  <!-- Proximity Auto-Lock Overlay -->
+  <div id="lockOverlay" class="overlay-lock hidden">
+    <div class="lock-card">
+      <div class="brand-cube" style="width:48px; height:48px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2 style="font-size:20px;">Proximity Lock Active</h2>
+      <p style="font-size:13px; color:#94a3b8;">Acoustic presence beacon signal lost for over 5 seconds. Return your paired phone near the microphone or unlock manually.</p>
+      <button type="button" id="manualUnlockBtn" class="btn-3d btn-3d-rx">Unlock Workspace</button>
+    </div>
+  </div>
+
+  <!-- Audience Strobe Overlay -->
+  <div id="strobeOverlay" class="strobe-flash"></div>
+
+  <!-- Live Audience Poll Toast -->
+  <div id="pollToast" class="poll-toast hidden">
+    <div class="pkt-top">
+      <span class="pill fec">LIVE ROOM POLL</span>
+      <button type="button" id="closePollBtn" class="btn-3d btn-3d-key btn-sm">Close</button>
+    </div>
+    <div id="pollQuestion" style="font-weight:700; font-size:14px;">Question</div>
+    <div class="action-row">
+      <button type="button" class="btn-3d btn-3d-rx btn-sm" id="pollYes">Yes, Awesome!</button>
+      <button type="button" class="btn-3d btn-3d-key btn-sm" id="pollNo">Needs More Speed</button>
+    </div>
+    <div id="pollFeedback" class="mono" style="font-size:11px; color:var(--rx);"></div>
+  </div>
+
   <script>
-    // ==========================================
-    // 1. SIGNAL PROFILES & CRC-8 PROTOCOL
-    // ==========================================
+    // ======================================================
+    // 0. DYNAMIC PWA MANIFEST (INSTALLABLE OFFLINE SUPPORT)
+    // ======================================================
+    (() => {
+      const manifest = {
+        name: 'SonicModem OS v3.0',
+        short_name: 'SonicModem',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#0c0e12',
+        theme_color: '#f04e1f'
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+
+    // ======================================================
+    // 1. SIGNAL PROFILES, HAMMING(7,4) FEC, CRC-8 & AES-GCM
+    // ======================================================
     const PROFILES = {
       audible: {
         name: 'Audible',
-        SYNC: 1200, ZERO: 1800, ONE: 2400, END: 3000,
-        viewMin: 0, viewMax: 4000,
-        rangeLabel: '0 – 4.0 kHz',
-        carrierText: 'CARRIERS: SYNC 1.2k · 0 1.8k · 1 2.4k · END 3.0k Hz'
+        SYNC: 1000,
+        ZERO: 1600,
+        ONE: 2500,
+        END: 3700,
+        ACK: 4000,
+        // 4 Dual-Rail Parallel Pairs for Mini-OFDM (4 bits/symbol)
+        ofdmPairs: [
+          [1300, 1600],
+          [1900, 2200],
+          [2500, 2800],
+          [3100, 3400]
+        ],
+        viewMin: 700,
+        viewMax: 4300,
+        rangeLabel: '0.7 – 4.3 kHz',
+        carrierText: 'AUDIBLE: SYNC 1.0k · OFDM 1.3–3.4k · END 3.7k · ACK 4.0k Hz'
       },
       ultrasonic: {
         name: 'Ultrasonic',
-        SYNC: 17200, ZERO: 18000, ONE: 18800, END: 19600,
-        viewMin: 16000, viewMax: 21000,
-        rangeLabel: '16.0 – 21.0 kHz',
-        carrierText: 'CARRIERS: SYNC 17.2k · 0 18.0k · 1 18.8k · END 19.6k Hz'
+        SYNC: 16800,
+        ZERO: 17850,
+        ONE: 18900,
+        END: 20050,
+        ACK: 20450,
+        ofdmPairs: [
+          [17150, 17500],
+          [17850, 18200],
+          [18550, 18900],
+          [19250, 19600]
+        ],
+        viewMin: 16400,
+        viewMax: 20900,
+        rangeLabel: '16.4 – 20.9 kHz',
+        carrierText: 'ULTRASONIC: SYNC 16.8k · OFDM 17.15–19.6k · END 20.05k · ACK 20.45k Hz'
       }
     };
 
-    const TYPE_TEXT = 0x01;
-    const TYPE_FILE = 0x02;
+    const PKT_TYPE = {
+      TEXT: 0x01,
+      FILE: 0x02,
+      WIFI: 0x03,
+      URL: 0x04,
+      CONTACT: 0x05,
+      TRIGGER: 0x06,
+      WEBRTC: 0x07,
+      UPI: 0x08,
+      ATTENDANCE: 0x09,
+      VAULT: 0x0A,
+      PROX: 0x0B
+    };
+
+    const TYPE_LABELS = {
+      0x01: 'TEXT', 0x02: 'FILE', 0x03: 'WI-FI', 0x04: 'LINK',
+      0x05: 'CONTACT', 0x06: 'LIVE CUE', 0x07: 'WEBRTC',
+      0x08: 'UPI PAY', 0x09: 'ATTENDANCE', 0x0A: 'VAULT', 0x0B: 'PROXIMITY'
+    };
 
     function computeCRC8(bytes) {
       let crc = 0x00;
@@ -1187,100 +1216,280 @@
       return crc;
     }
 
-    function bytesToBits(bytes) {
-      let bits = '';
-      for (let i = 0; i < bytes.length; i++) bits += bytes[i].toString(2).padStart(8, '0');
+    function hammingEncodeNibble(n) {
+      const d1 = (n >> 3) & 1, d2 = (n >> 2) & 1, d3 = (n >> 1) & 1, d4 = n & 1;
+      const p1 = d1 ^ d2 ^ d4;
+      const p2 = d1 ^ d3 ^ d4;
+      const p3 = d2 ^ d3 ^ d4;
+      return `${p1}${p2}${d1}${p3}${d2}${d3}${d4}`;
+    }
+
+    function hammingEncodeBytes(bytes) {
+      let out = '';
+      for (let i = 0; i < bytes.length; i++) {
+        out += hammingEncodeNibble((bytes[i] >> 4) & 0x0F);
+        out += hammingEncodeNibble(bytes[i] & 0x0F);
+      }
+      return out;
+    }
+
+    function hammingDecodeNibble(bits7) {
+      const b = [0, 1, 2, 3, 4, 5, 6].map(i => bits7[i] === '1' ? 1 : 0);
+      const s1 = b[0] ^ b[2] ^ b[4] ^ b[6];
+      const s2 = b[1] ^ b[2] ^ b[5] ^ b[6];
+      const s3 = b[3] ^ b[4] ^ b[5] ^ b[6];
+      const syndrome = s1 | (s2 << 1) | (s3 << 2);
+      let fixed = 0;
+      if (syndrome >= 1 && syndrome <= 7) {
+        b[syndrome - 1] ^= 1;
+        fixed = 1;
+      }
+      const val = (b[2] << 3) | (b[4] << 2) | (b[5] << 1) | b[6];
+      return { val, fixed };
+    }
+
+    function hammingDecodeToBytes(bitStr) {
+      const byteCount = Math.floor(bitStr.length / 14);
+      const bytes = new Uint8Array(byteCount);
+      let repaired = 0;
+      for (let i = 0; i < byteCount; i++) {
+        const hi = hammingDecodeNibble(bitStr.slice(i * 14, i * 14 + 7));
+        const lo = hammingDecodeNibble(bitStr.slice(i * 14 + 7, i * 14 + 14));
+        bytes[i] = (hi.val << 4) | lo.val;
+        repaired += hi.fixed + lo.fixed;
+      }
+      return { bytes, repaired };
+    }
+
+    function rawBitsToBytes(bitStr) {
+      const byteCount = Math.floor(bitStr.length / 8);
+      const bytes = new Uint8Array(byteCount);
+      for (let i = 0; i < byteCount; i++) {
+        bytes[i] = parseInt(bitStr.slice(i * 8, i * 8 + 8), 2);
+      }
+      return bytes;
+    }
+
+    function bytesToRawBits(bytes) {
+      let s = '';
+      for (let i = 0; i < bytes.length; i++) s += bytes[i].toString(2).padStart(8, '0');
+      return s;
+    }
+
+    // Frame: [TYPE(1), PKT_ID(1), TTL(1), FLAGS(1), LEN_HI(1), LEN_LO(1), PAYLOAD(N), CRC8(1)]
+    function buildFrameBytes(type, payloadBytes, { pktId = null, ttl = 2, ackReq = false, fec = true } = {}) {
+      const len = payloadBytes.length;
+      const frame = new Uint8Array(6 + len);
+      frame[0] = type;
+      frame[1] = pktId !== null ? pktId : Math.floor(Math.random() * 255) + 1;
+      frame[2] = ttl;
+      frame[3] = (ackReq ? 1 : 0) | (fec ? 2 : 0);
+      frame[4] = (len >> 8) & 0xFF;
+      frame[5] = len & 0xFF;
+      frame.set(payloadBytes, 6);
+      const crc = computeCRC8(frame);
+      const full = new Uint8Array(frame.length + 1);
+      full.set(frame, 0);
+      full[frame.length] = crc;
+      return full;
+    }
+
+    function encodeFrameBits(frameBytes, { fec = true, simulateNoise = false } = {}) {
+      let bits = fec ? hammingEncodeBytes(frameBytes) : bytesToRawBits(frameBytes);
+      if (simulateNoise && bits.length >= 28) {
+        const arr = bits.split('');
+        const blockStep = fec ? 14 : 16;
+        let flipped = 0;
+        for (let idx = blockStep; idx < arr.length - 7 && flipped < 3; idx += blockStep * 2) {
+          arr[idx + 2] = arr[idx + 2] === '1' ? '0' : '1';
+          flipped++;
+        }
+        bits = arr.join('');
+      }
       return bits;
     }
 
-    function encodeTextPacket(text) {
-      const payload = new TextEncoder().encode(text);
-      const len = payload.length;
-      const frame = new Uint8Array(3 + len);
-      frame[0] = TYPE_TEXT;
-      frame[1] = (len >> 8) & 0xFF;
-      frame[2] = len & 0xFF;
-      frame.set(payload, 3);
-      const crc = computeCRC8(frame);
-      const full = new Uint8Array(frame.length + 1);
-      full.set(frame, 0);
-      full[frame.length] = crc;
-      return bytesToBits(full);
-    }
-
-    function encodeFilePacket(fileName, fileBytes) {
-      const nameBytes = new TextEncoder().encode(fileName).slice(0, 200);
-      const payload = new Uint8Array(1 + nameBytes.length + fileBytes.length);
-      payload[0] = nameBytes.length;
-      payload.set(nameBytes, 1);
-      payload.set(fileBytes, 1 + nameBytes.length);
-      const len = payload.length;
-      const frame = new Uint8Array(3 + len);
-      frame[0] = TYPE_FILE;
-      frame[1] = (len >> 8) & 0xFF;
-      frame[2] = len & 0xFF;
-      frame.set(payload, 3);
-      const crc = computeCRC8(frame);
-      const full = new Uint8Array(frame.length + 1);
-      full.set(frame, 0);
-      full[frame.length] = crc;
-      return bytesToBits(full);
-    }
-
-    function decodePacket(bitString) {
-      const totalBytes = Math.floor(bitString.length / 8);
-      if (totalBytes < 4) return { valid: false, type: 'UNKNOWN', text: '[Truncated Frame]' };
-
-      const bytes = new Uint8Array(totalBytes);
-      for (let i = 0; i < totalBytes; i++) {
-        bytes[i] = parseInt(bitString.slice(i * 8, i * 8 + 8), 2);
-      }
-
+    function parseDecodedBytes(bytes, fecUsed, repaired) {
+      if (bytes.length < 7) return null;
       const type = bytes[0];
-      const len = (bytes[1] << 8) | bytes[2];
-      if (totalBytes < 4 + len) return { valid: false, type: 'UNKNOWN', text: '[Incomplete Payload]' };
+      const pktId = bytes[1];
+      const ttl = bytes[2];
+      const flags = bytes[3];
+      const len = (bytes[4] << 8) | bytes[5];
+      if (bytes.length < 7 + len) return null;
 
-      const expectedCrc = computeCRC8(bytes.slice(0, 3 + len));
-      const valid = expectedCrc === bytes[3 + len];
-      const payload = bytes.slice(3, 3 + len);
-
-      if (type === TYPE_FILE && payload.length >= 1) {
-        const nameLen = payload[0];
-        const fileName = new TextDecoder().decode(payload.slice(1, 1 + nameLen)) || 'received.bin';
-        const fileData = payload.slice(1 + nameLen);
-        return { valid, type: 'FILE', fileName, fileData };
-      }
-
-      return { valid, type: 'TEXT', text: new TextDecoder().decode(payload) };
+      const expectedCrc = computeCRC8(bytes.slice(0, 6 + len));
+      const valid = expectedCrc === bytes[6 + len];
+      const payload = bytes.slice(6, 6 + len);
+      return {
+        valid, type, pktId, ttl,
+        ackReq: (flags & 1) !== 0,
+        fecUsed, repaired,
+        payload, rawFrame: bytes.slice(0, 7 + len)
+      };
     }
 
-    // ==========================================
-    // 2. INTERACTIVE 3D TERRAIN & 2D SPECTRUM
-    // ==========================================
+    function smartDecodeBits(bitStr, preferFec) {
+      const tryFec = () => {
+        const { bytes, repaired } = hammingDecodeToBytes(bitStr);
+        return parseDecodedBytes(bytes, true, repaired);
+      };
+      const tryRaw = () => parseDecodedBytes(rawBitsToBytes(bitStr), false, 0);
+
+      const first = preferFec ? tryFec() : tryRaw();
+      if (first && first.valid) return first;
+      const second = preferFec ? tryRaw() : tryFec();
+      if (second && second.valid) return second;
+      return first || second || { valid: false, type: PKT_TYPE.TEXT, pktId: 0, ttl: 0, ackReq: false, fecUsed: preferFec, repaired: 0, payload: new Uint8Array(0) };
+    }
+
+    // Cryptographic Attendance Token Hash (15s Epoch)
+    function computeAttendanceHash(session, epoch, secret) {
+      const str = `${session}|${epoch}|${secret}`;
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return ((h >>> 0) % 65536).toString(16).padStart(4, '0').toUpperCase();
+    }
+
+    // Real AES-256-GCM Secret Vault Encryption
+    async function encryptVaultPayload(secretText, pin, ttlSec) {
+      if (!window.crypto?.subtle) throw new Error('Web Crypto requires HTTPS or localhost');
+      const enc = new TextEncoder();
+      const salt = crypto.getRandomValues(new Uint8Array(4));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const keyMat = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 10000, hash: 'SHA-256' },
+        keyMat, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+      );
+      const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, enc.encode(secretText)));
+      const out = new Uint8Array(1 + 4 + 12 + cipher.length);
+      out[0] = ttlSec;
+      out.set(salt, 1);
+      out.set(iv, 5);
+      out.set(cipher, 17);
+      return out;
+    }
+
+    async function decryptVaultPayload(payloadBytes, pin) {
+      if (payloadBytes.length < 18) throw new Error('Corrupted vault blob');
+      const ttlSec = payloadBytes[0];
+      const salt = payloadBytes.slice(1, 5);
+      const iv = payloadBytes.slice(5, 17);
+      const cipher = payloadBytes.slice(17);
+      const enc = new TextEncoder();
+      const keyMat = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 10000, hash: 'SHA-256' },
+        keyMat, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+      );
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, cipher);
+      return { text: new TextDecoder().decode(plain), ttlSec };
+    }
+
+    // ======================================================
+    // 2. DIRECT 48kHz PCM .WAV SYNTHESIZER (EASTER EGG)
+    // ======================================================
+    function synthesizeModemWav(bits, profile, bitDuration, isOfdm, useMask) {
+      const sampleRate = 48000;
+      const paddedBits = isOfdm && bits.length % 4 !== 0
+        ? bits + '0'.repeat(4 - (bits.length % 4))
+        : bits;
+      const symbolCount = isOfdm ? paddedBits.length / 4 : paddedBits.length;
+      const syncDur = Math.max(0.24, bitDuration * 3);
+      const endDur = Math.max(0.22, bitDuration * 3);
+      const totalDur = syncDur + symbolCount * bitDuration + endDur + 0.12;
+      const numSamples = Math.ceil(totalDur * sampleRate);
+      const pcm = new Int16Array(numSamples);
+
+      const chordFreqs = [220, 277.18, 329.63, 440]; // Pleasant A-major pad below 500Hz
+      const syncEnd = Math.floor(syncDur * sampleRate);
+      const dataEnd = syncEnd + Math.floor(symbolCount * bitDuration * sampleRate);
+      const endStop = dataEnd + Math.floor(endDur * sampleRate);
+      const symSamples = bitDuration * sampleRate;
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        let sig = 0;
+
+        if (i < syncEnd) {
+          sig = 0.72 * Math.sin(2 * Math.PI * profile.SYNC * t);
+        } else if (i < dataEnd) {
+          const sIdx = Math.min(symbolCount - 1, Math.floor((i - syncEnd) / symSamples));
+          if (isOfdm) {
+            for (let k = 0; k < 4; k++) {
+              const bit = paddedBits[sIdx * 4 + k] === '1' ? 1 : 0;
+              const f = profile.ofdmPairs[k][bit];
+              sig += 0.19 * Math.sin(2 * Math.PI * f * t);
+            }
+          } else {
+            const f = paddedBits[sIdx] === '1' ? profile.ONE : profile.ZERO;
+            sig = 0.72 * Math.sin(2 * Math.PI * f * t);
+          }
+        } else if (i < endStop) {
+          sig = 0.72 * Math.sin(2 * Math.PI * profile.END * t);
+        }
+
+        // Smooth fade in/out
+        let env = 1.0;
+        if (i < 600) env = i / 600;
+        else if (i > endStop - 600 && i <= endStop) env = Math.max(0, (endStop - i) / 600);
+        else if (i > endStop) env = 0;
+
+        let out = sig * env;
+        if (useMask && i <= endStop) {
+          let pad = 0;
+          for (let c = 0; c < chordFreqs.length; c++) pad += Math.sin(2 * Math.PI * chordFreqs[c] * t);
+          out = out * 0.8 + (pad / 4) * 0.14 * env;
+        }
+
+        pcm[i] = Math.max(-32767, Math.min(32767, Math.round(out * 32767)));
+      }
+
+      // Build RIFF WAV header
+      const buf = new ArrayBuffer(44 + pcm.byteLength);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + pcm.byteLength, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, pcm.byteLength, true);
+      new Int16Array(buf, 44).set(pcm);
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    // ======================================================
+    // 3. INTERACTIVE 3D WATERFALL & 2D SPECTRUM VISUALIZER
+    // ======================================================
     class Acoustic3DVisualizer {
       constructor(canvas, stageEl) {
         this.canvas = canvas;
         this.stageEl = stageEl;
         this.ctx = canvas.getContext('2d');
         this.viewMode = '3d';
-        this.width = 600;
-        this.height = 235;
-
-        // 3D Waterfall Ring Buffer
-        this.cols = 46;
-        this.slices = 20;
+        this.width = 580;
+        this.height = 225;
+        this.cols = 48;
+        this.slices = 19;
         this.history = Array.from({ length: this.slices }, () => new Float32Array(this.cols));
         this.lastSlicePush = 0;
-
-        // Interactive 3D Orbit Camera
         this.targetYaw = -0.22;
-        this.targetPitch = 0.50;
+        this.targetPitch = 0.48;
         this.yaw = -0.22;
-        this.pitch = 0.50;
+        this.pitch = 0.48;
         this.isDragging = false;
-        this.lastX = 0;
-        this.lastY = 0;
-
         this.latestData = null;
         this.sampleRate = 48000;
         this.isActive = false;
@@ -1291,39 +1500,26 @@
       }
 
       bindInteraction() {
-        const startDrag = (x, y) => {
-          this.isDragging = true;
-          this.lastX = x;
-          this.lastY = y;
-        };
-        const moveDrag = (x, y) => {
+        const start = (x, y) => { this.isDragging = true; this.lastX = x; this.lastY = y; };
+        const move = (x, y) => {
           if (!this.isDragging || this.viewMode !== '3d') return;
-          const dx = x - this.lastX;
-          const dy = y - this.lastY;
-          this.lastX = x;
-          this.lastY = y;
-          this.targetYaw = Math.max(-0.75, Math.min(0.75, this.targetYaw + dx * 0.008));
-          this.targetPitch = Math.max(0.22, Math.min(0.95, this.targetPitch + dy * 0.007));
+          this.targetYaw = Math.max(-0.75, Math.min(0.75, this.targetYaw + (x - this.lastX) * 0.008));
+          this.targetPitch = Math.max(0.22, Math.min(0.95, this.targetPitch + (y - this.lastY) * 0.007));
+          this.lastX = x; this.lastY = y;
         };
-        const endDrag = () => { this.isDragging = false; };
-
-        this.stageEl.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
-        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
-        window.addEventListener('mouseup', endDrag);
-
-        this.stageEl.addEventListener('touchstart', (e) => {
-          if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        window.addEventListener('touchmove', (e) => {
-          if (e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        window.addEventListener('touchend', endDrag);
+        const end = () => { this.isDragging = false; };
+        this.stageEl.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+        window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+        window.addEventListener('mouseup', end);
+        this.stageEl.addEventListener('touchstart', e => e.touches[0] && start(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchmove', e => e.touches[0] && move(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        window.addEventListener('touchend', end);
       }
 
       resize() {
         const rect = this.stageEl.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        this.width = Math.max(280, rect.width);
+        this.width = Math.max(260, rect.width);
         this.height = Math.max(180, rect.height);
         this.canvas.width = Math.round(this.width * dpr);
         this.canvas.height = Math.round(this.height * dpr);
@@ -1339,44 +1535,29 @@
         this.isActive = true;
       }
 
-      setIdle() {
-        this.isActive = false;
-      }
+      setIdle() { this.isActive = false; }
 
       project(x, y, z) {
-        const cosY = Math.cos(this.yaw);
-        const sinY = Math.sin(this.yaw);
-        const cosX = Math.cos(this.pitch);
-        const sinX = Math.sin(this.pitch);
-
-        // Rotate Y then X
+        const cosY = Math.cos(this.yaw), sinY = Math.sin(this.yaw);
+        const cosX = Math.cos(this.pitch), sinX = Math.sin(this.pitch);
         const rx = x * cosY - z * sinY;
         const rz1 = x * sinY + z * cosY;
         const ry = y * cosX - rz1 * sinX;
         const rz = y * sinX + rz1 * cosX;
-
-        const camDist = 3.05;
-        const fov = Math.min(this.width, this.height * 2.15) * 0.92;
-        const scale = fov / (rz + camDist);
-
-        return {
-          x: this.width * 0.5 + rx * scale,
-          y: this.height * 0.62 - ry * scale,
-          scale
-        };
+        const scale = (Math.min(this.width, this.height * 2.15) * 0.92) / (rz + 3.05);
+        return { x: this.width * 0.5 + rx * scale, y: this.height * 0.62 - ry * scale };
       }
 
-      sampleCurrentRow(profile, timeSec) {
+      sampleRow(profile, timeSec) {
         const row = new Float32Array(this.cols);
         if (this.isActive && this.latestData) {
           const nyquist = this.sampleRate / 2;
-          const startBin = Math.max(0, Math.floor((profile.viewMin / nyquist) * this.latestData.length));
-          const endBin = Math.min(this.latestData.length - 1, Math.ceil((profile.viewMax / nyquist) * this.latestData.length));
-          const span = Math.max(1, endBin - startBin);
-
+          const sBin = Math.max(0, Math.floor((profile.viewMin / nyquist) * this.latestData.length));
+          const eBin = Math.min(this.latestData.length - 1, Math.ceil((profile.viewMax / nyquist) * this.latestData.length));
+          const span = Math.max(1, eBin - sBin);
           for (let c = 0; c < this.cols; c++) {
-            const b0 = startBin + Math.floor((c / this.cols) * span);
-            const b1 = Math.max(b0 + 1, startBin + Math.floor(((c + 1) / this.cols) * span));
+            const b0 = sBin + Math.floor((c / this.cols) * span);
+            const b1 = Math.max(b0 + 1, sBin + Math.floor(((c + 1) / this.cols) * span));
             let peak = 0;
             for (let b = b0; b < b1 && b < this.latestData.length; b++) {
               if (this.latestData[b] > peak) peak = this.latestData[b];
@@ -1384,32 +1565,23 @@
             row[c] = peak;
           }
         } else {
-          // Subtle living idle wave so 3D terrain feels responsive immediately
           for (let c = 0; c < this.cols; c++) {
             const u = c / (this.cols - 1);
-            const wave =
-              Math.sin(u * 10 + timeSec * 1.8) * 9 +
-              Math.cos(u * 19 - timeSec * 1.2) * 6 + 18;
-            row[c] = Math.max(0, wave);
+            row[c] = Math.max(0, Math.sin(u * 10 + timeSec * 1.7) * 8 + Math.cos(u * 18 - timeSec * 1.2) * 5 + 16);
           }
         }
         return row;
       }
 
       render(nowMs, profile, threshold) {
-        const ctx = this.ctx;
-        const w = this.width;
-        const h = this.height;
-
-        // Smooth camera damping
+        const ctx = this.ctx, w = this.width, h = this.height;
         this.yaw += (this.targetYaw - this.yaw) * 0.12;
         this.pitch += (this.targetPitch - this.pitch) * 0.12;
 
-        // Background studio OLED gradient
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-        bgGrad.addColorStop(0, '#070b12');
-        bgGrad.addColorStop(1, '#0d1522');
-        ctx.fillStyle = bgGrad;
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#070b12');
+        bg.addColorStop(1, '#0d1522');
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, w, h);
 
         if (this.viewMode === '2d') {
@@ -1417,212 +1589,115 @@
           return;
         }
 
-        // Push new slice into 3D waterfall at ~24Hz
         if (nowMs - this.lastSlicePush > 42) {
           this.history.pop();
-          this.history.unshift(this.sampleCurrentRow(profile, nowMs * 0.001));
+          this.history.unshift(this.sampleRow(profile, nowMs * 0.001));
           this.lastSlicePush = nowMs;
         }
 
-        const xSpan = 2.65;
-        const zSpan = 1.95;
-
-        // Draw subtle 3D floor grid
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+        const xSpan = 2.68, zSpan = 1.92;
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
         ctx.lineWidth = 1;
         for (let g = 0; g <= 8; g++) {
           const wx = -xSpan / 2 + (g / 8) * xSpan;
-          const pA = this.project(wx, 0, -zSpan / 2);
-          const pB = this.project(wx, 0, zSpan / 2);
-          ctx.beginPath();
-          ctx.moveTo(pA.x, pA.y);
-          ctx.lineTo(pB.x, pB.y);
-          ctx.stroke();
+          const a = this.project(wx, 0, -zSpan / 2), b = this.project(wx, 0, zSpan / 2);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
 
-        // Draw 3D waterfall slices back-to-front (painter's algorithm)
         for (let s = this.slices - 1; s >= 0; s--) {
-          const depthRatio = s / (this.slices - 1); // 0 = front, 1 = back
-          const wz = -zSpan * 0.45 + depthRatio * zSpan;
+          const d = s / (this.slices - 1);
+          const wz = -zSpan * 0.45 + d * zSpan;
           const row = this.history[s];
-
-          let maxVal = 0;
+          let maxV = 0;
           const pts = [];
           for (let c = 0; c < this.cols; c++) {
             const wx = -xSpan / 2 + (c / (this.cols - 1)) * xSpan;
-            const val = row[c];
-            if (val > maxVal) maxVal = val;
-            const wy = (val / 255) * 0.92;
-            pts.push({ ...this.project(wx, wy, wz), val });
+            if (row[c] > maxV) maxV = row[c];
+            pts.push(this.project(wx, (row[c] / 255) * 0.92, wz));
           }
-
-          const baseLeft = this.project(-xSpan / 2, 0, wz);
-          const baseRight = this.project(xSpan / 2, 0, wz);
-
-          // Occluding dark fill beneath each 3D wave ridge
+          const bL = this.project(-xSpan / 2, 0, wz), bR = this.project(xSpan / 2, 0, wz);
           ctx.beginPath();
-          ctx.moveTo(baseLeft.x, baseLeft.y);
+          ctx.moveTo(bL.x, bL.y);
           for (let c = 0; c < pts.length; c++) ctx.lineTo(pts[c].x, pts[c].y);
-          ctx.lineTo(baseRight.x, baseRight.y);
+          ctx.lineTo(bR.x, bR.y);
           ctx.closePath();
-
-          const alphaFill = 0.86 - depthRatio * 0.35;
-          ctx.fillStyle = `rgba(9, 14, 24, ${alphaFill.toFixed(2)})`;
+          ctx.fillStyle = `rgba(9, 14, 24, ${(0.86 - d * 0.35).toFixed(2)})`;
           ctx.fill();
 
-          // Glowing 3D ridge line
           ctx.beginPath();
-          for (let c = 0; c < pts.length; c++) {
-            if (c === 0) ctx.moveTo(pts[c].x, pts[c].y);
-            else ctx.lineTo(pts[c].x, pts[c].y);
-          }
-
-          const hot = this.isActive && maxVal >= threshold;
-          const fade = 1 - depthRatio * 0.72;
-          if (hot) {
-            ctx.strokeStyle = s === 0
-              ? 'rgba(255, 113, 71, 0.98)'
-              : `rgba(20, 184, 166, ${(fade * 0.95).toFixed(2)})`;
-            ctx.lineWidth = s === 0 ? 2.2 : 1.4;
-          } else {
-            ctx.strokeStyle = s === 0
-              ? 'rgba(94, 234, 212, 0.85)'
-              : `rgba(56, 189, 248, ${(fade * 0.42).toFixed(2)})`;
-            ctx.lineWidth = s === 0 ? 1.7 : 1.05;
-          }
+          for (let c = 0; c < pts.length; c++) c === 0 ? ctx.moveTo(pts[c].x, pts[c].y) : ctx.lineTo(pts[c].x, pts[c].y);
+          const hot = this.isActive && maxV >= threshold;
+          const fade = 1 - d * 0.72;
+          ctx.strokeStyle = hot
+            ? (s === 0 ? 'rgba(255, 113, 71, 0.98)' : `rgba(20, 184, 166, ${(fade * 0.95).toFixed(2)})`)
+            : (s === 0 ? 'rgba(94, 234, 212, 0.85)' : `rgba(56, 189, 248, ${(fade * 0.42).toFixed(2)})`);
+          ctx.lineWidth = s === 0 ? (hot ? 2.2 : 1.7) : (hot ? 1.35 : 1.0);
           ctx.stroke();
         }
 
-        // Front-plane threshold reference line in 3D space
-        const threshY = (threshold / 255) * 0.92;
         const frontZ = -zSpan * 0.45;
-        const tL = this.project(-xSpan / 2, threshY, frontZ);
-        const tR = this.project(xSpan / 2, threshY, frontZ);
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.72)';
-        ctx.lineWidth = 1.2;
+        const ty = (threshold / 255) * 0.92;
+        const tL = this.project(-xSpan / 2, ty, frontZ), tR = this.project(xSpan / 2, ty, frontZ);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.75)';
         ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(tL.x, tL.y);
-        ctx.lineTo(tR.x, tR.y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(tL.x, tL.y); ctx.lineTo(tR.x, tR.y); ctx.stroke();
         ctx.setLineDash([]);
 
-        // Project 4 carrier beacons onto the front 3D axis
-        const freqSpan = profile.viewMax - profile.viewMin;
-        const carriers = [
+        const span = profile.viewMax - profile.viewMin;
+        const beacons = [
           { freq: profile.SYNC, label: 'SYNC', color: '#fbbf24' },
-          { freq: profile.ZERO, label: '0', color: '#fb923c' },
-          { freq: profile.ONE, label: '1', color: '#2dd4bf' },
-          { freq: profile.END, label: 'END', color: '#a78bfa' }
+          { freq: profile.ZERO, label: 'DATA', color: '#2dd4bf' },
+          { freq: profile.END, label: 'END', color: '#a78bfa' },
+          { freq: profile.ACK, label: 'ACK', color: '#fb7185' }
         ];
-
-        ctx.font = '700 10px ui-monospace, SFMono-Regular, monospace';
+        ctx.font = '700 9.5px ui-monospace, monospace';
         ctx.textAlign = 'center';
-
-        for (const car of carriers) {
-          const u = (car.freq - profile.viewMin) / freqSpan;
-          const wx = -xSpan / 2 + u * xSpan;
-          const pBase = this.project(wx, 0, frontZ - 0.05);
-          const pTop = this.project(wx, 0.92, frontZ);
-
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
-          ctx.setLineDash([2, 3]);
-          ctx.beginPath();
-          ctx.moveTo(pBase.x, pBase.y);
-          ctx.lineTo(pTop.x, pTop.y);
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          ctx.fillStyle = car.color;
-          ctx.beginPath();
-          ctx.arc(pBase.x, pBase.y, 2.8, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillText(car.label, pBase.x, pBase.y + 13);
+        for (const b of beacons) {
+          const wx = -xSpan / 2 + ((b.freq - profile.viewMin) / span) * xSpan;
+          const p = this.project(wx, 0, frontZ - 0.05);
+          ctx.fillStyle = b.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillText(b.label, p.x, p.y + 12);
         }
       }
 
       render2D(profile, threshold, timeSec) {
-        const ctx = this.ctx;
-        const w = this.width;
-        const h = this.height;
-        const plotH = h - 26;
-
-        // Horizontal grid
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
-        for (let r = 1; r <= 3; r++) {
-          const y = 22 + (plotH / 4) * r;
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
-        }
-
-        const row = this.sampleCurrentRow(profile, timeSec);
-        const barW = w / this.cols;
-
-        const grad = ctx.createLinearGradient(0, h, 0, 22);
-        grad.addColorStop(0, '#0d9488');
-        grad.addColorStop(0.7, '#2dd4bf');
-        grad.addColorStop(1, '#ff7147');
-
+        const ctx = this.ctx, w = this.width, h = this.height, plotH = h - 24;
+        const row = this.sampleRow(profile, timeSec);
+        const bw = w / this.cols;
+        const grad = ctx.createLinearGradient(0, h, 0, 20);
+        grad.addColorStop(0, '#0d9488'); grad.addColorStop(0.7, '#2dd4bf'); grad.addColorStop(1, '#ff7147');
         for (let i = 0; i < this.cols; i++) {
-          const val = row[i];
-          const bh = (val / 255) * plotH;
-          ctx.fillStyle = (this.isActive && val >= threshold) ? grad : '#25334a';
-          ctx.fillRect(i * barW + 1, h - bh, Math.max(barW - 2, 2), bh);
+          const bh = (row[i] / 255) * plotH;
+          ctx.fillStyle = (this.isActive && row[i] >= threshold) ? grad : '#25334a';
+          ctx.fillRect(i * bw + 1, h - bh, Math.max(bw - 2, 2), bh);
         }
-
-        // Threshold line
         const ty = h - (threshold / 255) * plotH;
         ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
         ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        ctx.moveTo(0, ty);
-        ctx.lineTo(w, ty);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(w, ty); ctx.stroke();
         ctx.setLineDash([]);
-
-        // Markers
-        const freqSpan = profile.viewMax - profile.viewMin;
-        const markers = [
-          { freq: profile.SYNC, label: `SYNC ${(profile.SYNC / 1000).toFixed(1)}k`, color: '#fbbf24' },
-          { freq: profile.ZERO, label: `0 · ${(profile.ZERO / 1000).toFixed(1)}k`, color: '#fb923c' },
-          { freq: profile.ONE, label: `1 · ${(profile.ONE / 1000).toFixed(1)}k`, color: '#2dd4bf' },
-          { freq: profile.END, label: `END ${(profile.END / 1000).toFixed(1)}k`, color: '#a78bfa' }
-        ];
-
-        ctx.font = '700 10px ui-monospace, SFMono-Regular, monospace';
-        ctx.textAlign = 'center';
-        for (const m of markers) {
-          const x = ((m.freq - profile.viewMin) / freqSpan) * w;
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
-          ctx.setLineDash([2, 4]);
-          ctx.beginPath();
-          ctx.moveTo(x, 18);
-          ctx.lineTo(x, h);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.fillStyle = m.color;
-          ctx.fillText(m.label, x, 13);
-        }
       }
     }
 
-    // ==========================================
-    // 3. SHARED AUDIO ENGINE (TX + RX + LOOPBACK)
-    // ==========================================
-    class SonicModemEngine {
+    // ======================================================
+    // 4. ACOUSTIC ENGINE (FSK + 4x MINI-OFDM + ACK + CHIME)
+    // ======================================================
+    class SonicEngineV3 {
       constructor() {
         this.audioCtx = null;
         this.analyser = null;
         this.loopbackBus = null;
         this.micStream = null;
         this.micSource = null;
-        this.activeOsc = null;
+        this.activeNodes = [];
         this.pollTimer = null;
         this.progressTimer = null;
         this.isListening = false;
         this.mode = null;
+        this.rxHoldUntil = 0;
+        this.waitingAckResolve = null;
+        this.lastPresenceSignalAt = performance.now();
       }
 
       ensureContext() {
@@ -1642,6 +1717,83 @@
           this.loopbackBus.gain.value = 1.0;
           this.loopbackBus.connect(this.analyser);
         }
+      }
+
+      getPeakEnergy(targetFreq, dataArray) {
+        const binWidth = this.audioCtx.sampleRate / this.analyser.fftSize;
+        const centerBin = Math.round(targetFreq / binWidth);
+        let peak = 0;
+        for (let i = centerBin - 1; i <= centerBin + 1; i++) {
+          if (i >= 0 && i < dataArray.length && dataArray[i] > peak) peak = dataArray[i];
+        }
+        return peak;
+      }
+
+      async calibrateRoom(profile) {
+        this.ensureContext();
+        let tempStream = null;
+        let tempSrc = null;
+        if (!this.micStream) {
+          tempStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
+          tempSrc = this.audioCtx.createMediaStreamSource(tempStream);
+          tempSrc.connect(this.analyser);
+        }
+
+        const data = new Uint8Array(this.analyser.frequencyBinCount);
+        const samples = [];
+        const start = performance.now();
+
+        return new Promise(resolve => {
+          const timer = setInterval(() => {
+            this.analyser.getByteFrequencyData(data);
+            const nyquist = this.audioCtx.sampleRate / 2;
+            const b0 = Math.max(0, Math.floor((profile.viewMin / nyquist) * data.length));
+            const b1 = Math.min(data.length - 1, Math.ceil((profile.viewMax / nyquist) * data.length));
+            let maxInBand = 0;
+            for (let b = b0; b <= b1; b++) if (data[b] > maxInBand) maxInBand = data[b];
+            samples.push(maxInBand);
+
+            if (performance.now() - start >= 2000) {
+              clearInterval(timer);
+              if (tempSrc) try { tempSrc.disconnect(); } catch (_) {}
+              if (tempStream) tempStream.getTracks().forEach(t => t.stop());
+              samples.sort((a, b) => a - b);
+              const p90 = samples[Math.floor(samples.length * 0.9)] || 60;
+              const optimal = Math.max(85, Math.min(195, Math.round(p90 + 30)));
+              resolve({ floor: p90, optimal });
+            }
+          }, 50);
+        });
+      }
+
+      sendAckTone(profile, useLoopback) {
+        this.ensureContext();
+        const ctx = this.audioCtx;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(profile.ACK, ctx.currentTime + 0.02);
+        osc.connect(gain);
+
+        if (useLoopback) {
+          gain.connect(this.loopbackBus);
+          const mon = ctx.createGain();
+          mon.gain.value = 0.1;
+          gain.connect(mon);
+          mon.connect(ctx.destination);
+        } else {
+          gain.connect(ctx.destination);
+        }
+
+        const t0 = ctx.currentTime + 0.02;
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.linearRampToValueAtTime(0.8, t0 + 0.015);
+        gain.gain.setValueAtTime(0.8, t0 + 0.24);
+        gain.gain.linearRampToValueAtTime(0.001, t0 + 0.28);
+        osc.start(t0);
+        osc.stop(t0 + 0.30);
       }
 
       async startListening(useLoopback, getConfig, callbacks) {
@@ -1665,17 +1817,21 @@
 
         let state = 'IDLE';
         let syncHits = 0;
+        let ackHits = 0;
         let syncLockedAt = 0;
         let dataStartTime = 0;
-        let bitIndex = 0;
+        let symIndex = 0;
         let bitBuffer = '';
-        let lockedBitMs = 75;
+        let lockedBitMs = 72;
         let lockedProfile = getConfig().profile;
+        let lockedOfdm = false;
+        let lockedFec = true;
 
-        callbacks.onStatus(useLoopback ? 'Loopback listening' : `Mic active (${getConfig().profile.name})`, 'rx');
+        callbacks.onStatus(useLoopback ? 'Loopback active' : `Mic active (${getConfig().profile.name})`, 'rx');
 
         this.pollTimer = setInterval(() => {
           if (!this.isListening) return;
+          const now = performance.now();
           const cfg = getConfig();
           const profile = state === 'IDLE' ? cfg.profile : lockedProfile;
           const threshold = cfg.threshold;
@@ -1683,82 +1839,122 @@
           this.analyser.getByteFrequencyData(dataArray);
           callbacks.onSpectrum(dataArray, this.audioCtx.sampleRate);
 
+          // Check ACK carrier if sender is awaiting 2-way ACK
+          const eAck = this.getPeakEnergy(profile.ACK, dataArray);
+          if (this.waitingAckResolve) {
+            if (eAck >= threshold) {
+              ackHits++;
+              if (ackHits >= 5) {
+                const res = this.waitingAckResolve;
+                this.waitingAckResolve = null;
+                ackHits = 0;
+                res(true);
+              }
+            } else {
+              ackHits = 0;
+            }
+          }
+
+          if (now < this.rxHoldUntil) return;
+
           const eSync = this.getPeakEnergy(profile.SYNC, dataArray);
-          const eZero = this.getPeakEnergy(profile.ZERO, dataArray);
-          const eOne = this.getPeakEnergy(profile.ONE, dataArray);
           const eEnd = this.getPeakEnergy(profile.END, dataArray);
-          const now = performance.now();
+
+          let eDataPeak = 0;
+          if ((state === 'IDLE' ? cfg.isOfdm : lockedOfdm)) {
+            for (let k = 0; k < 4; k++) {
+              const p0 = this.getPeakEnergy(profile.ofdmPairs[k][0], dataArray);
+              const p1 = this.getPeakEnergy(profile.ofdmPairs[k][1], dataArray);
+              eDataPeak = Math.max(eDataPeak, p0, p1);
+            }
+          } else {
+            eDataPeak = Math.max(
+              this.getPeakEnergy(profile.ZERO, dataArray),
+              this.getPeakEnergy(profile.ONE, dataArray)
+            );
+          }
+
+          if (eSync >= threshold || eDataPeak >= threshold) {
+            this.lastPresenceSignalAt = now;
+          }
 
           if (state === 'IDLE') {
-            if (eSync >= threshold && eSync > eZero && eSync > eOne) {
+            if (eSync >= threshold && eSync > eDataPeak) {
               syncHits++;
-              if (syncHits >= 12) {
+              if (syncHits >= 11) {
                 state = 'SYNCING';
                 lockedProfile = cfg.profile;
                 lockedBitMs = cfg.bitDuration * 1000;
+                lockedOfdm = cfg.isOfdm;
+                lockedFec = cfg.fec;
                 syncLockedAt = now;
-                callbacks.onStatus('SYNC preamble locked', 'sync');
+                callbacks.onStatus(lockedOfdm ? 'SYNC locked (Mini-OFDM 4x)' : 'SYNC locked (FSK)', 'sync');
               }
             } else {
               syncHits = 0;
             }
           } else if (state === 'SYNCING') {
             if (now - syncLockedAt > 1500) {
-              state = 'IDLE';
-              syncHits = 0;
+              state = 'IDLE'; syncHits = 0;
               callbacks.onStatus('Sync timeout — listening', 'rx');
               return;
             }
-            const eData = Math.max(eZero, eOne);
-            if (eData >= threshold && eData > eSync) {
+            if (eDataPeak >= threshold && eDataPeak > eSync) {
               state = 'RECEIVING';
               dataStartTime = now - fftWindowMs * 0.5;
-              bitIndex = 0;
+              symIndex = 0;
               bitBuffer = '';
-              callbacks.onStatus('Demodulating bitstream...', 'sync');
+              callbacks.onStatus('Demodulating acoustic stream...', 'sync');
             }
           } else if (state === 'RECEIVING') {
-            const sampleTime = dataStartTime + (bitIndex + 0.72) * lockedBitMs;
+            const sampleTime = dataStartTime + (symIndex + 0.72) * lockedBitMs;
 
             if (now >= sampleTime) {
-              if (eEnd >= threshold && eEnd > eZero && eEnd > eOne && bitBuffer.length >= 32) {
-                callbacks.onPacket(decodePacket(bitBuffer), bitBuffer);
-                state = 'IDLE';
-                syncHits = 0;
+              const finishFrame = () => {
+                const pkt = smartDecodeBits(bitBuffer, lockedFec);
+                callbacks.onPacket(pkt, bitBuffer);
+                state = 'IDLE'; syncHits = 0;
                 callbacks.onStatus(useLoopback ? 'Loopback ready' : 'Listening', 'rx');
+              };
+
+              if (eEnd >= threshold && eEnd > eDataPeak && bitBuffer.length >= 48) {
+                finishFrame();
                 return;
               }
 
-              bitBuffer += eOne > eZero ? '1' : '0';
-              bitIndex++;
+              if (lockedOfdm) {
+                let nibble = '';
+                for (let k = 0; k < 4; k++) {
+                  const p0 = this.getPeakEnergy(lockedProfile.ofdmPairs[k][0], dataArray);
+                  const p1 = this.getPeakEnergy(lockedProfile.ofdmPairs[k][1], dataArray);
+                  nibble += p1 > p0 ? '1' : '0';
+                }
+                bitBuffer += nibble;
+              } else {
+                const p0 = this.getPeakEnergy(lockedProfile.ZERO, dataArray);
+                const p1 = this.getPeakEnergy(lockedProfile.ONE, dataArray);
+                bitBuffer += p1 > p0 ? '1' : '0';
+              }
+
+              symIndex++;
               callbacks.onBits(bitBuffer);
 
-              if (bitBuffer.length >= 24) {
-                const pktType = parseInt(bitBuffer.slice(0, 8), 2);
-                const payloadLen = parseInt(bitBuffer.slice(8, 24), 2);
-                const validHeader = (pktType === TYPE_TEXT || pktType === TYPE_FILE) && payloadLen <= 1024;
-                const expectedBits = validHeader ? (4 + payloadLen) * 8 : 4096;
-
-                if (bitBuffer.length >= expectedBits || bitBuffer.length >= 4096) {
-                  callbacks.onPacket(decodePacket(bitBuffer), bitBuffer);
-                  state = 'IDLE';
-                  syncHits = 0;
-                  callbacks.onStatus(useLoopback ? 'Loopback ready' : 'Listening', 'rx');
+              // Exact frame length calculation from 6-byte header
+              const headerBits = lockedFec ? 84 : 48;
+              if (bitBuffer.length >= headerBits) {
+                const hdrBytes = lockedFec
+                  ? hammingDecodeToBytes(bitBuffer.slice(0, 84)).bytes
+                  : rawBitsToBytes(bitBuffer.slice(0, 48));
+                const payloadLen = (hdrBytes[4] << 8) | hdrBytes[5];
+                const validType = hdrBytes[0] >= 1 && hdrBytes[0] <= 12 && payloadLen <= 1024;
+                const expectedBits = validType ? (7 + payloadLen) * (lockedFec ? 14 : 8) : 5000;
+                if (bitBuffer.length >= expectedBits || bitBuffer.length >= 5000) {
+                  finishFrame();
                 }
               }
             }
           }
         }, 5);
-      }
-
-      getPeakEnergy(targetFreq, dataArray) {
-        const binWidth = this.audioCtx.sampleRate / this.analyser.fftSize;
-        const centerBin = Math.round(targetFreq / binWidth);
-        let peak = 0;
-        for (let i = centerBin - 1; i <= centerBin + 1; i++) {
-          if (i >= 0 && i < dataArray.length && dataArray[i] > peak) peak = dataArray[i];
-        }
-        return peak;
       }
 
       stopListening() {
@@ -1769,61 +1965,128 @@
         if (this.micStream) { this.micStream.getTracks().forEach(t => t.stop()); this.micStream = null; }
       }
 
-      transmit(bits, profile, bitDuration, useLoopback, onProgress, onDone) {
+      transmit(bits, cfg, onProgress, onDone) {
         this.abortTransmit();
         this.ensureContext();
-
         const ctx = this.audioCtx;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.connect(gain);
+        const { profile, bitDuration, isOfdm, useLoopback, useMask } = cfg;
 
+        const paddedBits = isOfdm && bits.length % 4 !== 0
+          ? bits + '0'.repeat(4 - (bits.length % 4))
+          : bits;
+        const symbolCount = isOfdm ? paddedBits.length / 4 : paddedBits.length;
+
+        const masterGain = ctx.createGain();
         if (useLoopback) {
-          gain.connect(this.loopbackBus);
-          const monitor = ctx.createGain();
-          monitor.gain.value = 0.12;
-          gain.connect(monitor);
-          monitor.connect(ctx.destination);
+          masterGain.connect(this.loopbackBus);
+          const mon = ctx.createGain();
+          mon.gain.value = 0.12;
+          masterGain.connect(mon);
+          mon.connect(ctx.destination);
         } else {
-          gain.connect(ctx.destination);
+          masterGain.connect(ctx.destination);
         }
 
         const startTime = ctx.currentTime + 0.05;
         const syncDur = Math.max(0.24, bitDuration * 3);
-        const endDur = Math.max(0.20, bitDuration * 3);
-        let t = startTime;
+        const endDur = Math.max(0.22, bitDuration * 3);
+        const dataStart = startTime + syncDur;
+        const endStart = dataStart + symbolCount * bitDuration;
+        const stopTime = endStart + endDur;
 
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.linearRampToValueAtTime(0.85, t + 0.012);
+        // Primary SYNC & END carrier
+        const ctrlOsc = ctx.createOscillator();
+        const ctrlGain = ctx.createGain();
+        ctrlOsc.type = 'sine';
+        ctrlOsc.connect(ctrlGain);
+        ctrlGain.connect(masterGain);
 
-        osc.frequency.setValueAtTime(profile.SYNC, t);
-        t += syncDur;
+        if (!isOfdm) {
+          ctrlGain.gain.setValueAtTime(0.0001, startTime);
+          ctrlGain.gain.linearRampToValueAtTime(0.85, startTime + 0.012);
+          ctrlOsc.frequency.setValueAtTime(profile.SYNC, startTime);
+          let t = dataStart;
+          for (let i = 0; i < paddedBits.length; i++) {
+            ctrlOsc.frequency.setValueAtTime(paddedBits[i] === '1' ? profile.ONE : profile.ZERO, t);
+            t += bitDuration;
+          }
+          ctrlOsc.frequency.setValueAtTime(profile.END, endStart);
+          ctrlGain.gain.setValueAtTime(0.85, stopTime - 0.012);
+          ctrlGain.gain.linearRampToValueAtTime(0.0001, stopTime);
+          ctrlOsc.start(startTime);
+          ctrlOsc.stop(stopTime + 0.02);
+          this.activeNodes.push(ctrlOsc);
+        } else {
+          // Control oscillator handles SYNC + END cleanly
+          ctrlOsc.frequency.setValueAtTime(profile.SYNC, startTime);
+          ctrlOsc.frequency.setValueAtTime(profile.END, endStart);
+          ctrlGain.gain.setValueAtTime(0.0001, startTime);
+          ctrlGain.gain.linearRampToValueAtTime(0.82, startTime + 0.012);
+          ctrlGain.gain.setValueAtTime(0.82, dataStart - 0.005);
+          ctrlGain.gain.setValueAtTime(0.0001, dataStart);
+          ctrlGain.gain.setValueAtTime(0.0001, endStart);
+          ctrlGain.gain.linearRampToValueAtTime(0.82, endStart + 0.008);
+          ctrlGain.gain.setValueAtTime(0.82, stopTime - 0.012);
+          ctrlGain.gain.linearRampToValueAtTime(0.0001, stopTime);
+          ctrlOsc.start(startTime);
+          ctrlOsc.stop(stopTime + 0.02);
+          this.activeNodes.push(ctrlOsc);
 
-        for (let i = 0; i < bits.length; i++) {
-          osc.frequency.setValueAtTime(bits[i] === '1' ? profile.ONE : profile.ZERO, t);
-          t += bitDuration;
+          // 4 Parallel Mini-OFDM Oscillators
+          for (let k = 0; k < 4; k++) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.connect(g);
+            g.connect(masterGain);
+
+            g.gain.setValueAtTime(0.0001, startTime);
+            g.gain.setValueAtTime(0.0001, dataStart);
+            g.gain.linearRampToValueAtTime(0.22, dataStart + 0.008);
+            g.gain.setValueAtTime(0.22, endStart - 0.005);
+            g.gain.linearRampToValueAtTime(0.0001, endStart);
+
+            let t = dataStart;
+            for (let s = 0; s < symbolCount; s++) {
+              const bit = paddedBits[s * 4 + k] === '1' ? 1 : 0;
+              osc.frequency.setValueAtTime(profile.ofdmPairs[k][bit], t);
+              t += bitDuration;
+            }
+            osc.start(dataStart);
+            osc.stop(endStart + 0.02);
+            this.activeNodes.push(osc);
+          }
         }
 
-        osc.frequency.setValueAtTime(profile.END, t);
-        t += endDur;
+        // Optional Psychoacoustic Harmonic Chime Mask (below 500Hz -> zero carrier interference!)
+        if (useMask) {
+          const padFreqs = [220, 277.18, 329.63, 440];
+          for (const pf of padFreqs) {
+            const pOsc = ctx.createOscillator();
+            const pGain = ctx.createGain();
+            pOsc.type = 'triangle';
+            pOsc.frequency.setValueAtTime(pf, startTime);
+            pGain.gain.setValueAtTime(0.0001, startTime);
+            pGain.gain.linearRampToValueAtTime(0.045, startTime + 0.15);
+            pGain.gain.setValueAtTime(0.045, stopTime - 0.15);
+            pGain.gain.linearRampToValueAtTime(0.0001, stopTime);
+            pOsc.connect(pGain);
+            pGain.connect(ctx.destination);
+            pOsc.start(startTime);
+            pOsc.stop(stopTime + 0.03);
+            this.activeNodes.push(pOsc);
+          }
+        }
 
-        gain.gain.setValueAtTime(0.85, t - 0.012);
-        gain.gain.linearRampToValueAtTime(0.0001, t);
-
-        const totalDuration = t - startTime;
-        this.activeOsc = osc;
-        osc.start(startTime);
-        osc.stop(t + 0.02);
-
+        const totalDuration = stopTime - startTime;
         this.progressTimer = setInterval(() => {
           const pct = Math.max(0, Math.min(100, ((ctx.currentTime - startTime) / totalDuration) * 100));
           onProgress(pct);
         }, 40);
 
-        osc.onended = () => {
+        ctrlOsc.onended = () => {
           if (this.progressTimer) { clearInterval(this.progressTimer); this.progressTimer = null; }
-          this.activeOsc = null;
+          this.activeNodes = [];
           onProgress(100);
           onDone();
         };
@@ -1831,63 +2094,203 @@
         return totalDuration;
       }
 
+      waitForAck(timeoutMs = 2600) {
+        return new Promise(resolve => {
+          let settled = false;
+          const finish = (val) => {
+            if (settled) return;
+            settled = true;
+            this.waitingAckResolve = null;
+            resolve(val);
+          };
+          this.waitingAckResolve = finish;
+          setTimeout(() => finish(false), timeoutMs);
+        });
+      }
+
       abortTransmit() {
         if (this.progressTimer) { clearInterval(this.progressTimer); this.progressTimer = null; }
-        if (this.activeOsc) { try { this.activeOsc.stop(); } catch (_) {} this.activeOsc = null; }
+        for (const n of this.activeNodes) { try { n.stop(); } catch (_) {} }
+        this.activeNodes = [];
       }
     }
 
-    // ==========================================
-    // 4. UI CONTROLLER & 60FPS ANIMATION LOOP
-    // ==========================================
-    const engine = new SonicModemEngine();
+    // ======================================================
+    // 5. SONIC-TO-WEBRTC REAL P2P BRIDGE (MULTI-MB FILES)
+    // ======================================================
+    class SonicWebRTCBridge {
+      constructor(onStatus, onFileReceived) {
+        this.onStatus = onStatus;
+        this.onFileReceived = onFileReceived;
+        this.pc = null;
+        this.dc = null;
+        this.sig = null;
+        this.roomId = null;
+        this.incomingMeta = null;
+        this.incomingChunks = [];
+        this.receivedSize = 0;
+      }
+
+      cleanup() {
+        if (this.dc) try { this.dc.close(); } catch (_) {}
+        if (this.pc) try { this.pc.close(); } catch (_) {}
+        if (this.sig) try { this.sig.close(); } catch (_) {}
+        this.dc = this.pc = this.sig = null;
+      }
+
+      createRoomAndHost() {
+        this.cleanup();
+        this.roomId = 'SM-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        this.sig = new BroadcastChannel('sonic_rtc_' + this.roomId);
+        this.pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+        this.dc = this.pc.createDataChannel('sonic-files');
+        this.bindDataChannel(this.dc);
+
+        this.pc.onicecandidate = (e) => {
+          if (e.candidate) this.sig.postMessage({ from: 'host', ice: e.candidate.toJSON() });
+        };
+
+        this.sig.onmessage = async (e) => {
+          const msg = e.data;
+          if (msg.from === 'peer') {
+            if (msg.ready) {
+              const offer = await this.pc.createOffer();
+              await this.pc.setLocalDescription(offer);
+              this.sig.postMessage({ from: 'host', sdp: offer });
+            } else if (msg.sdp) {
+              await this.pc.setRemoteDescription(msg.sdp);
+            } else if (msg.ice) {
+              await this.pc.addIceCandidate(msg.ice);
+            }
+          }
+        };
+
+        this.onStatus(`Room ${this.roomId} armed — beaming acoustic pairing token...`, false);
+        return this.roomId;
+      }
+
+      async joinRoom(roomId) {
+        this.cleanup();
+        this.roomId = roomId;
+        this.sig = new BroadcastChannel('sonic_rtc_' + roomId);
+        this.pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+        this.pc.ondatachannel = (e) => {
+          this.dc = e.channel;
+          this.bindDataChannel(this.dc);
+        };
+        this.pc.onicecandidate = (e) => {
+          if (e.candidate) this.sig.postMessage({ from: 'peer', ice: e.candidate.toJSON() });
+        };
+        this.sig.onmessage = async (e) => {
+          const msg = e.data;
+          if (msg.from === 'host') {
+            if (msg.sdp) {
+              await this.pc.setRemoteDescription(msg.sdp);
+              const answer = await this.pc.createAnswer();
+              await this.pc.setLocalDescription(answer);
+              this.sig.postMessage({ from: 'peer', sdp: answer });
+            } else if (msg.ice) {
+              await this.pc.addIceCandidate(msg.ice);
+            }
+          }
+        };
+        this.sig.postMessage({ from: 'peer', ready: true });
+        this.onStatus(`Joining WebRTC Room ${roomId}...`, false);
+      }
+
+      bindDataChannel(dc) {
+        dc.binaryType = 'arraybuffer';
+        dc.onopen = () => this.onStatus(`WebRTC P2P Connected (${this.roomId}) — Ready for Multi-MB Transfer!`, true);
+        dc.onclose = () => this.onStatus('WebRTC tunnel closed', false);
+        dc.onmessage = (e) => {
+          if (typeof e.data === 'string') {
+            const ctrl = JSON.parse(e.data);
+            if (ctrl.kind === 'meta') {
+              this.incomingMeta = ctrl;
+              this.incomingChunks = [];
+              this.receivedSize = 0;
+              this.onStatus(`Receiving ${ctrl.name} over WebRTC P2P...`, true);
+            }
+          } else {
+            this.incomingChunks.push(e.data);
+            this.receivedSize += e.data.byteLength;
+            if (this.incomingMeta && this.receivedSize >= this.incomingMeta.size) {
+              const blob = new Blob(this.incomingChunks);
+              this.onFileReceived(this.incomingMeta.name, this.incomingMeta.size, blob);
+              this.onStatus(`Received ${this.incomingMeta.name} (${(this.incomingMeta.size / 1024).toFixed(1)} KB) via WebRTC!`, true);
+              this.incomingMeta = null;
+            }
+          }
+        };
+      }
+
+      async sendFile(file) {
+        if (!this.dc || this.dc.readyState !== 'open') return;
+        this.dc.send(JSON.stringify({ kind: 'meta', name: file.name, size: file.size }));
+        const chunkSize = 16384;
+        const buf = await file.arrayBuffer();
+        for (let off = 0; off < buf.byteLength; off += chunkSize) {
+          this.dc.send(buf.slice(off, off + chunkSize));
+        }
+        this.onStatus(`Sent ${file.name} (${(file.size / 1024).toFixed(1)} KB) over WebRTC P2P!`, true);
+      }
+    }
+
+    // ======================================================
+    // 6. UI CONTROLLER & FEATURE WIRING
+    // ======================================================
+    const engine = new SonicEngineV3();
     const visualizer = new Acoustic3DVisualizer(
       document.getElementById('spectrumCanvas'),
       document.getElementById('canvasStage')
     );
 
     let currentBand = 'audible';
-    let txMode = 'text';
+    let currentMod = 'fsk';
+    let activeDropSub = 'text';
     let selectedFile = null;
+    let totalRepairedBits = 0;
+    let totalMeshHops = 0;
+    const seenPacketIds = new Set();
+    const attendanceLog = [];
+    let beaconInterval = null;
+    let proxEmitInterval = null;
+    let proxGuardInterval = null;
+    let isTxBusy = false;
 
     const ledTx = document.getElementById('ledTx');
     const ledRx = document.getElementById('ledRx');
     const ledSync = document.getElementById('ledSync');
+    const ledAck = document.getElementById('ledAck');
     const globalState = document.getElementById('globalState');
     const themeToggle = document.getElementById('themeToggle');
+    const voiceCmdBtn = document.getElementById('voiceCmdBtn');
+
     const baudSelect = document.getElementById('baudSelect');
+    const fecToggle = document.getElementById('fecToggle');
+    const ackToggle = document.getElementById('ackToggle');
+    const meshToggle = document.getElementById('meshToggle');
+    const maskToggle = document.getElementById('maskToggle');
     const loopbackToggle = document.getElementById('loopbackToggle');
+    const noiseSimToggle = document.getElementById('noiseSimToggle');
+
     const thresholdSlider = document.getElementById('thresholdSlider');
     const thresholdVal = document.getElementById('thresholdVal');
     const scopeRange = document.getElementById('scopeRange');
     const footerCarriers = document.getElementById('footerCarriers');
+    const statSpeed = document.getElementById('statSpeed');
+    const statFec = document.getElementById('statFec');
+    const statRepaired = document.getElementById('statRepaired');
+    const statHops = document.getElementById('statHops');
 
-    const view3dBtn = document.getElementById('view3dBtn');
-    const view2dBtn = document.getElementById('view2dBtn');
-    const dragHint = document.getElementById('dragHint');
-
-    const bandBadge = document.getElementById('bandBadge');
-    const tileSync = document.getElementById('tileSync');
-    const tileZero = document.getElementById('tileZero');
-    const tileOne = document.getElementById('tileOne');
-    const tileEnd = document.getElementById('tileEnd');
-
-    const tabText = document.getElementById('tabText');
-    const tabFile = document.getElementById('tabFile');
-    const textModeBox = document.getElementById('textModeBox');
-    const fileModeBox = document.getElementById('fileModeBox');
-    const messageInput = document.getElementById('messageInput');
-    const txEstimate = document.getElementById('txEstimate');
-    const fileInput = document.getElementById('fileInput');
-    const loadSampleBtn = document.getElementById('loadSampleBtn');
-    const fileMeta = document.getElementById('fileMeta');
-
-    const sendBtn = document.getElementById('sendBtn');
+    const sendDropBtn = document.getElementById('sendDropBtn');
     const stopTxBtn = document.getElementById('stopTxBtn');
     const txStatus = document.getElementById('txStatus');
     const txProgress = document.getElementById('txProgress');
+    const txEstimate = document.getElementById('txEstimate');
 
     const listenBtn = document.getElementById('listenBtn');
+    const calibrateBtn = document.getElementById('calibrateBtn');
     const rxStatus = document.getElementById('rxStatus');
     const bitStreamEl = document.getElementById('bitStream');
     const bitCountEl = document.getElementById('bitCount');
@@ -1898,134 +2301,437 @@
       return {
         profile: PROFILES[currentBand],
         bitDuration: parseFloat(baudSelect.value),
-        threshold: parseInt(thresholdSlider.value, 10),
-        useLoopback: loopbackToggle.checked
+        isOfdm: currentMod === 'ofdm',
+        fec: fecToggle.checked,
+        ack: ackToggle.checked,
+        mesh: meshToggle.checked,
+        useMask: maskToggle.checked,
+        useLoopback: loopbackToggle.checked,
+        threshold: parseInt(thresholdSlider.value, 10)
       };
     }
 
-    function updateLEDs({ tx = null, rx = null, sync = null, label = null }) {
+    function setLEDs({ tx = null, rx = null, sync = null, ack = null, label = null }) {
       if (tx !== null) ledTx.className = 'led' + (tx ? ' on-tx' : '');
       if (rx !== null) ledRx.className = 'led' + (rx ? ' on-rx' : '');
       if (sync !== null) ledSync.className = 'led' + (sync ? ' on-sync' : '');
+      if (ack !== null) ledAck.className = 'led' + (ack ? ' on-ack' : '');
       if (label !== null) globalState.textContent = label.toUpperCase();
     }
 
-    function updateChannelTiles(profile) {
-      bandBadge.textContent = profile.name.toUpperCase();
-      tileSync.textContent = `${(profile.SYNC / 1000).toFixed(1)} kHz`;
-      tileZero.textContent = `${(profile.ZERO / 1000).toFixed(1)} kHz`;
-      tileOne.textContent = `${(profile.ONE / 1000).toFixed(1)} kHz`;
-      tileEnd.textContent = `${(profile.END / 1000).toFixed(1)} kHz`;
+    function updateTelemetry() {
+      const cfg = getConfig();
+      const rawBps = (cfg.isOfdm ? 4 : 1) / cfg.bitDuration;
+      statSpeed.textContent = `${rawBps.toFixed(1)} bps`;
+      statFec.textContent = cfg.fec ? 'Hamming 7,4' : 'CRC-8 Only';
+      const payload = buildDropPayload();
+      const bytes = payload ? payload.bytes.length + 7 : 18;
+      const bits = bytes * (cfg.fec ? 14 : 8);
+      const syms = cfg.isOfdm ? Math.ceil(bits / 4) : bits;
+      const est = Math.max(0.24, cfg.bitDuration * 3) * 2 + syms * cfg.bitDuration;
+      txEstimate.textContent = `${bytes} B · ~${est.toFixed(1)}s`;
     }
 
-    function updateEstimate() {
-      const bitDuration = parseFloat(baudSelect.value);
-      const overhead = Math.max(0.24, bitDuration * 3) + Math.max(0.20, bitDuration * 3);
-      if (txMode === 'text') {
-        const bytes = new TextEncoder().encode(messageInput.value.trim()).length;
-        const totalBits = (bytes + 4) * 8;
-        const est = bytes > 0 ? (overhead + totalBits * bitDuration).toFixed(1) : '0.0';
-        txEstimate.textContent = `${bytes} B · ~${est}s`;
-      } else if (selectedFile) {
-        const nameBytes = new TextEncoder().encode(selectedFile.name).slice(0, 200).length;
-        const totalBytes = 1 + nameBytes + selectedFile.bytes.length;
-        const est = (overhead + (totalBytes + 4) * 8 * bitDuration).toFixed(1);
-        fileMeta.textContent = `${selectedFile.name} (${selectedFile.bytes.length} B · ~${est}s)`;
-      }
-    }
-
-    // Theme switcher
-    const savedTheme = localStorage.getItem('sonicmodem_3d_theme') || 'light';
+    // Theme
+    const savedTheme = localStorage.getItem('sonicmodem_v3_theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
     themeToggle.textContent = savedTheme === 'dark' ? 'Ceramic Light' : 'Obsidian Dark';
-
     themeToggle.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('sonicmodem_3d_theme', next);
+      localStorage.setItem('sonicmodem_v3_theme', next);
       themeToggle.textContent = next === 'dark' ? 'Ceramic Light' : 'Obsidian Dark';
     });
 
-    // 3D vs 2D OLED view switcher
-    view3dBtn.addEventListener('click', () => {
-      visualizer.viewMode = '3d';
-      view3dBtn.classList.add('active');
-      view2dBtn.classList.remove('active');
-      dragHint.classList.remove('hidden');
+    // App Mode Tabs
+    document.querySelectorAll('#appModeTabs [data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#appModeTabs [data-mode]').forEach(b => b.classList.remove('mode-active'));
+        btn.classList.add('mode-active');
+        document.querySelectorAll('.mode-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('panel-' + btn.dataset.mode).classList.remove('hidden');
+      });
     });
 
-    view2dBtn.addEventListener('click', () => {
-      visualizer.viewMode = '2d';
-      view2dBtn.classList.add('active');
-      view3dBtn.classList.remove('active');
-      dragHint.classList.add('hidden');
+    // SonicDrop Subtabs
+    document.querySelectorAll('#dropSubTabs [data-drop]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDropSub = btn.dataset.drop;
+        document.querySelectorAll('#dropSubTabs [data-drop]').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.drop-sub').forEach(d => d.classList.add('hidden'));
+        document.getElementById('drop-' + activeDropSub).classList.remove('hidden');
+        updateTelemetry();
+      });
     });
 
-    // Band selector
+    // Band & Mod switches
     document.querySelectorAll('[data-band]').forEach(btn => {
       btn.addEventListener('click', () => {
         currentBand = btn.dataset.band;
         document.querySelectorAll('[data-band]').forEach(b => b.classList.toggle('active', b === btn));
-        const profile = PROFILES[currentBand];
-        scopeRange.textContent = profile.rangeLabel;
-        footerCarriers.textContent = profile.carrierText;
-        updateChannelTiles(profile);
+        scopeRange.textContent = PROFILES[currentBand].rangeLabel;
+        footerCarriers.textContent = PROFILES[currentBand].carrierText;
       });
     });
 
-    baudSelect.addEventListener('change', updateEstimate);
-    messageInput.addEventListener('input', updateEstimate);
-
-    tabText.addEventListener('click', () => {
-      txMode = 'text';
-      tabText.classList.add('active');
-      tabFile.classList.remove('active');
-      textModeBox.classList.remove('hidden');
-      fileModeBox.classList.add('hidden');
-      updateEstimate();
-    });
-
-    tabFile.addEventListener('click', () => {
-      txMode = 'file';
-      tabFile.classList.add('active');
-      tabText.classList.remove('active');
-      fileModeBox.classList.remove('hidden');
-      textModeBox.classList.add('hidden');
-      updateEstimate();
-    });
-
-    document.querySelectorAll('[data-preset]').forEach(btn => {
+    document.querySelectorAll('[data-mod]').forEach(btn => {
       btn.addEventListener('click', () => {
-        messageInput.value = btn.dataset.preset;
-        updateEstimate();
+        currentMod = btn.dataset.mod;
+        document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('active', b === btn));
+        updateTelemetry();
       });
     });
 
-    fileInput.addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      selectedFile = { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) };
-      updateEstimate();
+    [baudSelect, fecToggle].forEach(el => el.addEventListener('change', updateTelemetry));
+    ['messageInput', 'wifiSsid', 'wifiPass', 'urlHref', 'upiId'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateTelemetry);
     });
 
-    loadSampleBtn.addEventListener('click', () => {
-      const sampleJson = '{"app":"SonicModem","status":"airgap-ok"}';
-      selectedFile = { name: 'payload.json', bytes: new TextEncoder().encode(sampleJson) };
-      updateEstimate();
+    // 3D vs 2D toggle
+    document.getElementById('view3dBtn').addEventListener('click', () => {
+      visualizer.viewMode = '3d';
+      document.getElementById('view3dBtn').classList.add('active');
+      document.getElementById('view2dBtn').classList.remove('active');
+      document.getElementById('dragHint').classList.remove('hidden');
+    });
+    document.getElementById('view2dBtn').addEventListener('click', () => {
+      visualizer.viewMode = '2d';
+      document.getElementById('view2dBtn').classList.add('active');
+      document.getElementById('view3dBtn').classList.remove('active');
+      document.getElementById('dragHint').classList.add('hidden');
     });
 
-    thresholdSlider.addEventListener('input', () => {
-      thresholdVal.textContent = thresholdSlider.value;
+    thresholdSlider.addEventListener('input', () => { thresholdVal.textContent = thresholdSlider.value; });
+
+    // File selector
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      selectedFile = { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) };
+      document.getElementById('fileMeta').textContent = `Loaded: ${f.name} (${selectedFile.bytes.length} B)`;
+      updateTelemetry();
     });
 
+    document.getElementById('loadSampleBtn').addEventListener('click', () => {
+      const j = '{"app":"SonicModem","v":"3.0","ofdm":true}';
+      selectedFile = { name: 'payload.json', bytes: new TextEncoder().encode(j) };
+      document.getElementById('fileMeta').textContent = `Demo loaded: payload.json (${selectedFile.bytes.length} B)`;
+      updateTelemetry();
+    });
+
+    function buildDropPayload() {
+      const enc = new TextEncoder();
+      if (activeDropSub === 'text') {
+        const t = document.getElementById('messageInput').value.trim();
+        return t ? { type: PKT_TYPE.TEXT, bytes: enc.encode(t), label: `"${t.slice(0, 24)}"` } : null;
+      }
+      if (activeDropSub === 'wifi') {
+        const s = document.getElementById('wifiSsid').value.trim();
+        const p = document.getElementById('wifiPass').value.trim();
+        return s ? { type: PKT_TYPE.WIFI, bytes: enc.encode(`${s}|${p}`), label: `Wi-Fi: ${s}` } : null;
+      }
+      if (activeDropSub === 'url') {
+        const t = document.getElementById('urlTitle').value.trim() || 'Link';
+        const u = document.getElementById('urlHref').value.trim();
+        return u ? { type: PKT_TYPE.URL, bytes: enc.encode(`${t}|${u}`), label: t } : null;
+      }
+      if (activeDropSub === 'contact') {
+        const n = document.getElementById('cardName').value.trim();
+        const r = document.getElementById('cardRole').value.trim();
+        const h = document.getElementById('cardHandle').value.trim();
+        return n ? { type: PKT_TYPE.CONTACT, bytes: enc.encode(`${n}|${r}|${h}`), label: `Card: ${n}` } : null;
+      }
+      if (activeDropSub === 'upi') {
+        const vpa = document.getElementById('upiId').value.trim();
+        const amt = document.getElementById('upiAmt').value.trim();
+        const nm = document.getElementById('upiName').value.trim() || 'Payee';
+        return vpa ? { type: PKT_TYPE.UPI, bytes: enc.encode(`${vpa}|${amt}|${nm}`), label: `UPI ₹${amt || 'Any'}` } : null;
+      }
+      if (activeDropSub === 'file' && selectedFile) {
+        const nb = enc.encode(selectedFile.name).slice(0, 120);
+        const out = new Uint8Array(1 + nb.length + selectedFile.bytes.length);
+        out[0] = nb.length;
+        out.set(nb, 1);
+        out.set(selectedFile.bytes, 1 + nb.length);
+        return { type: PKT_TYPE.FILE, bytes: out, label: selectedFile.name };
+      }
+      return null;
+    }
+
+    // Core Reliable Transmit Wrapper (Supports 2-Way ACK & Auto-Retry!)
+    async function transmitPacket(type, payloadBytes, label, { allowAck = true, customTtl = null, customPktId = null, statusEl = txStatus } = {}) {
+      const cfg = getConfig();
+      if (cfg.useLoopback) await toggleListening(true);
+
+      const useAck = allowAck && cfg.ack;
+      const ttl = customTtl !== null ? customTtl : (cfg.mesh ? 3 : 1);
+      const frame = buildFrameBytes(type, payloadBytes, { pktId: customPktId, ttl, ackReq: useAck, fec: cfg.fec });
+      const bits = encodeFrameBits(frame, { fec: cfg.fec, simulateNoise: noiseSimToggle.checked && type !== PKT_TYPE.PROX });
+
+      const maxAttempts = useAck ? 3 : 1;
+      isTxBusy = true;
+      sendDropBtn.disabled = true;
+      stopTxBtn.classList.remove('hidden');
+
+      for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        if (!isTxBusy) break;
+        txProgress.style.width = '0%';
+        setLEDs({ tx: true, ack: false, label: attempt > 1 ? `RETRY ${attempt}/${maxAttempts}` : 'TRANSMITTING' });
+
+        await new Promise(resolve => {
+          const dur = engine.transmit(
+            bits, cfg,
+            (pct) => { txProgress.style.width = `${pct.toFixed(1)}%`; },
+            () => resolve()
+          );
+          statusEl.textContent = `Beaming ${label} (${cfg.isOfdm ? 'Mini-OFDM 4x' : 'FSK'}, ~${dur.toFixed(1)}s)${attempt > 1 ? ` [Retry ${attempt}]` : ''}...`;
+        });
+
+        setLEDs({ tx: false, label: engine.isListening ? 'LISTENING' : 'STANDBY' });
+
+        if (!useAck || !isTxBusy) {
+          statusEl.textContent = `Sent ${label} (${bits.length} bits)`;
+          break;
+        }
+
+        statusEl.textContent = `Waiting for acoustic ACK (${attempt}/${maxAttempts})...`;
+        const acked = await engine.waitForAck(2600);
+        if (acked) {
+          setLEDs({ ack: true, label: 'DELIVERED (ACK)' });
+          statusEl.textContent = `Delivered ✓ — Acoustic ACK verified for ${label}`;
+          setTimeout(() => setLEDs({ ack: false }), 2500);
+          break;
+        } else if (attempt === maxAttempts) {
+          statusEl.textContent = `No ACK received after ${maxAttempts} attempts.`;
+        }
+      }
+
+      isTxBusy = false;
+      sendDropBtn.disabled = false;
+      stopTxBtn.classList.add('hidden');
+    }
+
+    sendDropBtn.addEventListener('click', async () => {
+      const p = buildDropPayload();
+      if (!p) { txStatus.textContent = 'Fill payload or select a file first.'; return; }
+      await transmitPacket(p.type, p.bytes, p.label);
+    });
+
+    stopTxBtn.addEventListener('click', () => {
+      isTxBusy = false;
+      engine.abortTransmit();
+      sendDropBtn.disabled = false;
+      stopTxBtn.classList.add('hidden');
+      txProgress.style.width = '0%';
+      txStatus.textContent = 'Transmission aborted';
+      setLEDs({ tx: false, label: engine.isListening ? 'LISTENING' : 'STANDBY' });
+    });
+
+    // MODE 2: Anti-Proxy Attendance Beacon
+    function pulseAttendance() {
+      const session = document.getElementById('attSession').value.trim() || 'CLASS';
+      const secret = document.getElementById('attSecret').value.trim() || 'KEY';
+      const epoch = Math.floor(Date.now() / 15000);
+      const hash = computeAttendanceHash(session, epoch, secret);
+      const payload = new TextEncoder().encode(`${session}|${epoch}|${hash}`);
+      document.getElementById('beaconStatus').textContent = `Beaming Token: ${session}#${hash} (Window ${epoch}) · Verified: ${attendanceLog.length}`;
+      transmitPacket(PKT_TYPE.ATTENDANCE, payload, `Beacon ${session}`, { allowAck: false, statusEl: document.getElementById('beaconStatus') });
+    }
+
+    document.getElementById('sendSingleBeaconBtn').addEventListener('click', pulseAttendance);
+    document.getElementById('beaconToggleBtn').addEventListener('click', (e) => {
+      if (beaconInterval) {
+        clearInterval(beaconInterval);
+        beaconInterval = null;
+        e.target.textContent = 'Start Rotating Beacon';
+        e.target.className = 'btn-3d btn-3d-tx';
+        document.getElementById('beaconStatus').textContent = `Beacon stopped · Verified Check-ins: ${attendanceLog.length}`;
+      } else {
+        pulseAttendance();
+        beaconInterval = setInterval(pulseAttendance, 12000);
+        e.target.textContent = 'Stop Rotating Beacon';
+        e.target.className = 'btn-3d btn-3d-danger';
+      }
+    });
+
+    document.getElementById('exportAttCsvBtn').addEventListener('click', () => {
+      const rows = ['Timestamp,Student,Session,Token,Status', ...attendanceLog.map(r => `${r.time},"${r.student}",${r.session},${r.hash},VERIFIED`)];
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sonic-attendance-log.csv';
+      a.click();
+    });
+
+    // MODE 3: Zero-Trace Secret Vault
+    document.getElementById('sendVaultBtn').addEventListener('click', async () => {
+      const sec = document.getElementById('vaultSecret').value.trim();
+      const pin = document.getElementById('vaultPin').value.trim();
+      const ttl = parseInt(document.getElementById('vaultTtl').value, 10);
+      const st = document.getElementById('vaultStatus');
+      if (!sec || !pin) { st.textContent = 'Enter both secret and PIN.'; return; }
+      try {
+        st.textContent = 'Encrypting with AES-256-GCM...';
+        const encBytes = await encryptVaultPayload(sec, pin, ttl);
+        await transmitPacket(PKT_TYPE.VAULT, encBytes, 'Encrypted Vault', { statusEl: st });
+      } catch (err) {
+        st.textContent = 'Crypto error: ' + err.message;
+      }
+    });
+
+    // MODE 4: Sonic Easter Egg (.WAV Export & Live Preview)
+    document.getElementById('exportWavBtn').addEventListener('click', () => {
+      const title = document.getElementById('eggTitle').value.trim() || 'Easter Egg';
+      const payload = document.getElementById('eggPayload').value.trim();
+      if (!payload) return;
+      const cfg = getConfig();
+      const frame = buildFrameBytes(PKT_TYPE.URL, new TextEncoder().encode(`${title}|${payload}`), { ackReq: false, fec: cfg.fec });
+      const bits = encodeFrameBits(frame, { fec: cfg.fec });
+      const wavBlob = synthesizeModemWav(bits, cfg.profile, cfg.bitDuration, cfg.isOfdm, cfg.useMask);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(wavBlob);
+      a.download = `sonic-easter-egg-${cfg.profile.name.toLowerCase()}.wav`;
+      a.click();
+      document.getElementById('eggStatus').textContent = `Exported ${(wavBlob.size / 1024).toFixed(1)} KB .WAV (${cfg.profile.name}, ${cfg.isOfdm ? 'Mini-OFDM' : 'FSK'}${cfg.useMask ? ' + Chime Mask' : ''})`;
+    });
+
+    document.getElementById('previewEggBtn').addEventListener('click', () => {
+      const title = document.getElementById('eggTitle').value.trim() || 'Easter Egg';
+      const payload = document.getElementById('eggPayload').value.trim();
+      if (!payload) return;
+      transmitPacket(PKT_TYPE.URL, new TextEncoder().encode(`${title}|${payload}`), title, { statusEl: document.getElementById('eggStatus') });
+    });
+
+    // MODE 5: Pro Lab (Audience Triggers, WebRTC, Proximity Lock)
+    document.querySelectorAll('[data-trigger]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        transmitPacket(PKT_TYPE.TRIGGER, new TextEncoder().encode(btn.dataset.trigger), 'Live Cue', { allowAck: false });
+      });
+    });
+
+    const rtcFileInput = document.getElementById('rtcFileInput');
+    const rtcBridge = new SonicWebRTCBridge(
+      (msg, connected) => {
+        document.getElementById('rtcStatus').textContent = msg;
+        rtcFileInput.disabled = !connected;
+      },
+      (name, size, blob) => {
+        addCustomInboxCard('WEBRTC P2P', 'FILE RECEIVED', `${name} (${(size / 1024).toFixed(1)} KB)`, () => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          a.click();
+        }, 'Download File');
+      }
+    );
+
+    document.getElementById('rtcHostBtn').addEventListener('click', () => {
+      const roomId = rtcBridge.createRoomAndHost();
+      transmitPacket(PKT_TYPE.WEBRTC, new TextEncoder().encode(roomId), `WebRTC ${roomId}`, { allowAck: false });
+    });
+
+    rtcFileInput.addEventListener('change', (e) => {
+      if (e.target.files[0]) rtcBridge.sendFile(e.target.files[0]);
+    });
+
+    // Proximity Pulse & Auto-Lock Guard
+    document.getElementById('proxEmitBtn').addEventListener('click', (e) => {
+      if (proxEmitInterval) {
+        clearInterval(proxEmitInterval);
+        proxEmitInterval = null;
+        e.target.textContent = 'Start Presence Pulse (Phone)';
+        document.getElementById('proxStatus').textContent = 'Presence emitter stopped';
+      } else {
+        const ping = () => transmitPacket(PKT_TYPE.PROX, new TextEncoder().encode('OK'), 'Proximity Ping', { allowAck: false });
+        ping();
+        proxEmitInterval = setInterval(ping, 3500);
+        e.target.textContent = 'Stop Presence Pulse';
+        document.getElementById('proxStatus').textContent = 'Emitting presence pulses every 3.5s...';
+      }
+    });
+
+    document.getElementById('proxGuardBtn').addEventListener('click', async (e) => {
+      if (proxGuardInterval) {
+        clearInterval(proxGuardInterval);
+        proxGuardInterval = null;
+        e.target.textContent = 'Arm Auto-Lock Guard (Laptop)';
+        document.getElementById('proxStatus').textContent = 'Guard disarmed';
+      } else {
+        if (!engine.isListening) await toggleListening(false);
+        engine.lastPresenceSignalAt = performance.now();
+        e.target.textContent = 'Disarm Auto-Lock Guard';
+        document.getElementById('proxStatus').textContent = 'Guard ARMED — locks if signal drops > 5s';
+        proxGuardInterval = setInterval(() => {
+          const silentMs = performance.now() - engine.lastPresenceSignalAt;
+          if (silentMs > 5000) {
+            document.getElementById('lockOverlay').classList.remove('hidden');
+          } else {
+            document.getElementById('lockOverlay').classList.add('hidden');
+          }
+        }, 400);
+      }
+    });
+
+    document.getElementById('manualUnlockBtn').addEventListener('click', () => {
+      if (proxGuardInterval) { clearInterval(proxGuardInterval); proxGuardInterval = null; }
+      document.getElementById('proxGuardBtn').textContent = 'Arm Auto-Lock Guard (Laptop)';
+      document.getElementById('proxStatus').textContent = 'Unlocked manually';
+      document.getElementById('lockOverlay').classList.add('hidden');
+    });
+
+    // EASY FEATURE: Auto Room-Noise Calibrator
+    calibrateBtn.addEventListener('click', async () => {
+      calibrateBtn.disabled = true;
+      rxStatus.textContent = 'Sampling ambient room noise for 2s — stay quiet...';
+      try {
+        const res = await engine.calibrateRoom(PROFILES[currentBand]);
+        thresholdSlider.value = res.optimal;
+        thresholdVal.textContent = res.optimal;
+        rxStatus.textContent = `Calibrated! Room floor: ${res.floor} → Threshold set to ${res.optimal}`;
+      } catch (_) {
+        rxStatus.textContent = 'Mic unavailable for calibration.';
+      }
+      calibrateBtn.disabled = false;
+    });
+
+    // EASY FEATURE: Voice-to-Sonic Command Trigger
+    voiceCmdBtn.addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { txStatus.textContent = 'Voice API not supported in this browser (use Chrome/Edge).'; return; }
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      voiceCmdBtn.textContent = 'Listening...';
+      rec.onresult = (e) => {
+        const spoken = e.results[0][0].transcript.toLowerCase();
+        voiceCmdBtn.textContent = 'Voice Trigger';
+        txStatus.textContent = `Voice heard: "${spoken}"`;
+        if (spoken.includes('wifi') || spoken.includes('wi-fi')) {
+          document.querySelector('[data-drop="wifi"]').click();
+          sendDropBtn.click();
+        } else if (spoken.includes('upi') || spoken.includes('pay')) {
+          document.querySelector('[data-drop="upi"]').click();
+          sendDropBtn.click();
+        } else if (spoken.includes('link') || spoken.includes('github')) {
+          document.querySelector('[data-drop="url"]').click();
+          sendDropBtn.click();
+        } else {
+          document.querySelector('[data-drop="text"]').click();
+          document.getElementById('messageInput').value = spoken;
+          sendDropBtn.click();
+        }
+      };
+      rec.onerror = () => { voiceCmdBtn.textContent = 'Voice Trigger'; };
+      rec.start();
+    });
+
+    // ======================================================
+    // 7. RECEIVER CALLBACKS, MESH RELAY & SMART INBOX CARDS
+    // ======================================================
     const rxCallbacks = {
       onStatus: (msg, stateType) => {
         rxStatus.textContent = msg;
-        if (stateType === 'sync') {
-          updateLEDs({ rx: true, sync: true, label: 'SIGNAL LOCKED' });
-        } else {
-          updateLEDs({ rx: true, sync: false, label: engine.activeOsc ? 'TX + RX' : 'LISTENING' });
-        }
+        if (stateType === 'sync') setLEDs({ rx: true, sync: true, label: 'SIGNAL LOCK' });
+        else setLEDs({ rx: true, sync: false, label: isTxBusy ? 'TX + RX' : 'LISTENING' });
       },
       onSpectrum: (arr, sr) => visualizer.updateSpectrum(arr, sr),
       onBits: (bits) => {
@@ -2035,175 +2741,261 @@
       onPacket: (pkt, rawBits) => {
         bitStreamEl.textContent = rawBits;
         bitCountEl.textContent = `${rawBits.length} bits`;
-        addInboxCard(pkt);
+
+        if (pkt.valid && pkt.repaired > 0) {
+          totalRepairedBits += pkt.repaired;
+          statRepaired.textContent = totalRepairedBits;
+        }
+
+        // Send 2-Way Acoustic ACK if requested
+        const cfg = getConfig();
+        if (pkt.valid && pkt.ackReq) {
+          engine.rxHoldUntil = performance.now() + 620;
+          setTimeout(() => {
+            engine.sendAckTone(cfg.profile, cfg.useLoopback);
+            setLEDs({ ack: true });
+            setTimeout(() => setLEDs({ ack: false }), 700);
+          }, 180);
+        }
+
+        // Acoustic Mesh Multi-Hop Relay
+        if (pkt.valid && cfg.mesh && pkt.ttl > 1 && !seenPacketIds.has(pkt.pktId) && pkt.type !== PKT_TYPE.PROX) {
+          seenPacketIds.add(pkt.pktId);
+          totalMeshHops++;
+          statHops.textContent = totalMeshHops;
+          setTimeout(() => {
+            rxStatus.textContent = `Mesh Relay: Hopping packet #${pkt.pktId} (TTL ${pkt.ttl - 1})...`;
+            transmitPacket(pkt.type, pkt.payload, `Mesh Relay #${pkt.pktId}`, { allowAck: false, customTtl: pkt.ttl - 1, customPktId: pkt.pktId });
+          }, 1000);
+        } else if (pkt.valid) {
+          seenPacketIds.add(pkt.pktId);
+        }
+
+        renderPacketCard(pkt);
       }
     };
 
-    async function toggleListening(forceStartLoopback = false) {
+    async function toggleListening(forceLoopback = false) {
       const cfg = getConfig();
-
-      if (engine.isListening && !forceStartLoopback) {
+      if (engine.isListening && !forceLoopback) {
         engine.stopListening();
         visualizer.setIdle();
         listenBtn.textContent = cfg.useLoopback ? 'Start Loopback Listener' : 'Start Mic Listening';
         listenBtn.className = 'btn-3d btn-3d-rx';
         rxStatus.textContent = 'Receiver standby';
-        updateLEDs({ rx: false, sync: false, label: engine.activeOsc ? 'TRANSMITTING' : 'STANDBY' });
+        setLEDs({ rx: false, sync: false, label: 'STANDBY' });
         return;
       }
-
-      if (engine.isListening && forceStartLoopback && engine.mode === 'loopback') return;
-
+      if (engine.isListening && forceLoopback && engine.mode === 'loopback') return;
       try {
         await engine.startListening(cfg.useLoopback, getConfig, rxCallbacks);
         listenBtn.textContent = cfg.useLoopback ? 'Stop Loopback' : 'Stop Mic';
         listenBtn.className = 'btn-3d btn-3d-danger';
       } catch (_) {
-        rxStatus.textContent = 'Mic blocked — toggle Internal Loopback ON to test locally';
-        updateLEDs({ rx: false, sync: false, label: 'MIC DENIED' });
+        rxStatus.textContent = 'Mic blocked — toggle Loopback ON to test locally';
       }
     }
 
     listenBtn.addEventListener('click', () => toggleListening(false));
-
     loopbackToggle.addEventListener('change', () => {
-      if (engine.isListening) {
-        engine.stopListening();
-        visualizer.setIdle();
-      }
+      if (engine.isListening) { engine.stopListening(); visualizer.setIdle(); }
       listenBtn.textContent = loopbackToggle.checked ? 'Start Loopback Listener' : 'Start Mic Listening';
       listenBtn.className = 'btn-3d btn-3d-rx';
       rxStatus.textContent = loopbackToggle.checked ? 'Loopback armed (auto-starts on Broadcast)' : 'Receiver standby';
-      updateLEDs({ rx: false, sync: false, label: 'STANDBY' });
     });
 
-    sendBtn.addEventListener('click', async () => {
-      const cfg = getConfig();
-      let bits = '';
-      let label = '';
+    function addCustomInboxCard(tag, badgeText, bodyText, actionFn, actionLabel) {
+      const empty = inboxEl.querySelector('.inbox-empty');
+      if (empty) empty.remove();
+      const card = document.createElement('div');
+      card.className = 'pkt-card';
+      card.innerHTML = `
+        <div class="pkt-top">
+          <div class="pkt-badges"><span class="pill ok">${badgeText}</span><span class="pill fec">${tag}</span></div>
+          <span class="mono" style="font-size:10.5px; color:var(--text-muted);">${new Date().toLocaleTimeString()}</span>
+        </div>
+        <div class="pkt-body"><div class="smart-row"><span>${bodyText}</span><button type="button" class="btn-3d btn-3d-key btn-sm">${actionLabel}</button></div></div>
+      `;
+      card.querySelector('button').addEventListener('click', actionFn);
+      inboxEl.prepend(card);
+    }
 
-      if (txMode === 'text') {
-        const text = messageInput.value.trim();
-        if (!text) { txStatus.textContent = 'Enter a message first'; return; }
-        bits = encodeTextPacket(text);
-        label = `"${text}"`;
-      } else {
-        if (!selectedFile) { txStatus.textContent = 'Select a file or load demo JSON first'; return; }
-        bits = encodeFilePacket(selectedFile.name, selectedFile.bytes);
-        label = selectedFile.name;
+    function renderPacketCard(pkt) {
+      if (pkt.type === PKT_TYPE.PROX && pkt.valid) {
+        engine.lastPresenceSignalAt = performance.now();
+        return;
       }
 
-      if (cfg.useLoopback) await toggleListening(true);
-
-      sendBtn.disabled = true;
-      stopTxBtn.classList.remove('hidden');
-      txProgress.style.width = '0%';
-      updateLEDs({ tx: true, label: 'TRANSMITTING' });
-
-      const duration = engine.transmit(
-        bits, cfg.profile, cfg.bitDuration, cfg.useLoopback,
-        (pct) => { txProgress.style.width = `${pct.toFixed(1)}%`; },
-        () => {
-          sendBtn.disabled = false;
-          stopTxBtn.classList.add('hidden');
-          txStatus.textContent = `Sent ${label} (${bits.length} bits)`;
-          updateLEDs({ tx: false, label: engine.isListening ? 'LISTENING' : 'STANDBY' });
-        }
-      );
-
-      txStatus.textContent = `Modulating ${label} (~${duration.toFixed(1)}s)...`;
-    });
-
-    stopTxBtn.addEventListener('click', () => {
-      engine.abortTransmit();
-      sendBtn.disabled = false;
-      stopTxBtn.classList.add('hidden');
-      txProgress.style.width = '0%';
-      txStatus.textContent = 'Transmission aborted';
-      updateLEDs({ tx: false, label: engine.isListening ? 'LISTENING' : 'STANDBY' });
-    });
-
-    function addInboxCard(pkt) {
       const empty = inboxEl.querySelector('.inbox-empty');
       if (empty) empty.remove();
 
-      const card = document.createElement('div');
-      card.className = 'pkt-card' + (pkt.valid ? '' : ' failed');
+      const dec = new TextDecoder();
+      const textData = pkt.type !== PKT_TYPE.FILE && pkt.type !== PKT_TYPE.VAULT ? dec.decode(pkt.payload) : '';
 
-      const timeStr = new Date().toLocaleTimeString();
-      const crcClass = pkt.valid ? 'ok' : 'fail';
-      const crcLabel = pkt.valid ? 'CRC-8 VERIFIED' : 'CRC-8 FAILED';
+      // Trigger Live Audience Effects immediately
+      if (pkt.valid && pkt.type === PKT_TYPE.TRIGGER) {
+        const [cmd, msg] = textData.split('|');
+        if (cmd === 'STROBE') {
+          const el = document.getElementById('strobeOverlay');
+          const colors = ['rgba(240,78,31,0.55)', 'rgba(20,184,166,0.55)', 'rgba(99,102,241,0.55)'];
+          let i = 0;
+          const t = setInterval(() => {
+            el.style.background = colors[i % colors.length];
+            el.style.opacity = i % 2 === 0 ? '1' : '0';
+            if (++i > 7) { clearInterval(t); el.style.opacity = '0'; }
+          }, 180);
+        } else if (cmd === 'POLL') {
+          document.getElementById('pollQuestion').textContent = msg || 'Live Poll';
+          document.getElementById('pollFeedback').textContent = '';
+          document.getElementById('pollToast').classList.remove('hidden');
+        }
+      }
+
+      // Auto-join WebRTC room if received!
+      if (pkt.valid && pkt.type === PKT_TYPE.WEBRTC && textData.startsWith('SM-')) {
+        rtcBridge.joinRoom(textData);
+      }
+
+      const card = document.createElement('div');
+      card.className = 'pkt-card' + (!pkt.valid ? ' failed' : pkt.type === PKT_TYPE.VAULT ? ' vault' : pkt.type === PKT_TYPE.ATTENDANCE ? ' attend' : '');
+
+      const fecBadge = pkt.repaired > 0
+        ? `<span class="pill fec">${pkt.repaired} BIT${pkt.repaired > 1 ? 'S' : ''} REPAIRED</span>`
+        : (pkt.fecUsed ? `<span class="pill fec">FEC</span>` : '');
+      const hopBadge = pkt.ttl > 1 ? `<span class="pill warn">TTL:${pkt.ttl}</span>` : '';
 
       card.innerHTML = `
         <div class="pkt-top">
           <div class="pkt-badges">
-            <span class="pill ${crcClass}">${crcLabel}</span>
-            <span class="pill kind">${pkt.type}</span>
+            <span class="pill ${pkt.valid ? 'ok' : 'fail'}">${pkt.valid ? 'CRC-8 OK' : 'CRC-8 FAIL'}</span>
+            <span class="pill kind">${TYPE_LABELS[pkt.type] || 'DATA'}</span>
+            ${fecBadge}${hopBadge}
           </div>
-          <span class="pkt-time">${timeStr}</span>
+          <span class="mono" style="font-size:10.5px; color:var(--text-muted);">${new Date().toLocaleTimeString()}</span>
         </div>
         <div class="pkt-body"></div>
       `;
 
       const body = card.querySelector('.pkt-body');
 
-      if (pkt.type === 'FILE') {
-        const span = document.createElement('span');
-        span.className = 'mono';
-        span.style.fontSize = '12.5px';
-        span.textContent = `${pkt.fileName} (${pkt.fileData.length} B)`;
+      if (!pkt.valid) {
+        body.textContent = '[Corrupted frame — try lowering speed or enabling Hamming FEC]';
+        inboxEl.prepend(card);
+        return;
+      }
 
-        const dlBtn = document.createElement('button');
-        dlBtn.type = 'button';
-        dlBtn.className = 'btn-3d btn-3d-key btn-sm';
-        dlBtn.textContent = 'Download';
-        dlBtn.addEventListener('click', () => {
-          const blob = new Blob([pkt.fileData]);
-          const url = URL.createObjectURL(blob);
+      // Render Smart Action Cards by Packet Type
+      if (pkt.type === PKT_TYPE.WIFI) {
+        const [ssid, pass] = textData.split('|');
+        body.innerHTML = `<div class="smart-row"><div><strong>Wi-Fi: ${ssid}</strong><div class="mono" style="font-size:12px; color:var(--text-muted);">Pass: ${pass}</div></div><button type="button" class="btn-3d btn-3d-rx btn-sm">Copy Password</button></div>`;
+        body.querySelector('button').onclick = (e) => { navigator.clipboard?.writeText(pass || ''); e.target.textContent = 'Copied!'; };
+      } else if (pkt.type === PKT_TYPE.URL) {
+        const [title, url] = textData.split('|');
+        const isHttp = /^https?:\/\//i.test(url || '');
+        body.innerHTML = `<div class="smart-row"><div><strong>${title}</strong><div class="mono" style="font-size:11.5px; color:var(--tx);">${url}</div></div>${isHttp ? `<a href="${url}" target="_blank" rel="noopener" class="btn-3d btn-3d-tx btn-sm" style="text-decoration:none;">Open Link</a>` : `<button type="button" class="btn-3d btn-3d-key btn-sm">Copy Secret</button>`}</div>`;
+        if (!isHttp) body.querySelector('button').onclick = (e) => { navigator.clipboard?.writeText(url || ''); e.target.textContent = 'Copied!'; };
+      } else if (pkt.type === PKT_TYPE.CONTACT) {
+        const [name, role, handle] = textData.split('|');
+        body.innerHTML = `<div class="smart-row"><div><strong>${name}</strong> · <span style="color:var(--text-muted);">${role}</span><div class="mono" style="font-size:11.5px; color:var(--indigo);">${handle}</div></div><button type="button" class="btn-3d btn-3d-key btn-sm">Copy Handle</button></div>`;
+        body.querySelector('button').onclick = (e) => { navigator.clipboard?.writeText(handle || ''); e.target.textContent = 'Copied!'; };
+      } else if (pkt.type === PKT_TYPE.UPI) {
+        const [vpa, amt, name] = textData.split('|');
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(vpa)}&pn=${encodeURIComponent(name)}${amt ? `&am=${encodeURIComponent(amt)}` : ''}&cu=INR`;
+        body.innerHTML = `<div class="smart-row"><div><strong>Pay ${name} ${amt ? '₹' + amt : ''}</strong><div class="mono" style="font-size:11.5px; color:var(--rx);">${vpa}</div></div><div class="action-row"><a href="${upiUrl}" class="btn-3d btn-3d-rx btn-sm" style="text-decoration:none;">Pay via UPI App</a><button type="button" class="btn-3d btn-3d-key btn-sm">Copy UPI</button></div></div>`;
+        body.querySelector('button').onclick = (e) => { navigator.clipboard?.writeText(vpa); e.target.textContent = 'Copied!'; };
+      } else if (pkt.type === PKT_TYPE.ATTENDANCE) {
+        const [session, epochStr, hash] = textData.split('|');
+        const epoch = parseInt(epochStr, 10);
+        const nowEpoch = Math.floor(Date.now() / 15000);
+        const secret = document.getElementById('attSecret').value.trim() || 'KEY';
+        const expectedHash = computeAttendanceHash(session, epoch, secret);
+        const inWindow = Math.abs(nowEpoch - epoch) <= 2;
+        const verified = inWindow && hash === expectedHash;
+        const student = document.getElementById('attStudent').value.trim() || 'Student';
+        if (verified) {
+          attendanceLog.push({ time: new Date().toLocaleTimeString(), student, session, hash });
+          document.getElementById('beaconStatus').textContent = `Check-in Verified! Total Logged: ${attendanceLog.length}`;
+        }
+        body.innerHTML = `<div><strong style="color:${verified ? 'var(--rx)' : 'var(--danger)'};">${verified ? '✓ VERIFIED PRESENT IN ROOM' : '✗ EXPIRED OR INVALID TOKEN'}</strong><div class="mono" style="font-size:11.5px; margin-top:2px;">Session: ${session} · Token: ${hash} · Student: ${student}</div></div>`;
+      } else if (pkt.type === PKT_TYPE.VAULT) {
+        const ttlSec = pkt.payload[0] || 15;
+        body.innerHTML = `
+          <div style="font-weight:700; color:var(--indigo);">Locked AES-256-GCM Secret (${pkt.payload.length} B · Auto-destructs in ${ttlSec}s)</div>
+          <div class="action-row">
+            <input type="password" class="hw-field mono" placeholder="Enter PIN to decrypt" style="max-width:170px;" />
+            <button type="button" class="btn-3d btn-3d-indigo btn-sm">Unlock Secret</button>
+          </div>
+          <div class="vault-reveal mono" style="font-size:12px;"></div>
+        `;
+        const pinIn = body.querySelector('input');
+        const unlockBtn = body.querySelector('button');
+        const reveal = body.querySelector('.vault-reveal');
+        unlockBtn.onclick = async () => {
+          try {
+            const res = await decryptVaultPayload(pkt.payload, pinIn.value.trim());
+            let left = res.ttlSec;
+            pinIn.remove(); unlockBtn.remove();
+            reveal.innerHTML = `<div class="smart-row"><span style="color:var(--rx); font-weight:700;"></span><button type="button" class="btn-3d btn-3d-key btn-sm">Copy</button></div><div class="countdown" style="color:var(--danger); margin-top:4px;">Shredding in ${left}s...</div>`;
+            reveal.querySelector('span').textContent = res.text;
+            reveal.querySelector('button').onclick = (e) => { navigator.clipboard?.writeText(res.text); e.target.textContent = 'Copied!'; };
+            const timer = setInterval(() => {
+              left--;
+              if (left <= 0) {
+                clearInterval(timer);
+                pkt.payload.fill(0);
+                body.innerHTML = '<span class="mono" style="color:var(--danger);">[SECRET PERMANENTLY SHREDDED FROM RAM]</span>';
+              } else {
+                reveal.querySelector('.countdown').textContent = `Shredding in ${left}s...`;
+              }
+            }, 1000);
+          } catch (_) {
+            reveal.style.color = 'var(--danger)';
+            reveal.textContent = 'Wrong PIN — decryption failed.';
+          }
+        };
+      } else if (pkt.type === PKT_TYPE.FILE && pkt.payload.length >= 1) {
+        const nLen = pkt.payload[0];
+        const fName = dec.decode(pkt.payload.slice(1, 1 + nLen)) || 'file.bin';
+        const fData = pkt.payload.slice(1 + nLen);
+        body.innerHTML = `<div class="smart-row"><span class="mono">${fName} (${fData.length} B)</span><button type="button" class="btn-3d btn-3d-rx btn-sm">Download</button></div>`;
+        body.querySelector('button').onclick = () => {
           const a = document.createElement('a');
-          a.href = url;
-          a.download = pkt.fileName;
+          a.href = URL.createObjectURL(new Blob([fData]));
+          a.download = fName;
           a.click();
-          URL.revokeObjectURL(url);
-        });
-
-        body.appendChild(span);
-        body.appendChild(dlBtn);
+        };
+      } else if (pkt.type === PKT_TYPE.WEBRTC) {
+        body.innerHTML = `<div class="smart-row"><span>WebRTC Handshake Token: <strong class="mono">${textData}</strong></span><span class="pill ok">AUTO-JOINED</span></div>`;
+      } else if (pkt.type === PKT_TYPE.TRIGGER) {
+        const [cmd, msg] = textData.split('|');
+        body.innerHTML = `<div><strong>Audience Trigger (${cmd}):</strong> ${msg || ''}</div>`;
       } else {
-        const textSpan = document.createElement('span');
-        textSpan.textContent = pkt.text || '[Corrupted Data]';
-
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'btn-3d btn-3d-key btn-sm';
-        copyBtn.textContent = 'Copy';
-        copyBtn.addEventListener('click', () => {
-          navigator.clipboard?.writeText(pkt.text || '');
-          copyBtn.textContent = 'Copied';
-          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
-        });
-
-        body.appendChild(textSpan);
-        body.appendChild(copyBtn);
+        body.innerHTML = `<div class="smart-row"><span></span><button type="button" class="btn-3d btn-3d-key btn-sm">Copy</button></div>`;
+        body.querySelector('span').textContent = textData;
+        body.querySelector('button').onclick = (e) => { navigator.clipboard?.writeText(textData); e.target.textContent = 'Copied!'; };
       }
 
       inboxEl.prepend(card);
     }
 
+    // Live Poll Buttons
+    document.getElementById('closePollBtn').onclick = () => document.getElementById('pollToast').classList.add('hidden');
+    document.getElementById('pollYes').onclick = () => { document.getElementById('pollFeedback').textContent = 'Vote recorded: Yes, Awesome!'; };
+    document.getElementById('pollNo').onclick = () => { document.getElementById('pollFeedback').textContent = 'Vote recorded: Try Mini-OFDM 4x!'; };
+
     clearInboxBtn.addEventListener('click', () => {
-      inboxEl.innerHTML = '<div class="inbox-empty">Inbox cleared. Ready for next acoustic packet.</div>';
+      inboxEl.innerHTML = '<div class="inbox-empty">Inbox cleared. Ready for acoustic packets.</div>';
       bitStreamEl.textContent = 'Waiting for SYNC preamble...';
       bitCountEl.textContent = '0 bits';
     });
 
-    // Dedicated 60fps 3D Render Loop
+    // 60FPS 3D Render Loop
     function animate(now) {
       const cfg = getConfig();
       visualizer.render(now, cfg.profile, cfg.threshold);
       requestAnimationFrame(animate);
     }
-
-    updateEstimate();
+    updateTelemetry();
     requestAnimationFrame(animate);
   </script>
 </body>
