@@ -1,379 +1,894 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SonicModem — Air-Gap Acoustic Data Transfer</title>
+  <title>SonicModem — 3D Spatial Acoustic Transceiver</title>
   <style>
     :root {
-      --bg: #060911;
-      --panel: #0f172a;
-      --panel-alt: #0b1120;
-      --border: #1e293b;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --cyan: #00f5d4;
-      --blue: #38bdf8;
-      --rose: #f43f5e;
+      /* Ceramic Studio Hardware Palette (Light) */
+      --bg-base: #dde3ec;
+      --bg-dot: rgba(15, 23, 42, 0.08);
+      --chassis-top: #ffffff;
+      --chassis-bottom: #eff3f8;
+      --chassis-well: #e3e9f2;
+      --rim-light: rgba(255, 255, 255, 0.92);
+      --rim-dark: rgba(15, 23, 42, 0.12);
+      --border: #cfd8e5;
+      --border-strong: #b6c3d6;
+
+      --text: #111827;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Industrial Hardware Accents */
+      --tx: #f04e1f;
+      --tx-top: #ff6b3d;
+      --tx-lip: #b8330d;
+      --tx-soft: rgba(240, 78, 31, 0.11);
+      --tx-glow: rgba(240, 78, 31, 0.28);
+
+      --rx: #0d9488;
+      --rx-top: #14b8a6;
+      --rx-lip: #0f6b63;
+      --rx-soft: rgba(13, 148, 136, 0.12);
+      --rx-glow: rgba(13, 148, 136, 0.26);
+
+      --indigo: #4f46e5;
+      --amber: #d97706;
+      --danger: #e11d48;
+      --danger-lip: #9f1239;
+
+      --key-top: #ffffff;
+      --key-bottom: #eef2f7;
+      --key-lip: #c1ccd9;
+
+      --card-shadow:
+        0 18px 36px -14px rgba(15, 23, 42, 0.16),
+        0 6px 12px -4px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 var(--rim-light),
+        inset 0 -1px 0 var(--rim-dark);
+
+      --inset-shadow:
+        inset 0 2px 6px rgba(15, 23, 42, 0.1),
+        inset 0 1px 2px rgba(15, 23, 42, 0.08),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --radius: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      /* Obsidian Matte Hardware Palette (Dark) */
+      --bg-base: #0c0e12;
+      --bg-dot: rgba(255, 255, 255, 0.055);
+      --chassis-top: #20252e;
+      --chassis-bottom: #15181f;
+      --chassis-well: #0e1116;
+      --rim-light: rgba(255, 255, 255, 0.09);
+      --rim-dark: rgba(0, 0, 0, 0.65);
+      --border: #2a313d;
+      --border-strong: #394252;
+
+      --text: #f3f4f6;
+      --text-secondary: #b4bece;
+      --text-muted: #7c8799;
+
+      --tx: #f9572a;
+      --tx-top: #ff7147;
+      --tx-lip: #9e2a0a;
+      --tx-soft: rgba(249, 87, 42, 0.16);
+      --tx-glow: rgba(249, 87, 42, 0.35);
+
+      --rx: #10b981;
+      --rx-top: #34d399;
+      --rx-lip: #046c4e;
+      --rx-soft: rgba(16, 185, 129, 0.16);
+      --rx-glow: rgba(16, 185, 129, 0.32);
+
+      --indigo: #818cf8;
       --amber: #f59e0b;
-      --green: #34d399;
+      --danger: #f43f5e;
+      --danger-lip: #881337;
+
+      --key-top: #2a303c;
+      --key-bottom: #1f242e;
+      --key-lip: #0d1015;
+
+      --card-shadow:
+        0 24px 44px -12px rgba(0, 0, 0, 0.65),
+        0 8px 18px -6px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 var(--rim-light),
+        inset 0 -1px 0 var(--rim-dark);
+
+      --inset-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.6),
+        inset 0 1px 2px rgba(0, 0, 0, 0.5),
+        0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #0c172b 0%, var(--bg) 55%);
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(240, 78, 31, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(13, 148, 136, 0.09), transparent 45%),
+        radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 22px 22px;
       color: var(--text);
       min-height: 100vh;
-      padding: 1.5rem 1rem 3rem;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      text-align: center;
-      padding-bottom: 0.25rem;
+    /* Top Floating Studio Console Header */
+    .navbar {
+      padding: 1rem 1.25rem 0;
     }
 
-    header h1 {
-      font-size: 2rem;
-      letter-spacing: 3px;
-      color: #f8fafc;
-    }
-
-    header h1 span { color: var(--cyan); }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 0.25rem;
-    }
-
-    .panel {
-      background: var(--panel);
+    .navbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, var(--chassis-top), var(--chassis-bottom));
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.25rem;
+      padding: 0.65rem 1.15rem;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 1rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      box-shadow: var(--card-shadow);
     }
 
-    h2 {
-      font-size: 1.05rem;
-      color: var(--blue);
-      letter-spacing: 0.4px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
     }
 
-    .config-grid {
+    .brand-cube {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, var(--tx-top), var(--tx));
+      color: #fff;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.85rem;
+      place-items: center;
+      box-shadow:
+        0 4px 0 var(--tx-lip),
+        0 8px 16px var(--tx-glow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transform: translateY(-1px);
     }
 
-    .config-box {
-      background: var(--panel-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
+    .brand-text {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      line-height: 1.15;
     }
 
-    .config-box label {
-      font-size: 0.78rem;
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      font-weight: 600;
     }
 
-    select {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 0.45rem 0.6rem;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    select:focus { border-color: var(--cyan); }
-
-    .toggle-row {
+    /* Hardware LED Rack */
+    .led-rack {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-top: 0.15rem;
+      gap: 0.85rem;
+      background: var(--chassis-well);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      box-shadow: var(--inset-shadow);
     }
 
-    .toggle-row span {
-      font-size: 0.88rem;
-      color: var(--text);
+    .led-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #475569;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+      transition: all 0.2s;
+    }
+
+    .led.on-pwr {
+      background: radial-gradient(circle at 35% 35%, #86efac, #16a34a);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .led.on-tx {
+      background: radial-gradient(circle at 35% 35%, #fdba74, #f04e1f);
+      box-shadow: 0 0 10px rgba(240, 78, 31, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .led.on-rx {
+      background: radial-gradient(circle at 35% 35%, #5eead4, #0d9488);
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .led.on-sync {
+      background: radial-gradient(circle at 35% 35%, #fde68a, #f59e0b);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Main 3D Stage */
+    .stage {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      flex: 1;
+      perspective: 1400px;
+    }
+
+    /* 3D Hardware Deck Panel */
+    .deck {
+      background: linear-gradient(180deg, var(--chassis-top) 0%, var(--chassis-bottom) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    /* Control Strip Deck */
+    .control-strip {
+      padding: 0.8rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    /* Recessed 3D Segmented Track */
+    .seg-well {
+      display: inline-flex;
+      background: var(--chassis-well);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      box-shadow: var(--inset-shadow);
+    }
+
+    .seg-key {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 12.5px;
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-key.active {
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+      color: var(--text);
+      box-shadow:
+        0 2px 0 var(--key-lip),
+        0 4px 8px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 var(--rim-light);
+      transform: translateY(-1px);
+    }
+
+    select.hw-select {
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
+    }
+
+    /* Tactile 3D Toggle Switch */
+    .hw-switch-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--chassis-well);
+      padding: 5px 11px;
+      border-radius: 10px;
+      box-shadow: var(--inset-shadow);
+      cursor: pointer;
+      user-select: none;
     }
 
     .switch {
       position: relative;
+      width: 42px;
+      height: 22px;
       display: inline-block;
-      width: 46px;
-      height: 24px;
-      flex-shrink: 0;
     }
 
     .switch input { opacity: 0; width: 0; height: 0; }
 
     .slider {
       position: absolute;
-      cursor: pointer;
       inset: 0;
-      background: #334155;
+      background: rgba(100, 116, 139, 0.35);
       border-radius: 999px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
       transition: 0.2s;
     }
 
     .slider::before {
       content: "";
       position: absolute;
-      height: 18px;
-      width: 18px;
+      width: 16px;
+      height: 16px;
       left: 3px;
-      bottom: 3px;
-      background: #fff;
+      top: 3px;
+      background: linear-gradient(180deg, #ffffff, #cbd5e1);
       border-radius: 50%;
-      transition: 0.2s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      transition: 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .switch input:checked + .slider { background: var(--cyan); }
+    .switch input:checked + .slider {
+      background: linear-gradient(90deg, var(--indigo), #6366f1);
+    }
+
     .switch input:checked + .slider::before {
-      transform: translateX(22px);
-      background: #060911;
+      transform: translateX(20px);
     }
 
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
+    /* 2-Column Hardware Console Layout */
+    .console-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 1.15rem;
+      align-items: start;
     }
 
-    .tab-btn {
-      background: var(--panel-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.85rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: rgba(0, 245, 212, 0.14);
-      color: var(--cyan);
-      border-color: var(--cyan);
-    }
-
-    textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid #334155;
-      border-radius: 10px;
-      color: #f8fafc;
-      padding: 0.75rem;
-      font-size: 0.96rem;
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    textarea:focus { outline: none; border-color: var(--cyan); }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      align-items: center;
-    }
-
-    .chip {
-      background: var(--panel-alt);
-      border: 1px solid #334155;
-      color: var(--muted);
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .chip:hover { border-color: var(--blue); color: var(--text); }
-
-    .file-box {
-      background: var(--bg);
-      border: 1px dashed #334155;
-      border-radius: 10px;
-      padding: 1rem;
+    .col-stack {
       display: flex;
       flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 900px) {
+      .console-grid { grid-template-columns: 1fr; }
+    }
+
+    .deck-head {
+      padding: 0.95rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .deck-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .module-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    .module-tag.tx { background: var(--tx-soft); color: var(--tx); }
+    .module-tag.rx { background: var(--rx-soft); color: var(--rx); }
+
+    .deck-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .deck-body {
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Recessed Input Well */
+    textarea.hw-input {
+      width: 100%;
+      min-height: 116px;
+      background: var(--chassis-well);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      padding: 0.85rem 0.95rem;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      resize: vertical;
+      outline: none;
+      box-shadow: var(--inset-shadow);
+      transition: border-color 0.15s;
+    }
+
+    textarea.hw-input:focus {
+      border-color: var(--tx);
+    }
+
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    /* 3D Mechanical Keycap Buttons */
+    .btn-3d {
+      position: relative;
+      border: none;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 13px;
+      height: 40px;
+      padding: 0 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: translateY(2px);
+    }
+
+    .btn-3d-tx {
+      background: linear-gradient(180deg, var(--tx-top), var(--tx));
+      color: #ffffff;
+      box-shadow:
+        0 4px 0 var(--tx-lip),
+        0 10px 20px -4px var(--tx-glow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-3d-tx:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-3d-tx:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--tx-lip), 0 3px 8px var(--tx-glow);
+    }
+
+    .btn-3d-rx {
+      background: linear-gradient(180deg, var(--rx-top), var(--rx));
+      color: #ffffff;
+      box-shadow:
+        0 4px 0 var(--rx-lip),
+        0 10px 20px -4px var(--rx-glow),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-3d-rx:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn-3d-rx:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--rx-lip), 0 3px 8px var(--rx-glow);
+    }
+
+    .btn-3d-danger {
+      background: linear-gradient(180deg, #fb7185, var(--danger));
+      color: #ffffff;
+      box-shadow:
+        0 4px 0 var(--danger-lip),
+        0 8px 16px rgba(225, 29, 72, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-3d-danger:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--danger-lip);
+    }
+
+    .btn-3d-key {
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 3px 0 var(--key-lip),
+        0 4px 8px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 var(--rim-light);
+    }
+
+    .btn-3d-key:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--key-lip);
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .chip-key {
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
+      transition: transform 0.08s, color 0.12s;
+    }
+
+    .chip-key:hover { color: var(--tx); }
+    .chip-key:active { transform: translateY(1.5px); box-shadow: 0 0.5px 0 var(--key-lip); }
+
+    .est-readout {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--tx);
+      background: var(--tx-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .file-well {
+      background: var(--chassis-well);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 1rem;
+      box-shadow: var(--inset-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
     }
 
     .file-meta {
-      font-size: 0.85rem;
-      color: var(--cyan);
-      font-family: monospace;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--tx);
+      word-break: break-word;
     }
 
-    .controls {
+    .action-row {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
-    .btn {
-      padding: 0.62rem 1.2rem;
-      border: none;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: transform 0.1s, opacity 0.2s;
+    .status-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn.primary { background: var(--cyan); color: #060911; }
-    .btn.secondary { background: var(--blue); color: #060911; }
-    .btn.danger { background: var(--rose); color: #fff; }
-    .btn.ghost {
-      background: transparent;
-      border: 1px solid #334155;
-      color: var(--muted);
-      padding: 0.4rem 0.75rem;
-      font-size: 0.8rem;
-    }
-    .btn.ghost:hover { color: var(--text); border-color: var(--muted); }
-
-    .status {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .progress-wrap {
+    /* Recessed Progress Meter */
+    .meter-track {
       width: 100%;
-      height: 6px;
-      background: var(--bg);
+      height: 8px;
+      background: var(--chassis-well);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--border);
+      box-shadow: var(--inset-shadow);
     }
 
-    .progress-bar {
+    .meter-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      background: linear-gradient(90deg, var(--tx), #fb923c);
+      border-radius: 999px;
       transition: width 0.08s linear;
     }
 
-    canvas {
+    /* Recessed 3D OLED Viewport */
+    .oled-bezel {
+      background: #070a10;
+      border-radius: 13px;
+      padding: 2px;
+      border: 1px solid #263042;
+      box-shadow:
+        inset 0 6px 18px rgba(0, 0, 0, 0.85),
+        0 2px 0 rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle curved glass reflection */
+    .oled-bezel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, transparent 38%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .oled-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 7px 11px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #94a3b8;
+      position: relative;
+      z-index: 2;
+    }
+
+    .oled-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 2px;
+      border-radius: 6px;
+    }
+
+    .oled-tab {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .oled-tab.active {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+
+    .canvas-stage {
+      position: relative;
       width: 100%;
-      height: 185px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      height: 235px;
+      cursor: grab;
+    }
+
+    .canvas-stage:active { cursor: grabbing; }
+
+    canvas#spectrumCanvas {
+      width: 100%;
+      height: 100%;
       display: block;
     }
 
-    .slider-inline {
-      display: flex;
+    .drag-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: rgba(148, 163, 184, 0.65);
+      pointer-events: none;
+    }
+
+    .threshold-ctrl {
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    .slider-inline input { accent-color: var(--cyan); }
+    .threshold-ctrl input[type="range"] {
+      width: 96px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
 
-    .bits-box {
+    /* Channel Map 3D Key Tiles */
+    .carrier-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 520px) {
+      .carrier-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .carrier-cap {
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.65rem;
+      box-shadow: 0 3px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 2px;
     }
 
-    .bits-box label, .inbox-head label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+    .carrier-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
     }
 
-    code.bitstream {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 0.65rem;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      color: var(--cyan);
-      word-break: break-all;
-      min-height: 2.5rem;
-      max-height: 5.5rem;
-      overflow-y: auto;
+    .c-sync { color: var(--amber); }
+    .c-zero { color: var(--tx); }
+    .c-one { color: var(--rx); }
+    .c-end { color: var(--indigo); }
+
+    .carrier-hz {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    .inbox-head {
+    .airgap-steps {
+      list-style: none;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 12.5px;
+      color: var(--text-secondary);
     }
 
-    .inbox {
+    .airgap-steps li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+
+    .step-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--tx);
+      background: var(--tx-soft);
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Bitstream & Packets */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+
+    .sub-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .bitstream-well {
+      display: block;
+      background: var(--chassis-well);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--rx);
+      word-break: break-all;
+      min-height: 38px;
+      max-height: 76px;
+      overflow-y: auto;
+      box-shadow: var(--inset-shadow);
+    }
+
+    .inbox-list {
       display: flex;
       flex-direction: column;
       gap: 0.6rem;
     }
 
-    .empty-inbox {
-      font-size: 0.88rem;
-      color: #64748b;
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 0.85rem;
+    .inbox-empty {
+      background: var(--chassis-well);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 1rem;
       text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      box-shadow: var(--inset-shadow);
     }
 
-    .msg-card {
-      background: var(--bg);
+    .pkt-card {
+      background: linear-gradient(180deg, var(--key-top), var(--key-bottom));
       border: 1px solid var(--border);
+      border-left: 4px solid var(--rx);
       border-radius: 10px;
-      padding: 0.85rem;
+      padding: 0.75rem 0.9rem;
+      box-shadow: 0 3px 0 var(--key-lip), inset 0 1px 0 var(--rim-light);
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
     }
 
-    .msg-top {
+    .pkt-card.failed { border-left-color: var(--danger); }
+
+    .pkt-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -381,137 +896,261 @@
       flex-wrap: wrap;
     }
 
-    .badge-group { display: flex; gap: 0.4rem; align-items: center; }
+    .pkt-badges { display: flex; gap: 0.4rem; align-items: center; }
 
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.18rem 0.5rem;
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 5px;
-      letter-spacing: 0.4px;
     }
 
-    .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--green); }
-    .badge.fail { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
-    .badge.type { background: rgba(56, 189, 248, 0.16); color: var(--blue); }
+    .pill.ok { background: var(--rx-soft); color: var(--rx); }
+    .pill.fail { background: rgba(225, 29, 72, 0.14); color: var(--danger); }
+    .pill.kind { background: var(--tx-soft); color: var(--tx); }
 
-    .msg-time { font-size: 0.75rem; color: #64748b; font-family: monospace; }
-    .msg-body { font-size: 0.96rem; color: #f8fafc; word-break: break-word; }
+    .pkt-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
 
+    .pkt-body {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Footer */
+    .footer-bar {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 1.25rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mono { font-family: var(--font-mono); }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header>
-      <h1>SONIC<span>MODEM</span></h1>
-      <p>Zero-network FSK + FFT Acoustic Data Transfer with CRC-8 Verification</p>
-    </header>
 
-    <!-- Modem Configuration -->
-    <section class="panel">
-      <div class="config-grid">
-        <div class="config-box">
-          <label for="bandSelect">Frequency Profile</label>
-          <select id="bandSelect">
-            <option value="audible" selected>Audible (1.2k – 3.0k Hz)</option>
-            <option value="ultrasonic">Ultrasonic Stealth (17.2k – 19.6k Hz)</option>
-          </select>
+  <!-- Floating Hardware Header -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-cube" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h2l3-7 4 14 3-9 2 4h6"/>
+          </svg>
         </div>
-
-        <div class="config-box">
-          <label for="baudSelect">Baud Rate (Speed)</label>
-          <select id="baudSelect">
-            <option value="0.10">Safe — 10 bps (0.10s/bit)</option>
-            <option value="0.075" selected>Balanced — 13.3 bps (0.075s/bit)</option>
-            <option value="0.05">Fast — 20 bps (0.05s/bit)</option>
-          </select>
+        <div class="brand-text">
+          <span class="brand-title">SonicModem</span>
+          <span class="brand-sub">Acoustic FSK Transceiver · v2.0</span>
         </div>
+      </div>
 
-        <div class="config-box">
-          <label>Single-Device Testing</label>
-          <div class="toggle-row">
-            <span>Internal Loopback Test</span>
-            <label class="switch">
-              <input type="checkbox" id="loopbackToggle" />
-              <span class="slider"></span>
-            </label>
+      <div class="led-rack" aria-label="Hardware Indicators">
+        <span class="led-item"><span class="led on-pwr"></span>PWR</span>
+        <span class="led-item"><span id="ledTx" class="led"></span>TX</span>
+        <span class="led-item"><span id="ledRx" class="led"></span>RX</span>
+        <span class="led-item"><span id="ledSync" class="led"></span>LOCK</span>
+      </div>
+
+      <div class="nav-actions">
+        <span id="globalState" class="mono" style="font-size:11.5px; color:var(--text-secondary);">STANDBY</span>
+        <button id="themeToggle" class="btn-3d btn-3d-key btn-sm" type="button">Obsidian Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Top 3D Control Strip -->
+    <section class="deck control-strip" aria-label="Modem Configuration">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Band</span>
+        <div class="seg-well">
+          <button type="button" class="seg-key active" data-band="audible">Audible (1.2–3.0k)</button>
+          <button type="button" class="seg-key" data-band="ultrasonic">Ultrasonic (17.2–19.6k)</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="baudSelect">Baud</label>
+        <select id="baudSelect" class="hw-select">
+          <option value="0.10">10 bps · Safe</option>
+          <option value="0.075" selected>13.3 bps · Balanced</option>
+          <option value="0.05">20 bps · Fast</option>
+        </select>
+      </div>
+
+      <label class="hw-switch-box" title="Route TX directly into internal FFT analyser without microphone">
+        <span class="ctrl-label">Internal Loopback</span>
+        <span class="switch">
+          <input type="checkbox" id="loopbackToggle" />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </section>
+
+    <!-- 2-Column Hardware Console -->
+    <div class="console-grid">
+      <!-- Left Stack: Transmitter + Carrier Deck -->
+      <div class="col-stack">
+        <section class="deck">
+          <div class="deck-head">
+            <div class="deck-title-wrap">
+              <span class="module-tag tx">TX-01</span>
+              <h2 class="deck-title">Transmitter</h2>
+            </div>
+            <div class="seg-well">
+              <button type="button" id="tabText" class="seg-key active">Text</button>
+              <button type="button" id="tabFile" class="seg-key">File</button>
+            </div>
+          </div>
+
+          <div class="deck-body">
+            <div id="textModeBox" style="display:flex; flex-direction:column; gap:0.7rem;">
+              <textarea id="messageInput" class="hw-input" maxlength="240" placeholder="Type payload to modulate into acoustic FSK waves...">Hello Air-Gap!</textarea>
+              <div class="meta-strip">
+                <div class="preset-row">
+                  <button type="button" class="chip-key" data-preset="Hello Air-Gap!">Hello Air-Gap!</button>
+                  <button type="button" class="chip-key" data-preset="SonicModem CRC-8 OK">CRC-8 Check</button>
+                  <button type="button" class="chip-key" data-preset="No Wi-Fi. Pure Sound.">Air-Gap Demo</button>
+                </div>
+                <span id="txEstimate" class="est-readout">14 B · ~11.3s</span>
+              </div>
+            </div>
+
+            <div id="fileModeBox" class="file-well hidden">
+              <div class="action-row" style="justify-content:space-between;">
+                <input type="file" id="fileInput" />
+                <button type="button" class="chip-key" id="loadSampleBtn">Load payload.json</button>
+              </div>
+              <div id="fileMeta" class="file-meta">No file loaded (recommended &le; 256 bytes)</div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="sendBtn" class="btn-3d btn-3d-tx">Broadcast Audio</button>
+              <button type="button" id="stopTxBtn" class="btn-3d btn-3d-danger hidden">Abort</button>
+              <span id="txStatus" class="status-text">Ready to modulate</span>
+            </div>
+
+            <div class="meter-track">
+              <div id="txProgress" class="meter-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Carrier Frequency Keycaps + Quick Air-Gap Guide -->
+        <section class="deck">
+          <div class="deck-head" style="padding: 0.75rem 1.2rem;">
+            <span class="deck-title" style="font-size:13.5px;">Carrier Map &amp; Air-Gap Link</span>
+            <span id="bandBadge" class="pill kind">AUDIBLE</span>
+          </div>
+          <div class="deck-body" style="padding: 0.95rem 1.2rem; gap: 0.9rem;">
+            <div class="carrier-grid">
+              <div class="carrier-cap">
+                <span class="carrier-name c-sync">SYNC</span>
+                <span id="tileSync" class="carrier-hz">1.2 kHz</span>
+              </div>
+              <div class="carrier-cap">
+                <span class="carrier-name c-zero">BIT 0</span>
+                <span id="tileZero" class="carrier-hz">1.8 kHz</span>
+              </div>
+              <div class="carrier-cap">
+                <span class="carrier-name c-one">BIT 1</span>
+                <span id="tileOne" class="carrier-hz">2.4 kHz</span>
+              </div>
+              <div class="carrier-cap">
+                <span class="carrier-name c-end">END</span>
+                <span id="tileEnd" class="carrier-hz">3.0 kHz</span>
+              </div>
+            </div>
+
+            <ul class="airgap-steps">
+              <li><span class="step-pill">1</span><span>Set identical <strong>Band</strong> &amp; <strong>Baud</strong> on sender &amp; receiver (Loopback OFF for air-gap).</span></li>
+              <li><span class="step-pill">2</span><span>Press <strong>Start Mic</strong> on receiver; place phone speaker 15–30 cm away at 75% volume.</span></li>
+              <li><span class="step-pill">3</span><span>Press <strong>Broadcast Audio</strong> on sender — watch the 3D FFT terrain lock &amp; decode.</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Stack: Receiver + Interactive 3D OLED Spectrum -->
+      <section class="deck">
+        <div class="deck-head">
+          <div class="deck-title-wrap">
+            <span class="module-tag rx">RX-02</span>
+            <h2 class="deck-title">Receiver &amp; 3D Spectrum</h2>
+          </div>
+          <div class="threshold-ctrl">
+            <label for="thresholdSlider">THRESH</label>
+            <input type="range" id="thresholdSlider" min="70" max="220" value="135" />
+            <span id="thresholdVal">135</span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Transmitter Panel -->
-    <section class="panel">
-      <div class="panel-head">
-        <h2>1. Transmitter (FSK Modulator)</h2>
-        <div class="tabs">
-          <button class="tab-btn active" id="tabText">Text Mode</button>
-          <button class="tab-btn" id="tabFile">File Mode</button>
+        <div class="deck-body">
+          <div class="action-row">
+            <button type="button" id="listenBtn" class="btn-3d btn-3d-rx">Start Mic Listening</button>
+            <span id="rxStatus" class="status-text">Receiver standby</span>
+          </div>
+
+          <!-- Recessed 3D OLED Display -->
+          <div class="oled-bezel">
+            <div class="oled-topbar">
+              <span>3D ACOUSTIC FIELD · <strong id="scopeRange" style="color:#5eead4;">0 – 4.0 kHz</strong></span>
+              <div class="oled-tabs">
+                <button type="button" id="view3dBtn" class="oled-tab active">3D TERRAIN</button>
+                <button type="button" id="view2dBtn" class="oled-tab">2D BARS</button>
+              </div>
+            </div>
+            <div class="canvas-stage" id="canvasStage">
+              <canvas id="spectrumCanvas"></canvas>
+              <span id="dragHint" class="drag-hint">DRAG TO ORBIT 3D</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="sub-bar">
+              <span class="sub-title">Demodulated Bitstream</span>
+              <span id="bitCount" class="mono" style="font-size:11px; color:var(--text-muted);">0 bits</span>
+            </div>
+            <code id="bitStream" class="bitstream-well">Waiting for SYNC preamble...</code>
+          </div>
+
+          <div>
+            <div class="sub-bar">
+              <span class="sub-title">Decoded Packets</span>
+              <button type="button" id="clearInboxBtn" class="btn-3d btn-3d-key btn-sm">Clear</button>
+            </div>
+            <div id="inbox" class="inbox-list">
+              <div class="inbox-empty">No packets yet. Toggle Internal Loopback ON and press Broadcast Audio to test the 3D terrain!</div>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div id="textModeBox">
-        <textarea id="messageInput" rows="3" maxlength="240" placeholder="Type message to transmit over sound waves...">Hello Air-Gap!</textarea>
-        <div class="presets" style="margin-top: 0.55rem;">
-          <span style="font-size: 0.78rem; color: var(--muted);">Quick Presets:</span>
-          <button class="chip" data-preset="Hello Air-Gap!">Hello Air-Gap!</button>
-          <button class="chip" data-preset="SonicModem CRC-8 OK">SonicModem CRC-8 OK</button>
-          <button class="chip" data-preset="No Wi-Fi. Only Sound.">No Wi-Fi. Only Sound.</button>
-        </div>
-      </div>
-
-      <div id="fileModeBox" class="file-box hidden">
-        <div class="controls">
-          <input type="file" id="fileInput" />
-          <button class="chip" id="loadSampleBtn" type="button">Load Demo payload.json</button>
-        </div>
-        <div id="fileMeta" class="file-meta">No file selected (recommended &le; 256 bytes for fast acoustic transfer)</div>
-      </div>
-
-      <div class="controls">
-        <button id="sendBtn" class="btn primary">Broadcast Sound</button>
-        <button id="stopTxBtn" class="btn danger hidden">Abort</button>
-        <span id="txStatus" class="status">Ready to transmit</span>
-      </div>
-
-      <div class="progress-wrap">
-        <div id="txProgress" class="progress-bar"></div>
-      </div>
-    </section>
-
-    <!-- Receiver Panel -->
-    <section class="panel">
-      <div class="panel-head">
-        <h2>2. Receiver (FFT Demodulator)</h2>
-        <div class="slider-inline">
-          <label for="thresholdSlider">Threshold:</label>
-          <input type="range" id="thresholdSlider" min="70" max="220" value="135" />
-          <span id="thresholdVal">135</span>
-        </div>
-      </div>
-
-      <div class="controls">
-        <button id="listenBtn" class="btn secondary">Start Listening (Mic)</button>
-        <span id="rxStatus" class="status">Receiver idle</span>
-      </div>
-
-      <canvas id="spectrumCanvas" width="760" height="185"></canvas>
-
-      <div class="bits-box">
-        <label>Live Demodulated Bitstream</label>
-        <code id="bitStream" class="bitstream">Waiting for SYNC preamble...</code>
-      </div>
-
-      <div class="inbox-head">
-        <label>Decoded Inbox</label>
-        <button id="clearInboxBtn" class="btn ghost">Clear Inbox</button>
-      </div>
-      <div id="inbox" class="inbox">
-        <div class="empty-inbox">No packets received yet. Turn ON Internal Loopback Test and hit Broadcast Sound!</div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
+
+  <footer class="footer-bar">
+    <span id="footerCarriers">CARRIERS: SYNC 1.2k · 0 1.8k · 1 2.4k · END 3.0k Hz</span>
+    <span>FSK / 1024-PT FFT / CRC-8 (0x07) · ZERO NETWORK</span>
+  </footer>
 
   <script>
     // ==========================================
@@ -520,21 +1159,17 @@
     const PROFILES = {
       audible: {
         name: 'Audible',
-        SYNC: 1200,
-        ZERO: 1800,
-        ONE: 2400,
-        END: 3000,
-        viewMin: 0,
-        viewMax: 4000
+        SYNC: 1200, ZERO: 1800, ONE: 2400, END: 3000,
+        viewMin: 0, viewMax: 4000,
+        rangeLabel: '0 – 4.0 kHz',
+        carrierText: 'CARRIERS: SYNC 1.2k · 0 1.8k · 1 2.4k · END 3.0k Hz'
       },
       ultrasonic: {
         name: 'Ultrasonic',
-        SYNC: 17200,
-        ZERO: 18000,
-        ONE: 18800,
-        END: 19600,
-        viewMin: 16000,
-        viewMax: 21000
+        SYNC: 17200, ZERO: 18000, ONE: 18800, END: 19600,
+        viewMin: 16000, viewMax: 21000,
+        rangeLabel: '16.0 – 21.0 kHz',
+        carrierText: 'CARRIERS: SYNC 17.2k · 0 18.0k · 1 18.8k · END 19.6k Hz'
       }
     };
 
@@ -554,9 +1189,7 @@
 
     function bytesToBits(bytes) {
       let bits = '';
-      for (let i = 0; i < bytes.length; i++) {
-        bits += bytes[i].toString(2).padStart(8, '0');
-      }
+      for (let i = 0; i < bytes.length; i++) bits += bytes[i].toString(2).padStart(8, '0');
       return bits;
     }
 
@@ -568,7 +1201,6 @@
       frame[1] = (len >> 8) & 0xFF;
       frame[2] = len & 0xFF;
       frame.set(payload, 3);
-
       const crc = computeCRC8(frame);
       const full = new Uint8Array(frame.length + 1);
       full.set(frame, 0);
@@ -582,14 +1214,12 @@
       payload[0] = nameBytes.length;
       payload.set(nameBytes, 1);
       payload.set(fileBytes, 1 + nameBytes.length);
-
       const len = payload.length;
       const frame = new Uint8Array(3 + len);
       frame[0] = TYPE_FILE;
       frame[1] = (len >> 8) & 0xFF;
       frame[2] = len & 0xFF;
       frame.set(payload, 3);
-
       const crc = computeCRC8(frame);
       const full = new Uint8Array(frame.length + 1);
       full.set(frame, 0);
@@ -608,113 +1238,372 @@
 
       const type = bytes[0];
       const len = (bytes[1] << 8) | bytes[2];
+      if (totalBytes < 4 + len) return { valid: false, type: 'UNKNOWN', text: '[Incomplete Payload]' };
 
-      if (totalBytes < 4 + len) {
-        return { valid: false, type: 'UNKNOWN', text: '[Incomplete Payload]' };
-      }
-
-      const frameWithoutCrc = bytes.slice(0, 3 + len);
-      const expectedCrc = computeCRC8(frameWithoutCrc);
-      const receivedCrc = bytes[3 + len];
-      const valid = expectedCrc === receivedCrc;
+      const expectedCrc = computeCRC8(bytes.slice(0, 3 + len));
+      const valid = expectedCrc === bytes[3 + len];
       const payload = bytes.slice(3, 3 + len);
 
       if (type === TYPE_FILE && payload.length >= 1) {
         const nameLen = payload[0];
-        const nameBytes = payload.slice(1, 1 + nameLen);
+        const fileName = new TextDecoder().decode(payload.slice(1, 1 + nameLen)) || 'received.bin';
         const fileData = payload.slice(1 + nameLen);
-        const fileName = new TextDecoder().decode(nameBytes) || 'received.bin';
         return { valid, type: 'FILE', fileName, fileData };
       }
 
-      const text = new TextDecoder().decode(payload);
-      return { valid, type: 'TEXT', text };
+      return { valid, type: 'TEXT', text: new TextDecoder().decode(payload) };
     }
 
     // ==========================================
-    // 2. SPECTRUM VISUALIZER (AUTO-ZOOM CANVAS)
+    // 2. INTERACTIVE 3D TERRAIN & 2D SPECTRUM
     // ==========================================
-    class SpectrumVisualizer {
-      constructor(canvas) {
+    class Acoustic3DVisualizer {
+      constructor(canvas, stageEl) {
         this.canvas = canvas;
+        this.stageEl = stageEl;
         this.ctx = canvas.getContext('2d');
-        this.drawIdle(PROFILES.audible, 135);
+        this.viewMode = '3d';
+        this.width = 600;
+        this.height = 235;
+
+        // 3D Waterfall Ring Buffer
+        this.cols = 46;
+        this.slices = 20;
+        this.history = Array.from({ length: this.slices }, () => new Float32Array(this.cols));
+        this.lastSlicePush = 0;
+
+        // Interactive 3D Orbit Camera
+        this.targetYaw = -0.22;
+        this.targetPitch = 0.50;
+        this.yaw = -0.22;
+        this.pitch = 0.50;
+        this.isDragging = false;
+        this.lastX = 0;
+        this.lastY = 0;
+
+        this.latestData = null;
+        this.sampleRate = 48000;
+        this.isActive = false;
+
+        this.bindInteraction();
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
       }
 
-      drawIdle(profile, threshold) {
-        const { width, height } = this.canvas;
-        this.ctx.fillStyle = '#060911';
-        this.ctx.fillRect(0, 0, width, height);
-        this.drawThresholdLine(threshold);
-        this.drawMarkers(profile);
+      bindInteraction() {
+        const startDrag = (x, y) => {
+          this.isDragging = true;
+          this.lastX = x;
+          this.lastY = y;
+        };
+        const moveDrag = (x, y) => {
+          if (!this.isDragging || this.viewMode !== '3d') return;
+          const dx = x - this.lastX;
+          const dy = y - this.lastY;
+          this.lastX = x;
+          this.lastY = y;
+          this.targetYaw = Math.max(-0.75, Math.min(0.75, this.targetYaw + dx * 0.008));
+          this.targetPitch = Math.max(0.22, Math.min(0.95, this.targetPitch + dy * 0.007));
+        };
+        const endDrag = () => { this.isDragging = false; };
+
+        this.stageEl.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+
+        this.stageEl.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        window.addEventListener('touchend', endDrag);
       }
 
-      draw(dataArray, sampleRate, profile, threshold) {
-        const { width, height } = this.canvas;
-        const nyquist = sampleRate / 2;
-        const startBin = Math.max(0, Math.floor((profile.viewMin / nyquist) * dataArray.length));
-        const endBin = Math.min(dataArray.length - 1, Math.ceil((profile.viewMax / nyquist) * dataArray.length));
-        const binCount = Math.max(1, endBin - startBin);
+      resize() {
+        const rect = this.stageEl.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.width = Math.max(280, rect.width);
+        this.height = Math.max(180, rect.height);
+        this.canvas.width = Math.round(this.width * dpr);
+        this.canvas.height = Math.round(this.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
 
-        this.ctx.fillStyle = '#060911';
-        this.ctx.fillRect(0, 0, width, height);
+      updateSpectrum(dataArray, sampleRate) {
+        if (!this.latestData || this.latestData.length !== dataArray.length) {
+          this.latestData = new Uint8Array(dataArray.length);
+        }
+        this.latestData.set(dataArray);
+        this.sampleRate = sampleRate;
+        this.isActive = true;
+      }
 
-        const barWidth = width / binCount;
-        const plotHeight = height - 24;
+      setIdle() {
+        this.isActive = false;
+      }
 
-        for (let i = 0; i < binCount; i++) {
-          const val = dataArray[startBin + i];
-          const barHeight = (val / 255) * plotHeight;
-          const x = i * barWidth;
-          const y = height - barHeight;
+      project(x, y, z) {
+        const cosY = Math.cos(this.yaw);
+        const sinY = Math.sin(this.yaw);
+        const cosX = Math.cos(this.pitch);
+        const sinX = Math.sin(this.pitch);
 
-          this.ctx.fillStyle = val >= threshold ? '#00f5d4' : '#1e3a5f';
-          this.ctx.fillRect(x, y, Math.max(barWidth - 1, 1), barHeight);
+        // Rotate Y then X
+        const rx = x * cosY - z * sinY;
+        const rz1 = x * sinY + z * cosY;
+        const ry = y * cosX - rz1 * sinX;
+        const rz = y * sinX + rz1 * cosX;
+
+        const camDist = 3.05;
+        const fov = Math.min(this.width, this.height * 2.15) * 0.92;
+        const scale = fov / (rz + camDist);
+
+        return {
+          x: this.width * 0.5 + rx * scale,
+          y: this.height * 0.62 - ry * scale,
+          scale
+        };
+      }
+
+      sampleCurrentRow(profile, timeSec) {
+        const row = new Float32Array(this.cols);
+        if (this.isActive && this.latestData) {
+          const nyquist = this.sampleRate / 2;
+          const startBin = Math.max(0, Math.floor((profile.viewMin / nyquist) * this.latestData.length));
+          const endBin = Math.min(this.latestData.length - 1, Math.ceil((profile.viewMax / nyquist) * this.latestData.length));
+          const span = Math.max(1, endBin - startBin);
+
+          for (let c = 0; c < this.cols; c++) {
+            const b0 = startBin + Math.floor((c / this.cols) * span);
+            const b1 = Math.max(b0 + 1, startBin + Math.floor(((c + 1) / this.cols) * span));
+            let peak = 0;
+            for (let b = b0; b < b1 && b < this.latestData.length; b++) {
+              if (this.latestData[b] > peak) peak = this.latestData[b];
+            }
+            row[c] = peak;
+          }
+        } else {
+          // Subtle living idle wave so 3D terrain feels responsive immediately
+          for (let c = 0; c < this.cols; c++) {
+            const u = c / (this.cols - 1);
+            const wave =
+              Math.sin(u * 10 + timeSec * 1.8) * 9 +
+              Math.cos(u * 19 - timeSec * 1.2) * 6 + 18;
+            row[c] = Math.max(0, wave);
+          }
+        }
+        return row;
+      }
+
+      render(nowMs, profile, threshold) {
+        const ctx = this.ctx;
+        const w = this.width;
+        const h = this.height;
+
+        // Smooth camera damping
+        this.yaw += (this.targetYaw - this.yaw) * 0.12;
+        this.pitch += (this.targetPitch - this.pitch) * 0.12;
+
+        // Background studio OLED gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, '#070b12');
+        bgGrad.addColorStop(1, '#0d1522');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        if (this.viewMode === '2d') {
+          this.render2D(profile, threshold, nowMs * 0.001);
+          return;
         }
 
-        this.drawThresholdLine(threshold);
-        this.drawMarkers(profile);
-      }
+        // Push new slice into 3D waterfall at ~24Hz
+        if (nowMs - this.lastSlicePush > 42) {
+          this.history.pop();
+          this.history.unshift(this.sampleCurrentRow(profile, nowMs * 0.001));
+          this.lastSlicePush = nowMs;
+        }
 
-      drawThresholdLine(threshold) {
-        const { width, height } = this.canvas;
-        const plotHeight = height - 24;
-        const y = height - (threshold / 255) * plotHeight;
+        const xSpan = 2.65;
+        const zSpan = 1.95;
 
-        this.ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
-        this.ctx.setLineDash([5, 5]);
-        this.ctx.beginPath();
-        this.ctx.moveTo(0, y);
-        this.ctx.lineTo(width, y);
-        this.ctx.stroke();
-        this.ctx.setLineDash([]);
-      }
+        // Draw subtle 3D floor grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+        ctx.lineWidth = 1;
+        for (let g = 0; g <= 8; g++) {
+          const wx = -xSpan / 2 + (g / 8) * xSpan;
+          const pA = this.project(wx, 0, -zSpan / 2);
+          const pB = this.project(wx, 0, zSpan / 2);
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.lineTo(pB.x, pB.y);
+          ctx.stroke();
+        }
 
-      drawMarkers(profile) {
-        const { width, height } = this.canvas;
-        const span = profile.viewMax - profile.viewMin;
-        const markers = [
-          { freq: profile.SYNC, label: `SYNC ${(profile.SYNC / 1000).toFixed(1)}k` },
-          { freq: profile.ZERO, label: `0 (${(profile.ZERO / 1000).toFixed(1)}k)` },
-          { freq: profile.ONE, label: `1 (${(profile.ONE / 1000).toFixed(1)}k)` },
-          { freq: profile.END, label: `END ${(profile.END / 1000).toFixed(1)}k` }
+        // Draw 3D waterfall slices back-to-front (painter's algorithm)
+        for (let s = this.slices - 1; s >= 0; s--) {
+          const depthRatio = s / (this.slices - 1); // 0 = front, 1 = back
+          const wz = -zSpan * 0.45 + depthRatio * zSpan;
+          const row = this.history[s];
+
+          let maxVal = 0;
+          const pts = [];
+          for (let c = 0; c < this.cols; c++) {
+            const wx = -xSpan / 2 + (c / (this.cols - 1)) * xSpan;
+            const val = row[c];
+            if (val > maxVal) maxVal = val;
+            const wy = (val / 255) * 0.92;
+            pts.push({ ...this.project(wx, wy, wz), val });
+          }
+
+          const baseLeft = this.project(-xSpan / 2, 0, wz);
+          const baseRight = this.project(xSpan / 2, 0, wz);
+
+          // Occluding dark fill beneath each 3D wave ridge
+          ctx.beginPath();
+          ctx.moveTo(baseLeft.x, baseLeft.y);
+          for (let c = 0; c < pts.length; c++) ctx.lineTo(pts[c].x, pts[c].y);
+          ctx.lineTo(baseRight.x, baseRight.y);
+          ctx.closePath();
+
+          const alphaFill = 0.86 - depthRatio * 0.35;
+          ctx.fillStyle = `rgba(9, 14, 24, ${alphaFill.toFixed(2)})`;
+          ctx.fill();
+
+          // Glowing 3D ridge line
+          ctx.beginPath();
+          for (let c = 0; c < pts.length; c++) {
+            if (c === 0) ctx.moveTo(pts[c].x, pts[c].y);
+            else ctx.lineTo(pts[c].x, pts[c].y);
+          }
+
+          const hot = this.isActive && maxVal >= threshold;
+          const fade = 1 - depthRatio * 0.72;
+          if (hot) {
+            ctx.strokeStyle = s === 0
+              ? 'rgba(255, 113, 71, 0.98)'
+              : `rgba(20, 184, 166, ${(fade * 0.95).toFixed(2)})`;
+            ctx.lineWidth = s === 0 ? 2.2 : 1.4;
+          } else {
+            ctx.strokeStyle = s === 0
+              ? 'rgba(94, 234, 212, 0.85)'
+              : `rgba(56, 189, 248, ${(fade * 0.42).toFixed(2)})`;
+            ctx.lineWidth = s === 0 ? 1.7 : 1.05;
+          }
+          ctx.stroke();
+        }
+
+        // Front-plane threshold reference line in 3D space
+        const threshY = (threshold / 255) * 0.92;
+        const frontZ = -zSpan * 0.45;
+        const tL = this.project(-xSpan / 2, threshY, frontZ);
+        const tR = this.project(xSpan / 2, threshY, frontZ);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.72)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(tL.x, tL.y);
+        ctx.lineTo(tR.x, tR.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Project 4 carrier beacons onto the front 3D axis
+        const freqSpan = profile.viewMax - profile.viewMin;
+        const carriers = [
+          { freq: profile.SYNC, label: 'SYNC', color: '#fbbf24' },
+          { freq: profile.ZERO, label: '0', color: '#fb923c' },
+          { freq: profile.ONE, label: '1', color: '#2dd4bf' },
+          { freq: profile.END, label: 'END', color: '#a78bfa' }
         ];
 
-        this.ctx.font = '11px monospace';
-        this.ctx.textAlign = 'center';
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, monospace';
+        ctx.textAlign = 'center';
 
+        for (const car of carriers) {
+          const u = (car.freq - profile.viewMin) / freqSpan;
+          const wx = -xSpan / 2 + u * xSpan;
+          const pBase = this.project(wx, 0, frontZ - 0.05);
+          const pTop = this.project(wx, 0.92, frontZ);
+
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+          ctx.setLineDash([2, 3]);
+          ctx.beginPath();
+          ctx.moveTo(pBase.x, pBase.y);
+          ctx.lineTo(pTop.x, pTop.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = car.color;
+          ctx.beginPath();
+          ctx.arc(pBase.x, pBase.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillText(car.label, pBase.x, pBase.y + 13);
+        }
+      }
+
+      render2D(profile, threshold, timeSec) {
+        const ctx = this.ctx;
+        const w = this.width;
+        const h = this.height;
+        const plotH = h - 26;
+
+        // Horizontal grid
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.09)';
+        for (let r = 1; r <= 3; r++) {
+          const y = 22 + (plotH / 4) * r;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const row = this.sampleCurrentRow(profile, timeSec);
+        const barW = w / this.cols;
+
+        const grad = ctx.createLinearGradient(0, h, 0, 22);
+        grad.addColorStop(0, '#0d9488');
+        grad.addColorStop(0.7, '#2dd4bf');
+        grad.addColorStop(1, '#ff7147');
+
+        for (let i = 0; i < this.cols; i++) {
+          const val = row[i];
+          const bh = (val / 255) * plotH;
+          ctx.fillStyle = (this.isActive && val >= threshold) ? grad : '#25334a';
+          ctx.fillRect(i * barW + 1, h - bh, Math.max(barW - 2, 2), bh);
+        }
+
+        // Threshold line
+        const ty = h - (threshold / 255) * plotH;
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(0, ty);
+        ctx.lineTo(w, ty);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Markers
+        const freqSpan = profile.viewMax - profile.viewMin;
+        const markers = [
+          { freq: profile.SYNC, label: `SYNC ${(profile.SYNC / 1000).toFixed(1)}k`, color: '#fbbf24' },
+          { freq: profile.ZERO, label: `0 · ${(profile.ZERO / 1000).toFixed(1)}k`, color: '#fb923c' },
+          { freq: profile.ONE, label: `1 · ${(profile.ONE / 1000).toFixed(1)}k`, color: '#2dd4bf' },
+          { freq: profile.END, label: `END ${(profile.END / 1000).toFixed(1)}k`, color: '#a78bfa' }
+        ];
+
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, monospace';
+        ctx.textAlign = 'center';
         for (const m of markers) {
-          const x = ((m.freq - profile.viewMin) / span) * width;
-          this.ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-          this.ctx.setLineDash([3, 4]);
-          this.ctx.beginPath();
-          this.ctx.moveTo(x, 18);
-          this.ctx.lineTo(x, height);
-          this.ctx.stroke();
-          this.ctx.setLineDash([]);
-
-          this.ctx.fillStyle = '#94a3b8';
-          this.ctx.fillText(m.label, x, 13);
+          const x = ((m.freq - profile.viewMin) / freqSpan) * w;
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+          ctx.setLineDash([2, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x, 18);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = m.color;
+          ctx.fillText(m.label, x, 13);
         }
       }
     }
@@ -733,16 +1622,14 @@
         this.pollTimer = null;
         this.progressTimer = null;
         this.isListening = false;
-        this.mode = null; // 'mic' or 'loopback'
+        this.mode = null;
       }
 
       ensureContext() {
         if (!this.audioCtx || this.audioCtx.state === 'closed') {
           this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
-        if (this.audioCtx.state === 'suspended') {
-          this.audioCtx.resume();
-        }
+        if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
         if (!this.analyser) {
           this.analyser = this.audioCtx.createAnalyser();
           this.analyser.fftSize = 1024;
@@ -763,11 +1650,7 @@
 
         if (!useLoopback) {
           this.micStream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false
-            }
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
           });
           this.micSource = this.audioCtx.createMediaStreamSource(this.micStream);
           this.micSource.connect(this.analyser);
@@ -789,21 +1672,16 @@
         let lockedBitMs = 75;
         let lockedProfile = getConfig().profile;
 
-        callbacks.onStatus(
-          useLoopback
-            ? 'Internal Loopback active — listening on audio bus...'
-            : `Mic active — listening (${getConfig().profile.name})...`
-        );
+        callbacks.onStatus(useLoopback ? 'Loopback listening' : `Mic active (${getConfig().profile.name})`, 'rx');
 
         this.pollTimer = setInterval(() => {
           if (!this.isListening) return;
-
           const cfg = getConfig();
           const profile = state === 'IDLE' ? cfg.profile : lockedProfile;
           const threshold = cfg.threshold;
 
           this.analyser.getByteFrequencyData(dataArray);
-          callbacks.onSpectrum(dataArray, this.audioCtx.sampleRate, profile, threshold);
+          callbacks.onSpectrum(dataArray, this.audioCtx.sampleRate);
 
           const eSync = this.getPeakEnergy(profile.SYNC, dataArray);
           const eZero = this.getPeakEnergy(profile.ZERO, dataArray);
@@ -819,7 +1697,7 @@
                 lockedProfile = cfg.profile;
                 lockedBitMs = cfg.bitDuration * 1000;
                 syncLockedAt = now;
-                callbacks.onStatus('SYNC preamble locked — waiting for data...');
+                callbacks.onStatus('SYNC preamble locked', 'sync');
               }
             } else {
               syncHits = 0;
@@ -828,7 +1706,7 @@
             if (now - syncLockedAt > 1500) {
               state = 'IDLE';
               syncHits = 0;
-              callbacks.onStatus('Sync timeout — listening again...');
+              callbacks.onStatus('Sync timeout — listening', 'rx');
               return;
             }
             const eData = Math.max(eZero, eOne);
@@ -837,18 +1715,17 @@
               dataStartTime = now - fftWindowMs * 0.5;
               bitIndex = 0;
               bitBuffer = '';
-              callbacks.onStatus('Demodulating acoustic bitstream...');
+              callbacks.onStatus('Demodulating bitstream...', 'sync');
             }
           } else if (state === 'RECEIVING') {
             const sampleTime = dataStartTime + (bitIndex + 0.72) * lockedBitMs;
 
             if (now >= sampleTime) {
               if (eEnd >= threshold && eEnd > eZero && eEnd > eOne && bitBuffer.length >= 32) {
-                const decoded = decodePacket(bitBuffer);
-                callbacks.onPacket(decoded, bitBuffer);
+                callbacks.onPacket(decodePacket(bitBuffer), bitBuffer);
                 state = 'IDLE';
                 syncHits = 0;
-                callbacks.onStatus(useLoopback ? 'Internal Loopback ready...' : 'Listening...');
+                callbacks.onStatus(useLoopback ? 'Loopback ready' : 'Listening', 'rx');
                 return;
               }
 
@@ -863,11 +1740,10 @@
                 const expectedBits = validHeader ? (4 + payloadLen) * 8 : 4096;
 
                 if (bitBuffer.length >= expectedBits || bitBuffer.length >= 4096) {
-                  const decoded = decodePacket(bitBuffer);
-                  callbacks.onPacket(decoded, bitBuffer);
+                  callbacks.onPacket(decodePacket(bitBuffer), bitBuffer);
                   state = 'IDLE';
                   syncHits = 0;
-                  callbacks.onStatus(useLoopback ? 'Internal Loopback ready...' : 'Listening...');
+                  callbacks.onStatus(useLoopback ? 'Loopback ready' : 'Listening', 'rx');
                 }
               }
             }
@@ -880,9 +1756,7 @@
         const centerBin = Math.round(targetFreq / binWidth);
         let peak = 0;
         for (let i = centerBin - 1; i <= centerBin + 1; i++) {
-          if (i >= 0 && i < dataArray.length && dataArray[i] > peak) {
-            peak = dataArray[i];
-          }
+          if (i >= 0 && i < dataArray.length && dataArray[i] > peak) peak = dataArray[i];
         }
         return peak;
       }
@@ -890,18 +1764,9 @@
       stopListening() {
         this.isListening = false;
         this.mode = null;
-        if (this.pollTimer) {
-          clearInterval(this.pollTimer);
-          this.pollTimer = null;
-        }
-        if (this.micSource) {
-          try { this.micSource.disconnect(); } catch (_) {}
-          this.micSource = null;
-        }
-        if (this.micStream) {
-          this.micStream.getTracks().forEach(t => t.stop());
-          this.micStream = null;
-        }
+        if (this.pollTimer) { clearInterval(this.pollTimer); this.pollTimer = null; }
+        if (this.micSource) { try { this.micSource.disconnect(); } catch (_) {} this.micSource = null; }
+        if (this.micStream) { this.micStream.getTracks().forEach(t => t.stop()); this.micStream = null; }
       }
 
       transmit(bits, profile, bitDuration, useLoopback, onProgress, onDone) {
@@ -915,7 +1780,6 @@
         osc.connect(gain);
 
         if (useLoopback) {
-          // Direct internal signal to FFT analyser + quiet monitor to speaker
           gain.connect(this.loopbackBus);
           const monitor = ctx.createGain();
           monitor.gain.value = 0.12;
@@ -949,21 +1813,16 @@
 
         const totalDuration = t - startTime;
         this.activeOsc = osc;
-
         osc.start(startTime);
         osc.stop(t + 0.02);
 
         this.progressTimer = setInterval(() => {
-          const elapsed = ctx.currentTime - startTime;
-          const pct = Math.max(0, Math.min(100, (elapsed / totalDuration) * 100));
+          const pct = Math.max(0, Math.min(100, ((ctx.currentTime - startTime) / totalDuration) * 100));
           onProgress(pct);
         }, 40);
 
         osc.onended = () => {
-          if (this.progressTimer) {
-            clearInterval(this.progressTimer);
-            this.progressTimer = null;
-          }
+          if (this.progressTimer) { clearInterval(this.progressTimer); this.progressTimer = null; }
           this.activeOsc = null;
           onProgress(100);
           onDone();
@@ -973,35 +1832,52 @@
       }
 
       abortTransmit() {
-        if (this.progressTimer) {
-          clearInterval(this.progressTimer);
-          this.progressTimer = null;
-        }
-        if (this.activeOsc) {
-          try { this.activeOsc.stop(); } catch (_) {}
-          this.activeOsc = null;
-        }
+        if (this.progressTimer) { clearInterval(this.progressTimer); this.progressTimer = null; }
+        if (this.activeOsc) { try { this.activeOsc.stop(); } catch (_) {} this.activeOsc = null; }
       }
     }
 
     // ==========================================
-    // 4. UI WIRING & INTERACTIONS
+    // 4. UI CONTROLLER & 60FPS ANIMATION LOOP
     // ==========================================
     const engine = new SonicModemEngine();
-    const canvas = document.getElementById('spectrumCanvas');
-    const visualizer = new SpectrumVisualizer(canvas);
+    const visualizer = new Acoustic3DVisualizer(
+      document.getElementById('spectrumCanvas'),
+      document.getElementById('canvasStage')
+    );
 
-    const bandSelect = document.getElementById('bandSelect');
+    let currentBand = 'audible';
+    let txMode = 'text';
+    let selectedFile = null;
+
+    const ledTx = document.getElementById('ledTx');
+    const ledRx = document.getElementById('ledRx');
+    const ledSync = document.getElementById('ledSync');
+    const globalState = document.getElementById('globalState');
+    const themeToggle = document.getElementById('themeToggle');
     const baudSelect = document.getElementById('baudSelect');
     const loopbackToggle = document.getElementById('loopbackToggle');
     const thresholdSlider = document.getElementById('thresholdSlider');
     const thresholdVal = document.getElementById('thresholdVal');
+    const scopeRange = document.getElementById('scopeRange');
+    const footerCarriers = document.getElementById('footerCarriers');
+
+    const view3dBtn = document.getElementById('view3dBtn');
+    const view2dBtn = document.getElementById('view2dBtn');
+    const dragHint = document.getElementById('dragHint');
+
+    const bandBadge = document.getElementById('bandBadge');
+    const tileSync = document.getElementById('tileSync');
+    const tileZero = document.getElementById('tileZero');
+    const tileOne = document.getElementById('tileOne');
+    const tileEnd = document.getElementById('tileEnd');
 
     const tabText = document.getElementById('tabText');
     const tabFile = document.getElementById('tabFile');
     const textModeBox = document.getElementById('textModeBox');
     const fileModeBox = document.getElementById('fileModeBox');
     const messageInput = document.getElementById('messageInput');
+    const txEstimate = document.getElementById('txEstimate');
     const fileInput = document.getElementById('fileInput');
     const loadSampleBtn = document.getElementById('loadSampleBtn');
     const fileMeta = document.getElementById('fileMeta');
@@ -1014,28 +1890,99 @@
     const listenBtn = document.getElementById('listenBtn');
     const rxStatus = document.getElementById('rxStatus');
     const bitStreamEl = document.getElementById('bitStream');
+    const bitCountEl = document.getElementById('bitCount');
     const inboxEl = document.getElementById('inbox');
     const clearInboxBtn = document.getElementById('clearInboxBtn');
 
-    let txMode = 'text';
-    let selectedFile = null;
-
     function getConfig() {
       return {
-        profile: PROFILES[bandSelect.value],
+        profile: PROFILES[currentBand],
         bitDuration: parseFloat(baudSelect.value),
         threshold: parseInt(thresholdSlider.value, 10),
         useLoopback: loopbackToggle.checked
       };
     }
 
-    // Mode tabs
+    function updateLEDs({ tx = null, rx = null, sync = null, label = null }) {
+      if (tx !== null) ledTx.className = 'led' + (tx ? ' on-tx' : '');
+      if (rx !== null) ledRx.className = 'led' + (rx ? ' on-rx' : '');
+      if (sync !== null) ledSync.className = 'led' + (sync ? ' on-sync' : '');
+      if (label !== null) globalState.textContent = label.toUpperCase();
+    }
+
+    function updateChannelTiles(profile) {
+      bandBadge.textContent = profile.name.toUpperCase();
+      tileSync.textContent = `${(profile.SYNC / 1000).toFixed(1)} kHz`;
+      tileZero.textContent = `${(profile.ZERO / 1000).toFixed(1)} kHz`;
+      tileOne.textContent = `${(profile.ONE / 1000).toFixed(1)} kHz`;
+      tileEnd.textContent = `${(profile.END / 1000).toFixed(1)} kHz`;
+    }
+
+    function updateEstimate() {
+      const bitDuration = parseFloat(baudSelect.value);
+      const overhead = Math.max(0.24, bitDuration * 3) + Math.max(0.20, bitDuration * 3);
+      if (txMode === 'text') {
+        const bytes = new TextEncoder().encode(messageInput.value.trim()).length;
+        const totalBits = (bytes + 4) * 8;
+        const est = bytes > 0 ? (overhead + totalBits * bitDuration).toFixed(1) : '0.0';
+        txEstimate.textContent = `${bytes} B · ~${est}s`;
+      } else if (selectedFile) {
+        const nameBytes = new TextEncoder().encode(selectedFile.name).slice(0, 200).length;
+        const totalBytes = 1 + nameBytes + selectedFile.bytes.length;
+        const est = (overhead + (totalBytes + 4) * 8 * bitDuration).toFixed(1);
+        fileMeta.textContent = `${selectedFile.name} (${selectedFile.bytes.length} B · ~${est}s)`;
+      }
+    }
+
+    // Theme switcher
+    const savedTheme = localStorage.getItem('sonicmodem_3d_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? 'Ceramic Light' : 'Obsidian Dark';
+
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('sonicmodem_3d_theme', next);
+      themeToggle.textContent = next === 'dark' ? 'Ceramic Light' : 'Obsidian Dark';
+    });
+
+    // 3D vs 2D OLED view switcher
+    view3dBtn.addEventListener('click', () => {
+      visualizer.viewMode = '3d';
+      view3dBtn.classList.add('active');
+      view2dBtn.classList.remove('active');
+      dragHint.classList.remove('hidden');
+    });
+
+    view2dBtn.addEventListener('click', () => {
+      visualizer.viewMode = '2d';
+      view2dBtn.classList.add('active');
+      view3dBtn.classList.remove('active');
+      dragHint.classList.add('hidden');
+    });
+
+    // Band selector
+    document.querySelectorAll('[data-band]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentBand = btn.dataset.band;
+        document.querySelectorAll('[data-band]').forEach(b => b.classList.toggle('active', b === btn));
+        const profile = PROFILES[currentBand];
+        scopeRange.textContent = profile.rangeLabel;
+        footerCarriers.textContent = profile.carrierText;
+        updateChannelTiles(profile);
+      });
+    });
+
+    baudSelect.addEventListener('change', updateEstimate);
+    messageInput.addEventListener('input', updateEstimate);
+
     tabText.addEventListener('click', () => {
       txMode = 'text';
       tabText.classList.add('active');
       tabFile.classList.remove('active');
       textModeBox.classList.remove('hidden');
       fileModeBox.classList.add('hidden');
+      updateEstimate();
     });
 
     tabFile.addEventListener('click', () => {
@@ -1044,56 +1991,50 @@
       tabText.classList.remove('active');
       fileModeBox.classList.remove('hidden');
       textModeBox.classList.add('hidden');
+      updateEstimate();
     });
 
-    // Presets
-    document.querySelectorAll('.chip[data-preset]').forEach(btn => {
+    document.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
         messageInput.value = btn.dataset.preset;
+        updateEstimate();
       });
     });
 
-    // File selection & Demo JSON
     fileInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const buf = await file.arrayBuffer();
-      selectedFile = { name: file.name, bytes: new Uint8Array(buf) };
-      fileMeta.textContent = `Loaded: ${file.name} (${selectedFile.bytes.length} bytes)`;
+      selectedFile = { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) };
+      updateEstimate();
     });
 
     loadSampleBtn.addEventListener('click', () => {
       const sampleJson = '{"app":"SonicModem","status":"airgap-ok"}';
-      selectedFile = {
-        name: 'payload.json',
-        bytes: new TextEncoder().encode(sampleJson)
-      };
-      fileMeta.textContent = `Loaded demo: payload.json (${selectedFile.bytes.length} bytes) — ${sampleJson}`;
+      selectedFile = { name: 'payload.json', bytes: new TextEncoder().encode(sampleJson) };
+      updateEstimate();
     });
 
     thresholdSlider.addEventListener('input', () => {
       thresholdVal.textContent = thresholdSlider.value;
-      if (!engine.isListening) {
-        const cfg = getConfig();
-        visualizer.drawIdle(cfg.profile, cfg.threshold);
-      }
-    });
-
-    bandSelect.addEventListener('change', () => {
-      if (!engine.isListening) {
-        const cfg = getConfig();
-        visualizer.drawIdle(cfg.profile, cfg.threshold);
-      }
     });
 
     const rxCallbacks = {
-      onStatus: (msg) => { rxStatus.textContent = msg; },
-      onSpectrum: (arr, sr, profile, threshold) => {
-        visualizer.draw(arr, sr, profile, threshold);
+      onStatus: (msg, stateType) => {
+        rxStatus.textContent = msg;
+        if (stateType === 'sync') {
+          updateLEDs({ rx: true, sync: true, label: 'SIGNAL LOCKED' });
+        } else {
+          updateLEDs({ rx: true, sync: false, label: engine.activeOsc ? 'TX + RX' : 'LISTENING' });
+        }
       },
-      onBits: (bits) => { bitStreamEl.textContent = bits; },
+      onSpectrum: (arr, sr) => visualizer.updateSpectrum(arr, sr),
+      onBits: (bits) => {
+        bitStreamEl.textContent = bits;
+        bitCountEl.textContent = `${bits.length} bits`;
+      },
       onPacket: (pkt, rawBits) => {
         bitStreamEl.textContent = rawBits;
+        bitCountEl.textContent = `${rawBits.length} bits`;
         addInboxCard(pkt);
       }
     };
@@ -1103,23 +2044,23 @@
 
       if (engine.isListening && !forceStartLoopback) {
         engine.stopListening();
-        listenBtn.textContent = cfg.useLoopback ? 'Start Loopback Listener' : 'Start Listening (Mic)';
-        listenBtn.className = 'btn secondary';
-        rxStatus.textContent = 'Receiver stopped.';
-        visualizer.drawIdle(cfg.profile, cfg.threshold);
+        visualizer.setIdle();
+        listenBtn.textContent = cfg.useLoopback ? 'Start Loopback Listener' : 'Start Mic Listening';
+        listenBtn.className = 'btn-3d btn-3d-rx';
+        rxStatus.textContent = 'Receiver standby';
+        updateLEDs({ rx: false, sync: false, label: engine.activeOsc ? 'TRANSMITTING' : 'STANDBY' });
         return;
       }
 
-      if (engine.isListening && forceStartLoopback && engine.mode === 'loopback') {
-        return;
-      }
+      if (engine.isListening && forceStartLoopback && engine.mode === 'loopback') return;
 
       try {
         await engine.startListening(cfg.useLoopback, getConfig, rxCallbacks);
-        listenBtn.textContent = cfg.useLoopback ? 'Stop Loopback Listener' : 'Stop Microphone';
-        listenBtn.className = 'btn danger';
-      } catch (err) {
-        rxStatus.textContent = 'Mic blocked/unavailable. Enable Internal Loopback Test to test without mic!';
+        listenBtn.textContent = cfg.useLoopback ? 'Stop Loopback' : 'Stop Mic';
+        listenBtn.className = 'btn-3d btn-3d-danger';
+      } catch (_) {
+        rxStatus.textContent = 'Mic blocked — toggle Internal Loopback ON to test locally';
+        updateLEDs({ rx: false, sync: false, label: 'MIC DENIED' });
       }
     }
 
@@ -1128,17 +2069,14 @@
     loopbackToggle.addEventListener('change', () => {
       if (engine.isListening) {
         engine.stopListening();
-        const cfg = getConfig();
-        visualizer.drawIdle(cfg.profile, cfg.threshold);
+        visualizer.setIdle();
       }
-      listenBtn.textContent = loopbackToggle.checked ? 'Start Loopback Listener' : 'Start Listening (Mic)';
-      listenBtn.className = 'btn secondary';
-      rxStatus.textContent = loopbackToggle.checked
-        ? 'Loopback ready — click Broadcast Sound to auto-start!'
-        : 'Receiver idle (Mic mode)';
+      listenBtn.textContent = loopbackToggle.checked ? 'Start Loopback Listener' : 'Start Mic Listening';
+      listenBtn.className = 'btn-3d btn-3d-rx';
+      rxStatus.textContent = loopbackToggle.checked ? 'Loopback armed (auto-starts on Broadcast)' : 'Receiver standby';
+      updateLEDs({ rx: false, sync: false, label: 'STANDBY' });
     });
 
-    // Transmit
     sendBtn.addEventListener('click', async () => {
       const cfg = getConfig();
       let bits = '';
@@ -1146,44 +2084,34 @@
 
       if (txMode === 'text') {
         const text = messageInput.value.trim();
-        if (!text) {
-          txStatus.textContent = 'Please type a message first.';
-          return;
-        }
+        if (!text) { txStatus.textContent = 'Enter a message first'; return; }
         bits = encodeTextPacket(text);
         label = `"${text}"`;
       } else {
-        if (!selectedFile) {
-          txStatus.textContent = 'Select a file or click Load Demo payload.json first.';
-          return;
-        }
+        if (!selectedFile) { txStatus.textContent = 'Select a file or load demo JSON first'; return; }
         bits = encodeFilePacket(selectedFile.name, selectedFile.bytes);
         label = selectedFile.name;
       }
 
-      // Auto-start loopback listener so single-device test works in 1 click
-      if (cfg.useLoopback) {
-        await toggleListening(true);
-      }
+      if (cfg.useLoopback) await toggleListening(true);
 
       sendBtn.disabled = true;
       stopTxBtn.classList.remove('hidden');
       txProgress.style.width = '0%';
+      updateLEDs({ tx: true, label: 'TRANSMITTING' });
 
       const duration = engine.transmit(
-        bits,
-        cfg.profile,
-        cfg.bitDuration,
-        cfg.useLoopback,
+        bits, cfg.profile, cfg.bitDuration, cfg.useLoopback,
         (pct) => { txProgress.style.width = `${pct.toFixed(1)}%`; },
         () => {
           sendBtn.disabled = false;
           stopTxBtn.classList.add('hidden');
-          txStatus.textContent = `Sent ${label} (${bits.length} bits) successfully.`;
+          txStatus.textContent = `Sent ${label} (${bits.length} bits)`;
+          updateLEDs({ tx: false, label: engine.isListening ? 'LISTENING' : 'STANDBY' });
         }
       );
 
-      txStatus.textContent = `Broadcasting ${label} (${bits.length} bits, ~${duration.toFixed(1)}s)...`;
+      txStatus.textContent = `Modulating ${label} (~${duration.toFixed(1)}s)...`;
     });
 
     stopTxBtn.addEventListener('click', () => {
@@ -1191,42 +2119,44 @@
       sendBtn.disabled = false;
       stopTxBtn.classList.add('hidden');
       txProgress.style.width = '0%';
-      txStatus.textContent = 'Transmission aborted.';
+      txStatus.textContent = 'Transmission aborted';
+      updateLEDs({ tx: false, label: engine.isListening ? 'LISTENING' : 'STANDBY' });
     });
 
-    // Inbox cards
     function addInboxCard(pkt) {
-      const empty = inboxEl.querySelector('.empty-inbox');
+      const empty = inboxEl.querySelector('.inbox-empty');
       if (empty) empty.remove();
 
       const card = document.createElement('div');
-      card.className = 'msg-card';
+      card.className = 'pkt-card' + (pkt.valid ? '' : ' failed');
 
       const timeStr = new Date().toLocaleTimeString();
       const crcClass = pkt.valid ? 'ok' : 'fail';
       const crcLabel = pkt.valid ? 'CRC-8 VERIFIED' : 'CRC-8 FAILED';
 
       card.innerHTML = `
-        <div class="msg-top">
-          <div class="badge-group">
-            <span class="badge ${crcClass}">${crcLabel}</span>
-            <span class="badge type">${pkt.type}</span>
+        <div class="pkt-top">
+          <div class="pkt-badges">
+            <span class="pill ${crcClass}">${crcLabel}</span>
+            <span class="pill kind">${pkt.type}</span>
           </div>
-          <span class="msg-time">${timeStr}</span>
+          <span class="pkt-time">${timeStr}</span>
         </div>
-        <div class="msg-body"></div>
+        <div class="pkt-body"></div>
       `;
 
-      const body = card.querySelector('.msg-body');
+      const body = card.querySelector('.pkt-body');
 
       if (pkt.type === 'FILE') {
-        const info = document.createElement('div');
-        info.textContent = `File: ${pkt.fileName} (${pkt.fileData.length} bytes)`;
-        info.style.marginBottom = '0.45rem';
+        const span = document.createElement('span');
+        span.className = 'mono';
+        span.style.fontSize = '12.5px';
+        span.textContent = `${pkt.fileName} (${pkt.fileData.length} B)`;
 
         const dlBtn = document.createElement('button');
-        dlBtn.className = 'btn ghost';
-        dlBtn.textContent = `Download ${pkt.fileName}`;
+        dlBtn.type = 'button';
+        dlBtn.className = 'btn-3d btn-3d-key btn-sm';
+        dlBtn.textContent = 'Download';
         dlBtn.addEventListener('click', () => {
           const blob = new Blob([pkt.fileData]);
           const url = URL.createObjectURL(blob);
@@ -1237,19 +2167,44 @@
           URL.revokeObjectURL(url);
         });
 
-        body.appendChild(info);
+        body.appendChild(span);
         body.appendChild(dlBtn);
       } else {
-        body.textContent = pkt.text || '[Empty / Corrupted]';
+        const textSpan = document.createElement('span');
+        textSpan.textContent = pkt.text || '[Corrupted Data]';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn-3d btn-3d-key btn-sm';
+        copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(pkt.text || '');
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1200);
+        });
+
+        body.appendChild(textSpan);
+        body.appendChild(copyBtn);
       }
 
       inboxEl.prepend(card);
     }
 
     clearInboxBtn.addEventListener('click', () => {
-      inboxEl.innerHTML = '<div class="empty-inbox">Inbox cleared. Ready for next acoustic transmission.</div>';
+      inboxEl.innerHTML = '<div class="inbox-empty">Inbox cleared. Ready for next acoustic packet.</div>';
       bitStreamEl.textContent = 'Waiting for SYNC preamble...';
+      bitCountEl.textContent = '0 bits';
     });
+
+    // Dedicated 60fps 3D Render Loop
+    function animate(now) {
+      const cfg = getConfig();
+      visualizer.render(now, cfg.profile, cfg.threshold);
+      requestAnimationFrame(animate);
+    }
+
+    updateEstimate();
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
